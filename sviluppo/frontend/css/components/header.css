@@ -35,7 +35,6 @@
   transition: transform 0.25s, opacity 0.25s;
 }
 
-/* 7px gap + 4px line = 11px between line centers */
 .hamburger-menu[aria-expanded="true"] .hamburger-line:nth-child(1) {
   transform: translateY(11px) rotate(45deg);
 }
@@ -75,13 +74,11 @@
   color: var(--color-light);
 }
 
-/* Hover and keyboard focus: temporary feedback */
 .menu-link:hover,
 .menu-link:focus-visible {
   color: var(--color-cream);
 }
 
-/* Current page: always gold */
 .menu-link[aria-current="page"] {
   color: var(--color-gold);
 }
@@ -98,6 +95,7 @@
 
   .site-header {
     background-color: var(--color-bg);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-cream) 30%, transparent);
   }
 
   .logo {
@@ -128,7 +126,6 @@
     height: 3rem;
   }
 
-  /* Visually hidden, still read by screen readers */
   .account-label {
     position: absolute;
     width: 1px;

@@ -11,12 +11,14 @@
 </head>
 <body>
 
+  <!-- Header -->
   <header class="site-header">
     <div class="container site-header-inner">
-      <a class="logo-link" href="/" aria-label="Dreamscape, torna alla home">
+      <a class="logo-link" href="../index.html" aria-label="Dreamscape, torna alla home">
         <img class="logo" src="../assets/images/logo/dreamscape-logo-header.svg" alt="Logo di Dreamscape">
       </a>
 
+      <!-- Main menu -->
       <nav class="navbar" aria-label="Navigazione principale">
         <button class="hamburger-menu" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="main-menu">
           <span class="hamburger-line"></span>
@@ -26,12 +28,13 @@
 
         <ul id="main-menu" class="menu-list">
           <li><a class="menu-link" href="../index.html">Home</a></li>
-          <li><a class="menu-link" href="#" aria-current="page">Gioco</a></li>
-          <li><a class="menu-link" href="../pages/rules.html">Regolamento</a></li>
-          <li><a class="menu-link" href="../pages/glossary.html">Glossario</a></li>
-          <li><a class="menu-link" href="../pages/about-us.html">Chi siamo</a></li>
-          <li><a class="menu-link" href="../pages/faq.html">FAQ</a></li>
+          <li><a class="menu-link" href="game.html" aria-current="page">Gioco</a></li>
+          <li><a class="menu-link" href="rules.html">Regolamento</a></li>
+          <li><a class="menu-link" href="glossary.html">Glossario</a></li>
+          <li><a class="menu-link" href="about-us.html">Chi siamo</a></li>
+          <li><a class="menu-link" href="faq.html">FAQ</a></li>
           <li>
+            <!-- Account link -->
             <a class="menu-link account-link" href="#">
               <img class="account-icon" src="../assets/images/icons/account.svg" alt="">
               <span class="account-label">Accedi</span>
@@ -44,8 +47,11 @@
 
 <main>
 
+  <!-- Intro: title, text and example card -->
   <section class="game-intro" aria-labelledby="game-title">
-    <div class="game-container game-intro-inner">
+    <div class="container-wide game-intro-inner">
+
+      <!-- Title and text -->
       <div class="game-intro-text">
         <h1 id="game-title" class="game-title">Il gioco</h1>
         <h2 class="game-subtitle">Come si gioca</h2>
@@ -53,23 +59,29 @@
         <p class="game-text">La strategia sta nella scelta delle creature. All’inizio della partita il gioco mescola i mazzi, poi pesca e risolve gli scontri automaticamente. Puoi provare un mazzo in una partita rapida, sfidare un amico o giocare in classificata per il tuo punteggio.</p>
       </div>
 
+      <!-- Card: art and frame are images, the rest is text on top -->
       <article class="game-card">
+        <!-- Layers -->
         <img class="game-card-art" src="../assets/images/characters/il-sogno-lucido.webp" alt="Una dreamweaver seduta tra le stelle">
         <img class="game-card-frame" src="../assets/images/frame/dreams-frame-rare.webp" alt="">
 
+        <!-- Name -->
         <h3 class="game-card-name">Il Sogno Lucido</h3>
 
+        <!-- Flavor text and effect -->
         <p class="game-card-flavor">Sai di sognare, e il sogno ti obbedisce.</p>
         <p class="game-card-effect"><strong>Mente lucida:</strong> il vantaggio di fazione avversario non si applica contro di lei.</p>
 
+        <!-- Attack and defense -->
         <p class="game-card-stat game-card-attack"><span class="visually-hidden">Attacco </span>5</p>
         <p class="game-card-stat game-card-defense"><span class="visually-hidden">Difesa </span>7</p>
       </article>
     </div>
   </section>
 
+  <!-- Story: the Threshold -->
   <section class="game-threshold" aria-labelledby="threshold-title">
-    <div class="game-container">
+    <div class="container-wide">
       <h2 id="threshold-title" class="game-subtitle">Oltre la soglia</h2>
       <p class="game-text">Ti è mai capitato di accorgerti che stavi sognando? I <strong>Dreamweaver</strong> imparano a riconoscere quell’istante. È lì che trovano la <strong>Soglia</strong>, un luogo tra veglia e sonno fatto di porte socchiuse e luce che filtra dalle finestre. Da qui partono le loro sfide.</p>
       <p class="game-text">Nel Dreamscape restano le cose che le persone si portano a letto. Il pensiero di un messaggio rimasto senza risposta, il sollievo di tornare a casa, il ricordo di una stanza d’infanzia. Ogni traccia può depositarsi come un <strong>Frammento</strong>. Quando diventa abbastanza intenso, il Frammento prende forma e nasce una creatura.</p>
@@ -77,11 +89,14 @@
     </div>
   </section>
 
+  <!-- The three factions -->
   <section class="game-factions" aria-labelledby="factions-title">
-    <div class="game-container">
+    <div class="container-wide">
       <h2 id="factions-title" class="game-factions-title">Le tre fazioni</h2>
 
       <ul class="faction-detail-list">
+
+        <!-- Dreams -->
         <li class="faction-detail faction-detail-dreams">
           <img class="faction-detail-icon" src="../assets/images/icons/dreams.svg" alt="">
           <div class="faction-detail-body">
@@ -90,6 +105,7 @@
           </div>
         </li>
 
+        <!-- Nightmares -->
         <li class="faction-detail faction-detail-nightmares">
           <img class="faction-detail-icon" src="../assets/images/icons/nightmares.svg" alt="">
           <div class="faction-detail-body">
@@ -98,6 +114,7 @@
           </div>
         </li>
 
+        <!-- Memories -->
         <li class="faction-detail faction-detail-memories">
           <img class="faction-detail-icon" src="../assets/images/icons/memories.svg" alt="">
           <div class="faction-detail-body">
@@ -105,20 +122,23 @@
             <p class="game-text">Negli orologi fermi è sempre la stessa ora. Tra fotografie e aule vuote, un dettaglio basta a riportare in superficie qualcosa che sembrava perduto. A custodire questi luoghi è La Custode del Tempo Fermo, la Lord di Memories.</p>
           </div>
         </li>
+
       </ul>
     </div>
   </section>
 
 </main>
 
+  <!-- Footer -->
   <footer class="site-footer">
     <div class="container site-footer-inner">
-      <a class="logo-link" href="/" aria-label="Dreamscape, torna alla home">
+      <a class="logo-link" href="../index.html" aria-label="Dreamscape, torna alla home">
         <img class="logo" src="../assets/images/logo/dreamscape-logo-footer.svg" alt="Logo di Dreamscape">
       </a>
 
       <p class="closing-tagline">Every dream has a dark side. Quale parte della tua mente scenderà in campo?</p>
 
+      <!-- Social links -->
       <ul class="social-list">
         <li>
             <a class="social-link" href="#" aria-label="Instagram di Dreamscape">
@@ -137,6 +157,7 @@
         </li>
       </ul>
 
+      <!-- Contact and copyright -->
       <address class="contact">
         Email: <a href="mailto:support@dreamscape-tcg.it">support@dreamscape-tcg.it</a>
       </address>
@@ -145,6 +166,7 @@
     </div>
   </footer>
 
+  <!-- Scripts -->
   <script type="module" src="../js/main.js"></script>
 </body>
 </html>

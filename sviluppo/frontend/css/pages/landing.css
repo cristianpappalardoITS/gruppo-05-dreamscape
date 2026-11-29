@@ -1,4 +1,4 @@
-/* ---------- Hero ---------- */
+/* Hero */
 .hero {
   background: url("../../assets/images/backgrounds/background-section.webp") center / cover no-repeat;
 }
@@ -33,7 +33,7 @@
   margin-top: var(--space-md);
 }
 
-/* ---------- Challenge ---------- */
+/* Challenge */
 .step-list {
   display: grid;
   gap: var(--space-md);
@@ -65,7 +65,7 @@
   color: var(--color-cream);
 }
 
-/* ---------- Factions ---------- */
+/* Factions */
 .factions {
   background: linear-gradient(90deg, var(--color-purple), var(--color-blue));
 }
@@ -93,7 +93,6 @@
   background-color: var(--color-surface);
 }
 
-/* Thin inner frame */
 .faction::before {
   content: "";
   position: absolute;
@@ -132,7 +131,7 @@
   color: var(--faction-color);
 }
 
-/* ---------- Rules ---------- */
+/* Rules */
 .rules .container {
   display: flex;
   flex-direction: column;
@@ -178,7 +177,7 @@
   align-self: stretch;
 }
 
-/* ---------- Arena CTA ---------- */
+/* Arena CTA */
 .arena-cta {
   padding-block: var(--space-lg) var(--space-xl);
   background: url("../../assets/images/backgrounds/arena.webp") center / cover no-repeat;
@@ -203,7 +202,7 @@
   color: var(--color-gold);
 }
 
-/* ---------- Tablet and up ---------- */
+/* Tablet and up */
 @media (min-width: 768px) {
   .hero-image {
     aspect-ratio: 1440 / 751;

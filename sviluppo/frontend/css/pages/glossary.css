@@ -1,0 +1,235 @@
+/* Glossary page */
+.glossary-page {
+  padding-bottom: 2.5rem;
+}
+
+/* Hero */
+.glossary-hero {
+  padding-block: 2rem 1.5rem;
+  text-align: center;
+}
+
+.glossary-title {
+  margin: 0;
+  font-size: clamp(2.375rem, 1.65rem + 2.9vw, 4.25rem);
+  color: var(--color-cream);
+}
+
+.glossary-subtitle {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-accent);
+  font-size: clamp(1.125rem, 0.97rem + 0.63vw, 1.6rem);
+  font-style: normal;
+  line-height: 1.45;
+  color: var(--color-cream);
+}
+
+/* Layout */
+.glossary-layout {
+  max-width: 56.5rem;
+  margin-inline: auto;
+}
+
+/* Controls */
+.glossary-controls {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.glossary-search-input {
+  width: 100%;
+  height: 2.5rem;
+  padding-inline: 1.3rem;
+  border: 1px solid var(--color-gold);
+  border-radius: 999px;
+  background-color: var(--color-surface);
+  font: inherit;
+  color: var(--color-light);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.glossary-search-input::placeholder {
+  color: var(--color-light);
+  opacity: 1;
+}
+
+.glossary-search-input:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+.glossary-filters {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+
+.glossary-filter {
+  padding: 0.4rem 0.25rem;
+  border: 1px solid var(--color-muted);
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  color: var(--color-cream);
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.glossary-filter:hover,
+.glossary-filter:focus-visible {
+  background-color: rgb(243 244 246 / 0.08);
+}
+
+/* Selected letter group */
+.glossary-filter[aria-pressed="true"] {
+  border-color: var(--color-gold);
+  background-color: var(--color-gold);
+  color: var(--color-bg);
+}
+
+/* Content */
+.glossary-content {
+  scroll-margin-top: calc(var(--header-height) + 1rem);
+  display: grid;
+  gap: 1rem;
+}
+
+.glossary-group[hidden],
+.glossary-card[hidden] {
+  display: none;
+}
+
+.glossary-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+/* Card */
+.glossary-card {
+  --glossary-frame-color: color-mix(in srgb, var(--color-cream) 70%, transparent);
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  aspect-ratio: 267 / 200;
+  padding: 1.5rem 2.5rem;
+}
+
+.glossary-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--glossary-frame-color);
+  -webkit-mask: url("../../assets/images/frame/glossary-card-frame.svg") 0 0 / 100% 100% no-repeat;
+  mask: url("../../assets/images/frame/glossary-card-frame.svg") 0 0 / 100% 100% no-repeat;
+}
+
+.glossary-term {
+  margin: 0 0 0.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--color-light);
+}
+
+.glossary-definition {
+  margin: 0;
+  line-height: 1.3;
+}
+
+.glossary-empty {
+  padding-block: 2rem;
+  text-align: center;
+  color: var(--color-muted);
+}
+
+/* Tablet: 2 columns */
+@media (min-width: 768px) {
+  .glossary-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  .glossary-card {
+    padding: 2rem;
+  }
+}
+
+/* Desktop: 3 columns, search and filters on one row */
+@media (min-width: 992px) {
+  .glossary-page {
+    padding-bottom: 1.875rem;
+  }
+
+  .glossary-hero {
+    padding-block: 1.25rem 2.5rem;
+  }
+
+  .glossary-subtitle {
+    font-style: normal;
+  }
+
+  .glossary-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .glossary-search {
+    flex: 0 1 23.4rem;
+  }
+
+  .glossary-search-input {
+    padding-inline: 1.3rem;
+    border-color: var(--color-gold);
+    border-radius: 999px;
+  }
+
+  .glossary-search-input::placeholder {
+    color: var(--color-light);
+  }
+
+  .glossary-filters {
+    display: flex;
+    gap: 0.625rem;
+  }
+
+  .glossary-filter {
+    padding: 0.6rem 1.6rem;
+    border-color: var(--color-cream);
+    line-height: 1.2;
+  }
+
+  .glossary-filter[aria-pressed="true"] {
+    border-color: var(--color-gold);
+    background-color: var(--color-gold);
+    color: var(--color-bg);
+  }
+
+  .glossary-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .glossary-card {
+    --glossary-frame-color: color-mix(in srgb, var(--color-cream) 70%, transparent);
+
+    background-color: transparent;
+  }
+
+  .glossary-term {
+    color: var(--color-light);
+  }
+
+  .glossary-definition {
+    line-height: 1.2;
+  }
+}

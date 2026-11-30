@@ -154,7 +154,7 @@
 .game-title {
   margin: 0 0 1rem;
   font-size: clamp(2.25rem, 1.575rem + 2.7vw, 4rem);
-  color: var(--color-cream);
+  color: var(--color-gold);
 }
 
 .game-subtitle {
@@ -244,10 +244,13 @@
 
 /* Desktop */
 @media (min-width: 992px) {
-  .game-title,
+  .game-title {
+    color: var(--color-gold);
+  }
+
   .game-subtitle,
   .faction-detail-title {
-    color: var(--color-light);
+    color: var(--color-cream);
   }
 
   .game-title,

@@ -218,7 +218,6 @@ class MatchmakingApiTest {
         // Prima si scrivono i mazzi classificati: altrimenti Hibernate riscrive la riga di bruno con il punteggio vecchio
         forgetLoadedData();
         jdbcTemplate.update("UPDATE users SET rating = 1600 WHERE username = 'bruno_test'");
-        forgetLoadedData();
         for (int i = 0; i < 3; i++) {
             JsonNode match = json(playRanked(anna, annaDeck).andExpect(status().isCreated()));
             assertThat(match.path("opponent").path("username").asString()).isEqualTo("carla_test");
@@ -382,9 +381,15 @@ class MatchmakingApiTest {
         return jdbcTemplate.queryForObject("SELECT rating FROM users WHERE username = ?", Integer.class, username);
     }
 
+    // I crediti senza i premi delle missioni (#125): la prima partita del giorno completa anche la missione
+    // giornaliera di chi la avvia, che ha i suoi test
     private int credits(String username) {
         forgetLoadedData();
-        return jdbcTemplate.queryForObject("SELECT credits FROM users WHERE username = ?", Integer.class, username);
+        return jdbcTemplate.queryForObject("""
+                SELECT u.credits - COALESCE((SELECT SUM(t.amount) FROM credit_transactions t
+                                             WHERE t.user_id = u.id AND t.type = 'MISSION_REWARD'), 0)
+                FROM users u WHERE u.username = ?
+                """, Integer.class, username);
     }
 
     // I dati cambiati con JdbcTemplate o da un'altra richiesta: Hibernate deve rileggerli dal database

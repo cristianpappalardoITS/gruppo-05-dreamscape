@@ -1,0 +1,475 @@
+/* Amici e scambi (usano anche i pannelli della dashboard e le carte della collezione) */
+
+.social-content .collection-title-row h1 {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: clamp(26px, 2.6vw, 38px);
+  font-weight: 400;
+  font-variant: small-caps;
+}
+
+.social-message {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(98, 180, 124, .15);
+  color: #b8e6c6;
+}
+
+.social-columns {
+  margin-bottom: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.social-list {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.social-list li {
+  padding: 10px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--input-border);
+}
+
+.social-list li:first-child {
+  border-top: 0;
+}
+
+.social-list small {
+  margin-left: 8px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.social-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.social-action {
+  padding: 7px 14px;
+  border: 1px solid var(--gold-primary);
+  border-radius: 8px;
+  background: var(--gold-primary);
+  color: var(--bg-dark);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.social-action--quiet {
+  background: transparent;
+  color: var(--text-light);
+  border-color: var(--input-border);
+}
+
+/* Scambi */
+.trade-tabs {
+  margin-bottom: 20px;
+  display: flex;
+  gap: 8px;
+}
+
+.trade-tabs button {
+  padding: 8px 18px;
+  border: 1px solid var(--input-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-light);
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+.trade-tabs button.is-active {
+  border-color: var(--gold-primary);
+  background: var(--gold-primary);
+  color: var(--bg-dark);
+}
+
+.trade-list {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  list-style: none;
+}
+
+.trade__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.trade-status {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.trade-status--pending { background: rgba(201, 149, 93, .2); color: var(--gold-hover); }
+.trade-status--accepted { background: rgba(98, 180, 124, .18); color: #8fd4a4; }
+.trade-status--rejected,
+.trade-status--cancelled { background: rgba(150, 147, 162, .18); color: var(--text-muted); }
+
+.trade__message {
+  margin: 10px 0 0;
+  color: #d8d2dc;
+  font-family: var(--font-editorial);
+  font-size: 17px;
+  font-style: italic;
+}
+
+.trade__sides {
+  margin: 14px 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.trade__sides h3 {
+  margin: 0 0 8px;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.trade__date {
+  margin: 0 0 12px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* Carte di un lato dello scambio, nell'elenco degli scambi */
+.trade-cards {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  list-style: none;
+}
+
+.trade-cards li {
+  position: relative;
+  width: 110px;
+}
+
+.trade-confirm {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--gold-primary);
+  border-radius: 10px;
+  background: rgba(201, 149, 93, .1);
+}
+
+.trade-confirm p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.trade-warnings {
+  margin: 8px 0 12px;
+  padding-left: 20px;
+  color: #f0d6b8;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Nuovo scambio, come nel mockup */
+.trade-friend {
+  margin: 0 0 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.trade-friend select {
+  min-width: 220px;
+  padding: 9px 12px;
+  border: 1px solid var(--input-border);
+  border-radius: 999px;
+  background: var(--input-bg);
+  color: var(--text-light);
+  font-family: var(--font-body);
+  font-size: 15px;
+}
+
+/* Le due offerte affiancate, con il simbolo dello scambio in mezzo */
+.trade-offers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+}
+
+.trade-side {
+  min-height: 300px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(201, 149, 93, .55);
+  border-radius: 16px;
+}
+
+.trade-side__header {
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.trade-side__header h2 {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.trade-side__count {
+  flex: 0 0 auto;
+  padding: 5px 20px;
+  white-space: nowrap;
+  border: 1px solid var(--text-light);
+  border-radius: 999px;
+  font-size: 14px;
+}
+
+.trade-side__cards {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+  list-style: none;
+}
+
+.trade-side__cards li {
+  position: relative;
+  width: clamp(110px, 10vw, 150px);
+}
+
+.trade-side__remove {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #e8dcc8;
+  color: #1d1a22;
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.trade-side__remove:hover,
+.trade-side__remove:focus-visible {
+  background: var(--gold-hover);
+}
+
+.trade-side__empty {
+  margin: auto 0;
+  color: var(--text-muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.trade-side__note {
+  margin: 14px 0 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.trade-offers__swap {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--gold-primary);
+  color: #1d1a22;
+}
+
+.trade-offers__swap svg {
+  width: 24px;
+  height: 24px;
+}
+
+.trade-message {
+  max-width: 520px;
+  margin: 22px auto 0;
+}
+
+/* Annulla e Conferma offerta, centrati */
+.trade-actions {
+  margin-top: 22px;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.trade-actions .home-button {
+  min-width: 200px;
+  min-height: 50px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.trade-actions .home-button:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+.trade-actions__note {
+  margin: 12px 0 28px;
+  color: var(--text-muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.trade-new .trade-confirm {
+  max-width: 640px;
+  margin: 20px auto 0;
+}
+
+/* Collezione in basso: schede (tue carte, carte dell'amico) e ricerca */
+.trade-pool {
+  padding: 18px 20px 22px;
+  border-radius: 16px;
+  background: var(--card-bg);
+}
+
+.trade-pool__header {
+  margin-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.trade-pool__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.trade-pool__tabs button {
+  padding: 4px 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.trade-pool__tabs button.is-active {
+  border-bottom-color: var(--gold-primary);
+  color: var(--text-light);
+}
+
+.trade-pool__search {
+  width: min(100%, 280px);
+  padding: 8px 16px;
+  border: 1px solid var(--input-border);
+  border-radius: 999px;
+  background: var(--input-bg);
+  color: var(--text-light);
+  font-family: var(--font-body);
+}
+
+.trade-pool__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 18px;
+}
+
+.trade-pool__tile {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.trade-pool__tile.is-maxed .grid-card {
+  opacity: .45;
+}
+
+.trade-pool__add {
+  padding: 5px 8px;
+  border: 1px solid rgba(201, 149, 93, .7);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--gold-hover);
+  font-family: var(--font-body);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.trade-pool__add.is-chosen {
+  border-color: var(--gold-primary);
+}
+
+.trade-pool__add:disabled {
+  cursor: default;
+}
+
+@media (max-width: 800px) {
+  .social-columns,
+  .trade__sides {
+    grid-template-columns: 1fr;
+  }
+
+  .trade-offers {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .trade-side {
+    width: 100%;
+    min-height: 220px;
+  }
+
+  .trade-offers__swap {
+    transform: rotate(90deg);
+  }
+
+  .trade-actions .home-button {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .trade-pool__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

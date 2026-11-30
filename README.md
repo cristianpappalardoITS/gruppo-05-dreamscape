@@ -60,6 +60,8 @@ docker compose up --build
 ```
 Database, motore, backend e frontend partono insieme. Il gioco è su `http://localhost:8000` (utenti di prova come sotto, es. `anna_test`), le email del recupero password su `http://localhost:8025`, le API su `http://localhost:8000/swagger-ui.html`. Si ferma con `docker compose down`; i dati restano in un volume (`docker compose down -v` li cancella). Le porte si cambiano con `FRONTEND_PORT` e `MAILPIT_PORT`.
 
+Il frontend di riserva (la copia del 30/11, vedi il suo [README](sviluppo/frontend-riserva/README.md)) parte solo se lo si chiede, su `http://localhost:8001`: `docker compose --profile riserva up --build`, e si ferma con `docker compose --profile riserva down`.
+
 ### Per sviluppare
 
 Servono Git, Java 25, Docker Desktop (acceso) e Node.js. I passi completi, con i controlli, sono nel capitolo 1 della [guida per il frontend](docs/api/guida-frontend.md).
@@ -97,7 +99,8 @@ gruppo-05-dreamscape/
 ├── sviluppo/
 │   ├── engine/    # Motore di gioco: microservizio (nucleo Java puro + servizio)
 │   ├── backend/   # Applicazione Spring Boot (portale + API REST); migration e dati di prova in src/main/resources/db
-│   └── frontend/  # Frontend React con Vite
+│   ├── frontend/  # Frontend React con Vite
+│   └── frontend-riserva/  # Copia del frontend del 30/11: guida e riserva, non si sviluppa qui
 ├── carte/       # Set di carte di prova: cornici, illustrazioni, carte finite, script, effetti
 ├── docs/        # Documentazione e linee guida
 └── .github/     # Template di issue e pull request

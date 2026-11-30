@@ -67,6 +67,12 @@ public final class AdminExceptions {
         }
     }
 
+    public static class ContactMessageNotFoundException extends ApiException {
+        public ContactMessageNotFoundException() {
+            super(HttpStatus.NOT_FOUND, "CONTACT_MESSAGE_NOT_FOUND", "Messaggio non trovato.");
+        }
+    }
+
     // Fazione, rarità o modalità con un codice che non esiste (configurazione del gioco)
     public static class ConfigNotFoundException extends ApiException {
         public ConfigNotFoundException(String code, String message) {

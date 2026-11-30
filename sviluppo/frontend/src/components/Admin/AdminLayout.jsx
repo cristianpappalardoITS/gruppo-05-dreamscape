@@ -4,7 +4,7 @@ import '../../styles/home.css';
 import '../Collezione/Collezione.css';
 import './Admin.css';
 
-// Le pagine del backoffice (schema.md, pagine del sito). Messaggi arriva con il form Contatti (#162)
+// Le pagine del backoffice (schema.md, pagine del sito)
 const adminLinks = [
   { label: 'Dashboard', href: '/admin', exact: true },
   { label: 'Carte', href: '/admin/carte' },

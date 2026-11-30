@@ -148,6 +148,10 @@
   line-height: 1.5;
 }
 
+.admin-panel__intro a {
+  color: var(--gold-hover);
+}
+
 /* Numeri della Dashboard admin */
 .admin-stats {
   margin-bottom: 24px;
@@ -469,6 +473,7 @@
 .admin-row-actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
 }
 

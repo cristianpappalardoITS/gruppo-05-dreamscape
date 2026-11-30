@@ -14,6 +14,7 @@ import jakarta.persistence.Table;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 // Una missione (V9, decisione 015): oggi la giornaliera "Gioca una partita" e la settimanale "Vinci 5 partite".
 // Una missione nuova è una riga in più
@@ -48,6 +49,8 @@ public class Mission {
     @Column(name = "goal_count", nullable = false)
     private int goalCount;
 
+    // Il premio si cambia dal backoffice
+    @Setter
     @Column(name = "reward_credits", nullable = false)
     private int rewardCredits;
 

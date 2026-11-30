@@ -1612,7 +1612,7 @@ Il risultato:
 
 Le carte e i pacchetti non si cancellano: si disattivano (`isActive: false`). Un giocatore che chiama `/admin/...` riceve `403`.
 
-**Pronti:** carte, caricamento delle immagini, pacchetti, Dashboard admin, fazioni, rarità e modalità (#95), soglie e premi delle leghe (#106). **Da fare:** premi delle missioni (con le missioni, #125) e messaggi (con il form Contatti, #162).
+**Pronti:** carte, caricamento delle immagini, pacchetti, Dashboard admin, fazioni, rarità e modalità (#95), soglie e premi delle leghe (#106), premi delle missioni e messaggi del form Contatti (#95).
 
 #### Carte: `GET/POST /admin/cards`, `GET/PUT /admin/cards/{cardId}`
 
@@ -1632,7 +1632,7 @@ Una carta del backoffice (dati salvati, non quelli presi dalla carta base):
 
 - `deckCount`: in quanti mazzi è usata la carta, contando anche la sua full art. Prima di disattivarla conviene chiedere conferma: "12 mazzi diventeranno non validi".
 - `POST` (risponde `201`) e `PUT` (risponde `200`) mandano gli stessi campi, senza `id` e `deckCount`. Con `PUT` si mandano tutti i dati della carta: quelli mancanti si svuotano (es. senza `effectCode` l'effetto si toglie). Fanno eccezione l'illustrazione e il ritaglio: se `illustrationUrl`, `illustrationThumbUrl` o `illustrationFocusY` mancano, restano come sono; per togliere l'illustrazione si mandano le due URL vuote (`""`).
-- **Lord e full art:** la carta che fa da Lord di una fazione non cambia fazione e resta Leggendaria; una carta con la full art resta Leggendaria. Altrimenti `400 VALIDATION_ERROR` sul campo `factionCode` o `rarityCode`.
+- **Lord e full art:** la carta che fa da Lord di una fazione non cambia fazione e resta Leggendaria; una carta con la full art resta Leggendaria. Altrimenti `400 VALIDATION_ERROR` sul campo `factionCode` o `rarityCode`. Il Lord non si può disattivare (campo `isActive`); la sua full art sì.
 - **Carta normale:** obbligatori `code` (lettere maiuscole, numeri e trattini), `name`, `attack`, `defense` (da 1 a 99), `factionCode`, `rarityCode`, `cardSetCode`. `effectCode` è facoltativo; `effectValue` c'è solo per gli effetti con la X (da 1 a 20). `illustrationFocusY` va da 0 a 1 (di base 0,40).
 - **Full art:** solo `code` (il codice della carta base + `-FA`, es. `BASE-013-FA`), `baseCardId`, l'illustrazione e `isActive`. Oggi solo per le Leggendarie, una per carta. Nome, testi, statistiche ed effetto restano vuoti: li prende dalla carta base.
 - Il codice e la carta base non si cambiano.
@@ -1705,6 +1705,45 @@ Errori: `409 PACK_NAME_TAKEN`, `404 PACK_NOT_FOUND`, `400 VALIDATION_ERROR` (es.
 - Le leghe già raggiunte restano tali. Se si abbassa una soglia, chi è già sopra entra nella lega, con il premio, alla sua prossima classificata.
 
 Errori: `400 VALIDATION_ERROR` con il campo sbagliato in `fieldErrors` (es. `leagues[2].minRating`: "Ogni lega deve partire da un punteggio più alto della lega prima.").
+
+#### Missioni: `GET/PUT /admin/missions`
+
+`GET /admin/missions` restituisce tutte le missioni, anche spente, prima le giornaliere e poi le settimanali:
+
+```json
+[
+  { "code": "DAILY_PLAY", "name": "Missione giornaliera", "description": "Gioca una partita.", "period": "DAILY",
+    "goalCount": 1, "matchType": null, "rewardCredits": 100, "isActive": true },
+  { "code": "WEEKLY_WIN", "name": "Obiettivo settimanale", "description": "Vinci 5 partite.", "period": "WEEKLY",
+    "goalCount": 5, "matchType": "RANKED", "rewardCredits": 250, "isActive": true }
+]
+```
+
+`PUT /admin/missions` cambia i premi di **tutte** le missioni insieme e risponde con le missioni aggiornate:
+
+```json
+{ "missions": [ { "code": "DAILY_PLAY", "rewardCredits": 100 }, { "code": "WEEKLY_WIN", "rewardCredits": 250 } ] }
+```
+
+- Ogni missione una volta sola, in qualunque ordine. Il premio va da 0 (nessun premio) a 100000. Testi, periodi e obiettivi non si cambiano.
+- Il premio nuovo vale per le missioni completate da adesso.
+
+Errori: `400 VALIDATION_ERROR` con il campo sbagliato in `fieldErrors` (es. `missions[0].rewardCredits`).
+
+#### Messaggi: `GET /admin/contact-messages`, `PUT /admin/contact-messages/{messageId}`
+
+`GET /admin/contact-messages?status=NEW&page=0&size=20` è una lista a pagine, dal messaggio più recente. `status` è facoltativo: `NEW` (da leggere), `READ` (letto), `ARCHIVED` (archiviato).
+
+```json
+{ "id": "019a3010-1b2c-7d3e-8f40-a1b2c3d4e5f6", "user": { "id": "…", "username": "lucida" }, "name": "Giulia",
+  "email": "giulia@example.com", "message": "Quando arrivano i nuovi pacchetti?", "status": "NEW",
+  "createdAt": "2026-11-30T10:15:00Z", "readAt": null }
+```
+
+- `user` è `null` se chi ha scritto non aveva fatto l'accesso. `readAt` è la prima volta che è stato letto.
+- `PUT /admin/contact-messages/{messageId}` con `{ "status": "READ" }` cambia lo stato e risponde con il messaggio aggiornato. I messaggi non si cancellano.
+
+Errori: `404 CONTACT_MESSAGE_NOT_FOUND`; `400 MALFORMED_REQUEST` per uno stato che non esiste.
 
 #### Dashboard admin: `GET /admin/stats`
 
@@ -1969,6 +2008,8 @@ Accesso: **pubblico** = senza accesso; **utente** = serve il token; **admin** = 
 | `GET /admin/packs`, `GET /admin/packs/{packId}` | admin | Tutti i pacchetti, anche spenti |
 | `POST /admin/packs`, `PUT /admin/packs/{packId}` | admin | Nuovo pacchetto; modifica di slot, copertine, prezzo e vendita |
 | `GET /admin/leagues`, `PUT /admin/leagues` | admin | Soglie e premi delle leghe |
+| `GET /admin/missions`, `PUT /admin/missions` | admin | Premi delle missioni |
+| `GET /admin/contact-messages`, `PUT /admin/contact-messages/{messageId}` | admin | Messaggi del form Contatti |
 | `GET /admin/stats` | admin | I numeri della Dashboard admin |
 | `GET /admin/factions`, `PUT /admin/factions/{code}` | admin | Testi e vantaggi delle fazioni |
 | `GET /admin/rarities`, `PUT /admin/rarities/{code}` | admin | Limiti delle rarità nei mazzi |
@@ -1980,8 +2021,6 @@ Accesso: **pubblico** = senza accesso; **utente** = serve il token; **admin** = 
 | Metodo e indirizzo | Accesso | A cosa serve | Issue | Chi | Sprint |
 |--------------------|---------|--------------|-------|-----|--------|
 | `POST /contact-messages` | pubblico | Form Contatti | #162 | Nicolas | 5 |
-| `GET/PUT /admin/missions` | admin | Premi delle missioni | #95 | Cristian | dopo la #125 |
-| `GET /admin/contact-messages`, `PUT /admin/contact-messages/{messageId}` | admin | Messaggi del form Contatti | #95 | Cristian | dopo la #162 |
 
 Sprint 5: 16-22/11, prima del SAL del 23/11. Sprint 6: 23-29/11.
 
@@ -2023,6 +2062,7 @@ Sprint 5: 16-22/11, prima del SAL del 23/11. Sprint 6: 23-29/11.
 | `GOOGLE_EMAIL_NOT_VERIFIED` | 403 | Email dell'account Google non verificata |
 | `GOOGLE_ACCOUNT_CONFLICT` | 409 | Account già collegato a un altro account Google |
 | `GOOGLE_LOGIN_DISABLED` | 503 | Accesso con Google non attivo: si nasconde il pulsante |
+| `CONTACT_MESSAGE_NOT_FOUND` | 404 | Messaggio del form Contatti che non esiste (backoffice) |
 | `USER_NOT_FOUND` | 404 | Giocatore che non esiste o ha cancellato l'account |
 | `CANNOT_FRIEND_YOURSELF` | 400 | Richiesta di amicizia a se stessi |
 | `ALREADY_FRIENDS` | 409 | Siete già amici |

@@ -23,6 +23,7 @@ import it.somnia.dreamscape.api.card.model.Rarity;
 import it.somnia.dreamscape.api.card.repository.CardSetRepository;
 import it.somnia.dreamscape.api.card.repository.FactionRepository;
 import it.somnia.dreamscape.api.card.repository.RarityRepository;
+import it.somnia.dreamscape.api.common.exception.DatabaseConstraints;
 import it.somnia.dreamscape.api.pack.model.Pack;
 import it.somnia.dreamscape.api.pack.model.PackCover;
 import it.somnia.dreamscape.api.pack.model.PackSlot;
@@ -150,7 +151,7 @@ public class AdminPackService {
         try {
             packRepository.saveAndFlush(pack);
         } catch (DataIntegrityViolationException e) {
-            if (String.valueOf(e.getMostSpecificCause().getMessage()).contains("uq_packs_name")) {
+            if (DatabaseConstraints.isViolated(e, "uq_packs_name")) {
                 throw new PackNameTakenException();
             }
             throw e;

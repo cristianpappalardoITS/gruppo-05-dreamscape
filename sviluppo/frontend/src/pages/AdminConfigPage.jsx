@@ -4,15 +4,15 @@ import AdminLayout from '../components/Admin/AdminLayout';
 import AdminField from '../components/Admin/AdminField';
 
 // Configurazione del gioco: fazioni e vantaggi, limiti delle rarità, punti vita e round della modalità,
-// soglie e premi delle leghe. Codici, ordine e carta Lord non cambiano; i cambi valgono da subito
-// (anche nelle pagine pubbliche: GET /factions, GET /rules). Le missioni arrivano con la #125.
+// soglie e premi delle leghe, premi delle missioni. Codici, ordine e carta Lord non cambiano; i cambi valgono da subito
+// (anche nelle pagine pubbliche: GET /factions, GET /rules).
 export default function AdminConfigPage() {
   const [config, setConfig] = useState(null);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    Promise.all([api('/admin/factions'), api('/admin/rarities'), api('/admin/game-modes'), api('/admin/leagues'), api('/rules')])
-      .then(([factions, rarities, gameModes, leagues, rules]) => setConfig({ factions, rarities, gameModes, leagues, deckSize: rules.deckSize }))
+    Promise.all([api('/admin/factions'), api('/admin/rarities'), api('/admin/game-modes'), api('/admin/leagues'), api('/admin/missions'), api('/rules')])
+      .then(([factions, rarities, gameModes, leagues, missions, rules]) => setConfig({ factions, rarities, gameModes, leagues, missions, deckSize: rules.deckSize }))
       .catch(setError);
   }, []);
 
@@ -27,6 +27,7 @@ export default function AdminConfigPage() {
             <a className="admin-button admin-button--small" href="#rarita">Rarità</a>
             <a className="admin-button admin-button--small" href="#modalita">Modalità</a>
             <a className="admin-button admin-button--small" href="#leghe">Leghe</a>
+            <a className="admin-button admin-button--small" href="#missioni">Missioni</a>
           </nav>
 
           <section id="fazioni" className="admin-panel" aria-labelledby="factions-title">
@@ -47,10 +48,7 @@ export default function AdminConfigPage() {
 
           <LeaguesForm leagues={config.leagues} />
 
-          <section className="admin-panel" aria-labelledby="missions-title">
-            <h2 id="missions-title">Missioni</h2>
-            <p className="admin-panel__intro">I premi delle missioni si cambieranno da qui quando ci saranno le missioni (#125).</p>
-          </section>
+          <MissionsForm missions={config.missions} />
         </>
       )}
     </AdminLayout>
@@ -363,6 +361,79 @@ function LeaguesForm({ leagues }) {
         </div>
         <div className="admin-form-actions">
           <button type="submit" className="admin-button admin-button--filled" disabled={saving}>{saving ? 'Salvataggio...' : 'Salva le leghe'}</button>
+        </div>
+        <SaveResult error={error} saved={saved} />
+      </form>
+    </section>
+  );
+}
+
+const missionPeriods = { DAILY: 'Ogni giorno', WEEKLY: 'Ogni settimana' };
+const missionMatches = { RANKED: 'Solo classificate', CASUAL: 'Solo rapide' };
+
+// Premi delle missioni: PUT /admin/missions con tutte le missioni insieme
+function MissionsForm({ missions }) {
+  const [rows, setRows] = useState(() => missions.map((mission) => ({ ...mission })));
+  const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const [error, setError] = useState(null);
+  const fieldErrors = errorsByField(error);
+
+  const setReward = (index, rewardCredits) => setRows((current) => current.map((row, position) => (position === index ? { ...row, rewardCredits } : row)));
+
+  const save = async (event) => {
+    event.preventDefault();
+    setSaving(true);
+    setSaved(false);
+    setError(null);
+    try {
+      const updated = await api('/admin/missions', {
+        method: 'PUT',
+        // Un campo vuoto si manda come null: il backend chiede di scrivere il premio
+        body: { missions: rows.map((row) => ({ code: row.code, rewardCredits: row.rewardCredits === '' ? null : Number(row.rewardCredits) })) },
+      });
+      setRows(updated.map((mission) => ({ ...mission })));
+      setSaved(true);
+    } catch (err) {
+      setError(err);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <section id="missioni" className="admin-panel" aria-labelledby="missions-title">
+      <h2 id="missions-title">Missioni</h2>
+      <p className="admin-panel__intro">Il premio in Dream Credits di ogni missione. Vale per le missioni completate da adesso: quelle già completate tengono il loro. Testi, periodi e obiettivi non si cambiano.</p>
+      <form onSubmit={save} noValidate>
+        <div className="admin-table-wrapper">
+          <table className="admin-table">
+            <thead>
+              <tr>
+                <th scope="col">Missione</th>
+                <th scope="col" className="admin-optional">Cosa chiede</th>
+                <th scope="col">Quando</th>
+                <th scope="col" className="admin-optional">Partite che contano</th>
+                <th scope="col">Premio (DC)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row, index) => (
+                <tr key={row.code} className={row.isActive ? undefined : 'is-off'}>
+                  <td>{row.name}</td>
+                  <td className="admin-optional">{row.description}</td>
+                  <td>{missionPeriods[row.period] ?? row.period}</td>
+                  <td className="admin-optional">{missionMatches[row.matchType] ?? 'Tutte'}</td>
+                  <td>
+                    <input type="number" min="0" value={row.rewardCredits} onChange={(event) => setReward(index, event.target.value)} aria-label={`Premio di ${row.name}`} aria-invalid={Boolean(fieldErrors[`missions[${index}].rewardCredits`])} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="admin-form-actions">
+          <button type="submit" className="admin-button admin-button--filled" disabled={saving}>{saving ? 'Salvataggio...' : 'Salva le missioni'}</button>
         </div>
         <SaveResult error={error} saved={saved} />
       </form>

@@ -12,7 +12,7 @@ if (index && toggle && current && links.length && sections.length) {
     toggle.setAttribute("aria-expanded", String(isOpen));
     toggle.setAttribute(
       "aria-label",
-      isOpen ? "Chiudi l’indice" : "Apri l’indice",
+      isOpen ? "Chiudi l'indice" : "Apri l'indice",
     );
   };
 

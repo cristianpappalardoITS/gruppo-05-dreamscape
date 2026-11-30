@@ -291,6 +291,19 @@ class AdminCardApiTest extends AdminApiTestSupport {
     }
 
     @Test
+    void updateCard_lordDeactivated_isRefused() throws Exception {
+        String lord = jdbcTemplate.queryForObject("SELECT c.code FROM factions f JOIN cards c ON c.id = f.lord_card_id "
+                + "WHERE f.code = 'DREAMS'", String.class);
+        ObjectNode card = cardRequest(lord);
+        card.put("isActive", false);
+
+        updateCard(lord, card)
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.fieldErrors[0].field").value("isActive"))
+                .andExpect(jsonPath("$.message").value("Questa carta è il Lord di Dreams: non si può disattivare."));
+    }
+
+    @Test
     void updateCard_legendaryWithFullArtNoLongerLegendary_isRefused() throws Exception {
         // Given: TEST-026 ha la sua full art (V900)
         ObjectNode card = cardRequest("TEST-026");

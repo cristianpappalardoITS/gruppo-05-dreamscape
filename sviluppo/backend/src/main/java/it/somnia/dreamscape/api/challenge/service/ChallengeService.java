@@ -24,6 +24,7 @@ import it.somnia.dreamscape.api.challenge.service.ChallengeExceptions.ChallengeN
 import it.somnia.dreamscape.api.challenge.service.ChallengeExceptions.ChallengeNotPendingException;
 import it.somnia.dreamscape.api.challenge.service.ChallengeExceptions.ChallengerDeckInvalidException;
 import it.somnia.dreamscape.api.challenge.service.ChallengeExceptions.InvalidChallengeException;
+import it.somnia.dreamscape.api.common.exception.DatabaseConstraints;
 import it.somnia.dreamscape.api.deck.service.DeckCheck;
 import it.somnia.dreamscape.api.deck.service.DeckExceptions.DeckNotFoundException;
 import it.somnia.dreamscape.api.deck.service.DeckExceptions.InvalidDeckException;
@@ -128,7 +129,7 @@ public class ChallengeService {
             challengeRepository.saveAndFlush(challenge);
         } catch (DataIntegrityViolationException e) {
             // Due sfide tra gli stessi amici nello stesso momento: il database ferma la seconda
-            if (String.valueOf(e.getMostSpecificCause().getMessage()).contains("uq_challenges_pending_pair")) {
+            if (DatabaseConstraints.isViolated(e, "uq_challenges_pending_pair")) {
                 throw new ChallengeAlreadyPendingException();
             }
             throw e;

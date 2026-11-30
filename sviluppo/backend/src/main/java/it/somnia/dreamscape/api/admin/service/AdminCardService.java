@@ -39,6 +39,7 @@ import it.somnia.dreamscape.api.card.repository.FactionRepository;
 import it.somnia.dreamscape.api.card.repository.RarityRepository;
 import it.somnia.dreamscape.api.card.service.CardExceptions.CardNotFoundException;
 import it.somnia.dreamscape.api.common.dto.response.PageResponse;
+import it.somnia.dreamscape.api.common.exception.DatabaseConstraints;
 import it.somnia.dreamscape.api.deck.repository.DeckCardsRepository;
 import lombok.RequiredArgsConstructor;
 
@@ -187,6 +188,9 @@ public class AdminCardService {
         }
         applyIllustration(card, request, false);
         if (request.isActive() != null) {
+            if (!request.isActive()) {
+                checkNotLord(card);
+            }
             card.setActive(request.isActive());
         }
         saveCard(card);
@@ -194,6 +198,14 @@ public class AdminCardService {
             applyEffect(card, request, cardEffectRepository.findByCard(card).orElse(null));
         }
         return toResponse(card);
+    }
+
+    // Il Lord rappresenta la sua fazione nelle pagine e nei pacchetti: resta sempre attivo (la sua full art no)
+    private void checkNotLord(Card card) {
+        factionRepository.findByLordCard(card).ifPresent(faction -> {
+            throw new InvalidAdminFieldException("isActive",
+                    "Questa carta è il Lord di " + faction.getName() + ": non si può disattivare.");
+        });
     }
 
     // Una full art: codice della base + "-FA", solo per una Leggendaria normale che non ce l'ha ancora
@@ -288,14 +300,13 @@ public class AdminCardService {
         try {
             cardRepository.saveAndFlush(card);
         } catch (DataIntegrityViolationException e) {
-            String cause = String.valueOf(e.getMostSpecificCause().getMessage());
-            if (cause.contains("uq_cards_code")) {
+            if (DatabaseConstraints.isViolated(e, "uq_cards_code")) {
                 throw new CardCodeTakenException();
             }
-            if (cause.contains("uq_cards_name")) {
+            if (DatabaseConstraints.isViolated(e, "uq_cards_name")) {
                 throw new CardNameTakenException();
             }
-            if (cause.contains("uq_cards_full_art")) {
+            if (DatabaseConstraints.isViolated(e, "uq_cards_full_art")) {
                 throw new FullArtExistsException();
             }
             throw e;

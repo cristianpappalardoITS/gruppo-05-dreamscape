@@ -13,6 +13,8 @@
 
   <header class="site-header">
     <div class="container site-header-inner">
+
+      <!-- Logo -->
       <a class="logo-link" href="/" aria-label="Dreamscape, torna alla home">
         <img class="logo" src="../assets/images/logo/dreamscape-logo-header.svg" alt="Logo di Dreamscape">
       </a>
@@ -24,20 +26,26 @@
           <span class="hamburger-line"></span>
         </button>
 
-        <ul id="main-menu" class="menu-list">
-          <li><a class="menu-link" href="../index.html">Home</a></li>
-          <li><a class="menu-link" href="../pages/game.html">Gioco</a></li>
-          <li><a class="menu-link" href="../pages/rules.html">Regolamento</a></li>
-          <li><a class="menu-link" href="../pages/glossary.html">Glossario</a></li>
-          <li><a class="menu-link" href="../pages/about-us.html">Chi siamo</a></li>
-          <li><a class="menu-link" href="#" aria-current="page">FAQ</a></li>
-          <li>
-            <a class="menu-link account-link" href="#">
-              <img class="account-icon" src="../assets/images/icons/account.svg" alt="">
-              <span class="account-label">Accedi</span>
-            </a>
-          </li>
-        </ul>
+        <!-- Dropdown on mobile, part of the grid on desktop -->
+        <div id="main-menu" class="menu-list">
+
+          <!-- Page links -->
+          <ul class="menu-links">
+            <li><a class="menu-link" href="../index.html">Home</a></li>
+            <li><a class="menu-link" href="/pages/gioco.html">Gioco</a></li>
+            <li><a class="menu-link" href="/pages/rules.html">Regolamento</a></li>
+            <li><a class="menu-link" href="/pages/glossary.html">Glossario</a></li>
+            <li><a class="menu-link" href="/pages/about-us.html">Chi siamo</a></li>
+            <li><a class="menu-link" href="#" aria-current="page">FAQ</a></li>
+          </ul>
+
+          <!-- Profile -->
+          <a class="menu-link account-link" href="/play/">
+            <img class="account-icon" src="../assets/images/icons/account.svg" alt="">
+            <span class="account-label">Accedi</span>
+          </a>
+
+        </div>
       </nav>
     </div>
   </header>
@@ -49,10 +57,8 @@
       <h1 class="section-title faq-title">Domande frequenti</h1>
 
       <!-- Section: Start -->
-      <details class="faq-section" id="iniziare" name="faq-sezioni">
-        <summary class="faq-section-summary">
-          <h2 class="faq-section-title">Iniziare</h2>
-        </summary>
+      <section class="faq-section" id="iniziare" aria-labelledby="iniziare-titolo">
+        <h2 class="faq-section-title" id="iniziare-titolo">Iniziare</h2>
 
         <div class="faq-questions">
 
@@ -100,13 +106,11 @@
           </details>
 
         </div>
-      </details>
+      </section>
 
       <!-- Section: Cards, packs and credits -->
-      <details class="faq-section" id="carte-pacchetti-crediti" name="faq-sezioni">
-        <summary class="faq-section-summary">
-          <h2 class="faq-section-title">Carte, pacchetti e crediti</h2>
-        </summary>
+      <section class="faq-section" id="carte-pacchetti-crediti" aria-labelledby="carte-pacchetti-crediti-titolo">
+        <h2 class="faq-section-title" id="carte-pacchetti-crediti-titolo">Carte, pacchetti e crediti</h2>
 
         <div class="faq-questions">
 
@@ -184,13 +188,11 @@
           </details>
 
         </div>
-      </details>
+      </section>
 
       <!-- Section: Matches and trades -->
-      <details class="faq-section" id="partite-scambi" name="faq-sezioni">
-        <summary class="faq-section-summary">
-          <h2 class="faq-section-title">Partite e scambi</h2>
-        </summary>
+      <section class="faq-section" id="partite-scambi" aria-labelledby="partite-scambi-titolo">
+        <h2 class="faq-section-title" id="partite-scambi-titolo">Partite e scambi</h2>
 
         <div class="faq-questions">
 
@@ -254,7 +256,7 @@
           </details>
 
         </div>
-      </details>
+      </section>
 
     </div>
   </main>

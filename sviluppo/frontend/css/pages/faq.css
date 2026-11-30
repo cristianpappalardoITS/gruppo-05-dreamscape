@@ -11,57 +11,17 @@
     border-bottom: 1px solid color-mix(in srgb, var(--color-light) 15%, transparent);
 }
 
-/* Summary (shared) */
-.faq-section-summary,
-.faq-question {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    cursor: pointer;
-    list-style: none;
-}
-
-/* Arrow icon */
-.faq-section-summary::after,
-.faq-question::after {
-    content: "";
-    flex-shrink: 0;
-    width: 0.6em;
-    height: 0.6em;
-    border-right: 2px solid var(--color-gold);
-    border-bottom: 2px solid var(--color-gold);
-    transform: rotate(45deg) translateY(-0.1em);
-    transition: transform 0.25s ease;
-}
-
-/* Arrow when open */
-details[open]>.faq-section-summary::after,
-details[open]>.faq-question::after {
-    transform: rotate(-135deg) translateY(-0.1em);
-}
-
-/* Keyboard focus */
-.faq-section-summary:focus-visible,
-.faq-question:focus-visible {
-    outline: 2px solid var(--color-gold);
-    outline-offset: 4px;
-    border-radius: 0.25rem;
-}
-
-/* Sections (level 1) */
+/* Sections (level 1, always open) */
 .faq-section {
     border-bottom: 1px solid color-mix(in srgb, var(--color-light) 15%, transparent);
-}
-
-.faq-section-summary {
-    padding-block: 1.25rem;
-    font-size: clamp(1.4rem, 1.1rem + 1.6vw, 2.25rem);
+    /* Space for the sticky header when a link points to the section */
+    scroll-margin-top: calc(var(--header-height) + 1rem);
 }
 
 .faq-section-title {
     margin: 0;
-    font-size: inherit;
+    padding-block: 1.25rem 0.5rem;
+    font-size: clamp(1.4rem, 1.1rem + 1.6vw, 2.25rem);
     text-transform: uppercase;
     color: var(--color-cream);
 }
@@ -70,9 +30,25 @@ details[open]>.faq-question::after {
     padding-bottom: 1rem;
 }
 
-/* Questions (level 2) */
+/* Questions (level 2, accordion) */
+.faq-item {
+    /* Space for the sticky header when a link points to the question */
+    scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+
 .faq-question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
     padding-block: 0.85rem;
+    cursor: pointer;
+    list-style: none;
+}
+
+/* Hide the default arrow */
+.faq-question::-webkit-details-marker {
+    display: none;
 }
 
 .faq-question-title {
@@ -81,9 +57,29 @@ details[open]>.faq-question::after {
     color: var(--color-cream);
 }
 
+/* Arrow icon */
 .faq-question::after {
-    font-size: 0.85rem;
+    content: "";
+    flex-shrink: 0;
+    width: 0.6em;
+    height: 0.6em;
     margin-right: 1em;
+    border-right: 2px solid var(--color-gold);
+    border-bottom: 2px solid var(--color-gold);
+    transform: rotate(45deg) translateY(-0.1em);
+    transition: transform 0.25s ease;
+}
+
+/* Arrow when open */
+details[open]>.faq-question::after {
+    transform: rotate(-135deg) translateY(-0.1em);
+}
+
+/* Keyboard focus */
+.faq-question:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 4px;
+    border-radius: 0.25rem;
 }
 
 /* Answers */
@@ -101,11 +97,6 @@ details[open]>.faq-question::after {
     color: var(--color-gold);
     text-decoration: underline;
     text-underline-offset: 0.2em;
-}
-
-.faq-answer a:hover,
-.faq-answer a:focus-visible {
-    color: var(--color-gold);
 }
 
 .faq-note {
@@ -157,7 +148,6 @@ details[open]>.faq-question::after {
             interpolate-size: allow-keywords;
         }
 
-        .faq-section::details-content,
         .faq-item::details-content {
             block-size: 0;
             overflow: hidden;
@@ -166,7 +156,6 @@ details[open]>.faq-question::after {
                 content-visibility 0.3s ease allow-discrete;
         }
 
-        .faq-section[open]::details-content,
         .faq-item[open]::details-content {
             block-size: auto;
         }
@@ -175,8 +164,6 @@ details[open]>.faq-question::after {
 
 /* No arrow animation if the user wants less motion */
 @media (prefers-reduced-motion: reduce) {
-
-    .faq-section-summary::after,
     .faq-question::after {
         transition: none;
     }
@@ -184,10 +171,6 @@ details[open]>.faq-question::after {
 
 /* Tablet and desktop */
 @media (min-width: 768px) {
-    .faq-section-title {
-        color: var(--color-cream);
-    }
-
     .faq-questions {
         padding-left: 1.25rem;
     }

@@ -11,14 +11,14 @@
 </head>
 <body>
 
-  <!-- Header -->
   <header class="site-header">
     <div class="container site-header-inner">
-      <a class="logo-link" href="../index.html" aria-label="Dreamscape, torna alla home">
+
+      <!-- Logo -->
+      <a class="logo-link" href="/" aria-label="Dreamscape, torna alla home">
         <img class="logo" src="../assets/images/logo/dreamscape-logo-header.svg" alt="Logo di Dreamscape">
       </a>
 
-      <!-- Main menu -->
       <nav class="navbar" aria-label="Navigazione principale">
         <button class="hamburger-menu" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="main-menu">
           <span class="hamburger-line"></span>
@@ -26,21 +26,26 @@
           <span class="hamburger-line"></span>
         </button>
 
-        <ul id="main-menu" class="menu-list">
-          <li><a class="menu-link" href="../index.html">Home</a></li>
-          <li><a class="menu-link" href="game.html" aria-current="page">Gioco</a></li>
-          <li><a class="menu-link" href="rules.html">Regolamento</a></li>
-          <li><a class="menu-link" href="glossary.html">Glossario</a></li>
-          <li><a class="menu-link" href="about-us.html">Chi siamo</a></li>
-          <li><a class="menu-link" href="faq.html">FAQ</a></li>
-          <li>
-            <!-- Account link -->
-            <a class="menu-link account-link" href="#">
-              <img class="account-icon" src="../assets/images/icons/account.svg" alt="">
-              <span class="account-label">Accedi</span>
-            </a>
-          </li>
-        </ul>
+        <!-- Dropdown on mobile, part of the grid on desktop -->
+        <div id="main-menu" class="menu-list">
+
+          <!-- Page links -->
+          <ul class="menu-links">
+            <li><a class="menu-link" href="../index.html">Home</a></li>
+            <li><a class="menu-link" href="#" aria-current="page">Gioco</a></li>
+            <li><a class="menu-link" href="/pages/rules.html">Regolamento</a></li>
+            <li><a class="menu-link" href="/pages/glossary.html">Glossario</a></li>
+            <li><a class="menu-link" href="/pages/about-us.html">Chi siamo</a></li>
+            <li><a class="menu-link" href="/pages/faq.html">FAQ</a></li>
+          </ul>
+
+          <!-- Profile -->
+          <a class="menu-link account-link" href="/play/">
+            <img class="account-icon" src="../assets/images/icons/account.svg" alt="">
+            <span class="account-label">Accedi</span>
+          </a>
+
+        </div>
       </nav>
     </div>
   </header>

@@ -1,0 +1,194 @@
+/* Page */
+.faq-page {
+    padding-block: var(--space-lg, 2rem) var(--space-xl, 4rem);
+}
+
+.faq-title {
+    color: var(--color-gold);
+    text-align: left;
+    margin-bottom: var(--space-md, 1.5rem);
+    padding-bottom: var(--space-md, 1.5rem);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-light) 15%, transparent);
+}
+
+/* Summary (shared) */
+.faq-section-summary,
+.faq-question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    cursor: pointer;
+    list-style: none;
+}
+
+/* Arrow icon */
+.faq-section-summary::after,
+.faq-question::after {
+    content: "";
+    flex-shrink: 0;
+    width: 0.6em;
+    height: 0.6em;
+    border-right: 2px solid var(--color-gold);
+    border-bottom: 2px solid var(--color-gold);
+    transform: rotate(45deg) translateY(-0.1em);
+    transition: transform 0.25s ease;
+}
+
+/* Arrow when open */
+details[open]>.faq-section-summary::after,
+details[open]>.faq-question::after {
+    transform: rotate(-135deg) translateY(-0.1em);
+}
+
+/* Keyboard focus */
+.faq-section-summary:focus-visible,
+.faq-question:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 4px;
+    border-radius: 0.25rem;
+}
+
+/* Sections (level 1) */
+.faq-section {
+    border-bottom: 1px solid color-mix(in srgb, var(--color-light) 15%, transparent);
+}
+
+.faq-section-summary {
+    padding-block: 1.25rem;
+    font-size: clamp(1.4rem, 1.1rem + 1.6vw, 2.25rem);
+}
+
+.faq-section-title {
+    margin: 0;
+    font-size: inherit;
+    text-transform: uppercase;
+    color: var(--color-cream);
+}
+
+.faq-questions {
+    padding-bottom: 1rem;
+}
+
+/* Questions (level 2) */
+.faq-question {
+    padding-block: 0.85rem;
+}
+
+.faq-question-title {
+    margin: 0;
+    font-size: clamp(1rem, 0.9rem + 0.6vw, 1.5rem);
+    color: var(--color-cream);
+}
+
+.faq-question::after {
+    font-size: 0.85rem;
+    margin-right: 1em;
+}
+
+/* Answers */
+.faq-answer {
+    padding-bottom: 1rem;
+    max-width: 70ch;
+    font-size: 0.95rem;
+}
+
+.faq-answer p+p {
+    margin-top: 0.75rem;
+}
+
+.faq-answer a {
+    color: var(--color-gold);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.faq-answer a:hover,
+.faq-answer a:focus-visible {
+    color: var(--color-gold);
+}
+
+.faq-note {
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+    opacity: 0.85;
+}
+
+/* Table */
+.table-wrap {
+    margin-block: 1rem;
+    overflow-x: auto;
+    max-width: 28rem;
+    border: 1px solid var(--color-gold);
+    border-radius: 0.5rem;
+}
+
+.faq-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.faq-table th,
+.faq-table td {
+    padding: 0.6rem 0.9rem;
+    text-align: left;
+    font-weight: 400;
+}
+
+.faq-table thead th {
+    font-weight: 700;
+    background-color: color-mix(in srgb, var(--color-blue) 70%, var(--color-bg));
+    color: var(--color-cream);
+}
+
+.faq-table tbody tr {
+    background-color: color-mix(in srgb, var(--color-light) 6%, var(--color-bg));
+}
+
+.faq-table tbody tr+tr {
+    border-top: 1px solid color-mix(in srgb, var(--color-light) 15%, transparent);
+}
+
+/* Open animation */
+@media (prefers-reduced-motion: no-preference) {
+    @supports (interpolate-size: allow-keywords) {
+        :root {
+            interpolate-size: allow-keywords;
+        }
+
+        .faq-section::details-content,
+        .faq-item::details-content {
+            block-size: 0;
+            overflow: hidden;
+            transition:
+                block-size 0.3s ease,
+                content-visibility 0.3s ease allow-discrete;
+        }
+
+        .faq-section[open]::details-content,
+        .faq-item[open]::details-content {
+            block-size: auto;
+        }
+    }
+}
+
+/* No arrow animation if the user wants less motion */
+@media (prefers-reduced-motion: reduce) {
+
+    .faq-section-summary::after,
+    .faq-question::after {
+        transition: none;
+    }
+}
+
+/* Tablet and desktop */
+@media (min-width: 768px) {
+    .faq-section-title {
+        color: var(--color-cream);
+    }
+
+    .faq-questions {
+        padding-left: 1.25rem;
+    }
+}

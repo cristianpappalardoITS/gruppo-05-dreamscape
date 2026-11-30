@@ -498,7 +498,7 @@ Mandate:
 
 Ricevete **sempre** `202`, anche se l'email non è registrata: così nessuno può scoprire chi è iscritto. La pagina mostra sempre lo stesso messaggio, es. "Se l'email è registrata, ti abbiamo mandato un link".
 
-L'email contiene un link a `nuova-password.html?token=...` (indirizzo da confermare con chi fa la pagina). Il link vale **1 ora** e una volta sola. In sviluppo l'email si legge in Mailpit, `http://localhost:8025`.
+L'email contiene un link alla pagina **Nuova password** del frontend, `/nuova-password?token=...` (in sviluppo `http://localhost:5173/nuova-password?token=...`; alla consegna l'indirizzo vero si mette in `PASSWORD_RESET_URL`). Il link vale **1 ora** e una volta sola. In sviluppo l'email si legge in Mailpit, `http://localhost:8025`.
 
 #### Nuova password: `POST /auth/password-resets`
 
@@ -1182,7 +1182,7 @@ Lo username non si cambia (è il nome visibile agli amici). La cancellazione ren
     "fullArtChance": 20.0,
     "factionCode": null,
     "availableUntil": null,
-    "imageUrl": null,
+    "imageUrl": "/images/packs/dream-pack-v1.webp",
     "covers": [],
     "slots": [
       { "cardCount": 3, "rarities": [ { "code": "COMMON", "chance": 100.0 } ] },
@@ -1194,7 +1194,7 @@ Lo username non si cambia (è il nome visibile agli amici). La cancellazione ren
 ```
 
 - Arrivano solo i pacchetti **in vendita in questo momento**, dal più economico. Set iniziale e pacchetti di benvenuto non ci sono: si ricevono nella pagina Benvenuto.
-- `imageUrl` è l'immagine del pacchetto (Dream Pack il retro delle carte, i pacchetti di fazione il loro Lord). Finché le immagini non ci sono arriva `null`: si mostra un'immagine generica del pacchetto.
+- `imageUrl` è l'immagine del pacchetto (Dream Pack il retro delle carte, i pacchetti di fazione il loro Lord): un WebP verticale 2:3 con lo sfondo trasparente, da mostrare intero (`object-fit: contain`), senza ritagliarlo. I sei pacchetti del negozio ce l'hanno tutti; un pacchetto nuovo creato dal backoffice può non averla ancora e allora arriva `null`: si mostra un'immagine generica del pacchetto.
 - Oggi nessun pacchetto ha copertine da scegliere ([decisione 030](../decisioni/030-nuovi-pacchetti.md)): `covers` arriva vuoto. Se in futuro un pacchetto ne avrà più di una, il giocatore ne sceglie una e il contenuto resta lo stesso.
 - `slots` serve a mostrare "3 Comuni, 1 Rara, 1 carta speciale: Rara 70%, Epica 25%, Leggendaria 5% (di cui full art 1%)". Le rarità di uno slot arrivano dalla più comune alla più rara; `chance` è già in percentuale.
 - `fullArtChance` è la percentuale delle **Leggendarie** che escono in full art, non del pacchetto: con 5% di Leggendaria e 20 di `fullArtChance` la full art esce nell'1% dei pacchetti (5 × 20 / 100).
@@ -1744,6 +1744,7 @@ Errori: `400 VALIDATION_ERROR` con il campo sbagliato in `fieldErrors` (es. `lea
 - **Rarità:** i limiti valgono da subito. I mazzi salvati che non li rispettano più diventano non validi (`isValid: false` e `problems` nella pagina Mazzi) e non si possono giocare finché il giocatore non li sistema: conviene chiedere conferma prima di abbassare un limite.
 - **Modalità:** oggi c'è solo `BASE`. I valori nuovi valgono per le partite giocate da adesso; quelle già giocate tengono i loro. Le carte per mazzo (20) non si cambiano: si leggono da `GET /rules`.
 - Tutto quello che si cambia qui si vede subito nelle pagine pubbliche (`GET /factions`, `GET /rules`).
+- Per il form delle carte: `GET /admin/effects` (gli effetti accesi, con `code`, `name`, `description`, `triggerEvent` e `hasValue`: se è `true` la carta ha il valore X) e `GET /admin/card-sets` (le espansioni, con `code`, `name`, `isActive`).
 
 Errori: `400 VALIDATION_ERROR` con il campo in `fieldErrors` (es. `advantages[0].targetFaction`: "Una fazione non può avere un vantaggio contro se stessa."), `404 FACTION_NOT_FOUND`, `RARITY_NOT_FOUND` o `GAME_MODE_NOT_FOUND`, `409 FACTION_NAME_TAKEN`.
 
@@ -1970,6 +1971,7 @@ Accesso: **pubblico** = senza accesso; **utente** = serve il token; **admin** = 
 | `GET /admin/factions`, `PUT /admin/factions/{code}` | admin | Testi e vantaggi delle fazioni |
 | `GET /admin/rarities`, `PUT /admin/rarities/{code}` | admin | Limiti delle rarità nei mazzi |
 | `GET /admin/game-modes`, `PUT /admin/game-modes/{code}` | admin | Punti vita iniziali e limite di round |
+| `GET /admin/effects`, `GET /admin/card-sets` | admin | Effetti assegnabili e espansioni, per il form delle carte |
 
 ### Da fare
 

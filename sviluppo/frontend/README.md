@@ -4,7 +4,7 @@ Frontend React e Vite del progetto Dreamscape. Come parlare con il backend è sp
 
 ## Avvio
 
-Serve il backend acceso su `http://localhost:8080` (vedi la guida, capitolo 3). Poi, da questa cartella:
+Serve il backend acceso su `http://localhost:8080` (vedi la guida, capitolo 3). Con i container è su `http://localhost:8000`: metti `BACKEND_URL=http://localhost:8000` in un file `.env.local` in questa cartella. Poi, da questa cartella:
 
 ```bash
 npm install

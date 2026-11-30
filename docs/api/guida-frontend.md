@@ -212,26 +212,15 @@ Sono password di prova, valide solo sul database del vostro computer. Le carte d
 
 Il frontend (Vite, `http://localhost:5173`) e il backend (`http://localhost:8080`) in sviluppo sono su due indirizzi diversi. Alla consegna invece sono sullo **stesso indirizzo**. Per avere in sviluppo la stessa situazione si dice a Vite di passare al backend tutto quello che inizia con `/api` e `/images`.
 
-Sostituite il contenuto di `sviluppo/frontend/vite.config.js` con questo:
+È già tutto in `sviluppo/frontend/vite.config.js`: non c'è niente da cambiare. Di base le chiamate vanno al backend avviato con `bootRun` (`http://localhost:8080`).
 
-```js
-import react from "@vitejs/plugin-react";
-import { defineConfig } from "vite";
+Chi usa i container (`docker compose up --build` dalla cartella `sviluppo`, senza Java) ha il backend su `http://localhost:8000`. Basta creare una volta il file `sviluppo/frontend/.env.local`, che resta solo sul proprio computer, con questa riga:
 
-export default defineConfig({
-  plugins: [react()],
-  server: {
-    // Le chiamate a /api e le immagini delle carte vanno al backend:
-    // così sito e API hanno lo stesso indirizzo, come alla consegna.
-    proxy: {
-      "/api": "http://localhost:8080",
-      "/images": "http://localhost:8080",
-    },
-  },
-});
+```text
+BACKEND_URL=http://localhost:8000
 ```
 
-Basta farlo una volta per tutto il gruppo: chi lo fa per primo lo mette in una pull request, gli altri lo ricevono con `git pull`.
+Poi si riavvia `npm run dev`.
 
 Perché serve:
 

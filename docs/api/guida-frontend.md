@@ -1586,7 +1586,15 @@ Il risultato:
 - Contro lo stesso avversario contano per il rank **al massimo 3 classificate al giorno** (da mezzanotte, ora italiana); le altre si giocano ma hanno `ratingChange: null`.
 - Il **premio** di una lega arriva solo la **prima volta** che ci si entra: chi scende e risale non lo riprende. I premi li decide Maie: finché non ci sono valgono 0 (gli importi dell'esempio sono inventati).
 - Soglie e premi si cambiano dal backoffice: non scriveteli nelle pagine, leggeteli sempre da qui.
-- Una classifica con gli altri giocatori (solo username e punteggio) si aggiunge se c'è tempo.
+- La **classifica** con gli altri giocatori è `GET /leaderboard?page=0&size=20` (utente): `page` da 0, `size` da 1 a 100, altrimenti `400 VALIDATION_ERROR`. Prima il punteggio più alto, a parità in ordine di username; senza admin e account cancellati. Degli altri giocatori ci sono solo id, username, punteggio e lega:
+
+{
+  "items": [
+    { "position": 1, "user": { "id": "…", "username": "bruno_test" }, "rating": 1532,
+      "league": { "code": "DREAMWEAVER", "name": "Dreamweaver" } }
+  ],
+  "page": 0, "size": 20, "totalItems": 8, "totalPages": 1
+}
 
 ### Backoffice 🛠️ (solo `role: ADMIN`)
 
@@ -1988,6 +1996,7 @@ Accesso: **pubblico** = senza accesso; **utente** = serve il token; **admin** = 
 | `POST /challenges/{challengeId}/cancel` | utente | Annulla (chi sfida) |
 | `GET /matches/{matchId}` | utente | Risultato e replay di una partita, solo per i due giocatori |
 | `GET /leagues` | utente | Le leghe con soglie e premi |
+| `GET /leaderboard?page=&size=` | utente | La classifica dei giocatori, a pagine |
 | `PUT /me/ranked-deck` | utente | Scegli o togli il mazzo classificato |
 | `POST /matches/ranked` | utente | Cerca e gioca una classificata |
 | `POST /matches/casual` | utente | Cerca e gioca una rapida |

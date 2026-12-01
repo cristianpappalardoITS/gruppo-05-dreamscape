@@ -30,28 +30,15 @@ function ProfileField({ label, error, ...props }) {
 // Fazioni: nome e simbolo per la testata (la fazione è quella scelta nel Benvenuto)
 const factionNames = { DREAMS: 'Dreams', NIGHTMARES: 'Nightmares', MEMORIES: 'Memories' };
 
-// Migliaia sempre con il punto (toLocaleString in italiano non lo mette sotto 10.000)
-const formatNumber = (value) => String(value).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-
-// Profilo del Dreamweaver (GET /me): testata con fazione e lega, i suoi numeri (crediti, punteggio,
-// partite, carte, amici), cambio email (PUT /me) e password (PUT /me/password), uscita
-// (POST /auth/logout) e cancellazione (DELETE /me)
+// Profilo del Dreamweaver: dati dell'account, cambio email e password, uscita e cancellazione.
 export default function ProfilePage() {
   const [profile, setProfile] = useState(null);
   const [loadError, setLoadError] = useState(null);
-  // Dati della testata e dei numeri: se uno non arriva, la sua parte mostra "–"
-  const [summary, setSummary] = useState(null);
   const [faction, setFaction] = useState(null);
-  const [stats, setStats] = useState({});
 
   useEffect(() => {
     api('/me').then(setProfile).catch(setLoadError);
-    api('/me/summary').then(setSummary).catch(() => {});
     api('/me/welcome').then((welcome) => setFaction(welcome.starterFaction)).catch(() => {});
-    api('/me/matches?page=0&size=1').then((data) => setStats((current) => ({ ...current, matches: data.totalItems }))).catch(() => {});
-    api('/friends').then((friends) => setStats((current) => ({ ...current, friends: friends.length }))).catch(() => {});
-    // /me/cards è a pagine: basta il totale
-    api('/me/cards?page=0&size=1').then((data) => setStats((current) => ({ ...current, cards: data.totalItems }))).catch(() => {});
   }, []);
 
   return (
@@ -64,8 +51,7 @@ export default function ProfilePage() {
 
         {profile && (
           <>
-            <ProfileHero profile={profile} summary={summary} faction={faction} />
-            <ProfileStats summary={summary} stats={stats} />
+            <ProfileHero profile={profile} faction={faction} />
 
             <h2 className="profile-section-title">Impostazioni dell'account</h2>
             <div className="profile-settings">
@@ -81,8 +67,8 @@ export default function ProfilePage() {
   );
 }
 
-// Testata: simbolo della fazione, username, da quando gioca, lega e punteggio, pulsante Esci
-function ProfileHero({ profile, summary, faction }) {
+// Testata dell'account: simbolo della fazione, username, data di registrazione e pulsante Esci
+function ProfileHero({ profile, faction }) {
   const [leaving, setLeaving] = useState(false);
   const factionCode = faction ? faction.toLowerCase() : null;
   const since = new Date(profile.createdAt).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -111,47 +97,12 @@ function ProfileHero({ profile, summary, faction }) {
         </span>
         <h1 id="profile-title">{profile.username}</h1>
         <p>Nel mondo dei sogni dal {since}</p>
-        {summary && (
-          <a className="profile-league" href="/arena">
-            <strong>Lega {summary.league.name}</strong>
-            <span>{formatNumber(summary.rating)} punti</span>
-          </a>
-        )}
       </div>
 
       <button type="button" className="profile-logout" onClick={handleLogout} disabled={leaving}>
         {leaving ? 'Uscita...' : 'Esci'}
       </button>
     </section>
-  );
-}
-
-// I numeri del Dreamweaver, ognuno porta alla sua pagina
-function ProfileStats({ summary, stats }) {
-  const show = (value) => (value === undefined || value === null ? '–' : formatNumber(value));
-  const items = [
-    { label: 'Dream Credits', value: show(summary?.credits), note: 'Movimenti', href: '/storico?scheda=crediti', coin: true },
-    { label: 'Punteggio', value: show(summary?.rating), note: summary ? `Lega ${summary.league.name}` : 'Arena', href: '/arena' },
-    { label: 'Partite giocate', value: show(stats.matches), note: 'Storico', href: '/storico' },
-    { label: 'Carte diverse', value: show(stats.cards), note: 'Collezione', href: '/collezione' },
-    { label: 'Amici', value: show(stats.friends), note: 'Amici', href: '/amici' },
-  ];
-
-  return (
-    <ul className="profile-stats" aria-label="I tuoi numeri">
-      {items.map((item) => (
-        <li key={item.label}>
-          <a href={item.href} className="profile-stat">
-            <span className="profile-stat__label">{item.label}</span>
-            <strong className="profile-stat__value">
-              {item.coin && <span className="dc-coin" aria-hidden="true">C</span>}
-              {item.value}
-            </strong>
-            <span className="profile-stat__note">{item.note}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
   );
 }
 

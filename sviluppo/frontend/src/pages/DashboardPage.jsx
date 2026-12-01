@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { api } from '../api.js';
 import HomeHeader from '../components/home/HomeHeader';
 import CardGridItem from '../components/Collezione/CardGridItem';
+import LeagueProgress from '../components/Comuni/LeagueProgress';
 import '../styles/home.css';
 import '../components/Collezione/Collezione.css';
 import '../components/Dashboard/Dashboard.css';
@@ -53,12 +54,8 @@ export default function DashboardPage() {
               <section className="dashboard-stat">
                 <span>Lega</span>
                 <strong>{summary.league.name}</strong>
-                <p>
-                  {summary.rating} punti
-                  {summary.league.nextLeagueName && (
-                    <> · ne mancano {Math.max(summary.league.nextLeagueMinRating - summary.rating, 0)} per {summary.league.nextLeagueName}</>
-                  )}
-                </p>
+                <p>{formatNumber(summary.rating)} punti</p>
+                <LeagueProgress rating={summary.rating} league={summary.league} />
               </section>
               <section className="dashboard-stat">
                 <span>In attesa</span>

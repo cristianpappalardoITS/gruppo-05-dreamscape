@@ -617,15 +617,15 @@
   transition: border-color .2s ease, background .2s ease;
 }
 
-.arena-recent__row--win { --result-color: #8fd4a4; }
-.arena-recent__row--loss { --result-color: #f0848e; }
-.arena-recent__row--draw { --result-color: #9693a2; }
+.arena-recent__row--win { --result-color: var(--faction-dreams-color); }
+.arena-recent__row--loss { --result-color: var(--faction-nightmares-color); }
+.arena-recent__row--draw { --result-color: var(--faction-memories-color); }
 
 .arena-recent__row:hover {
   background: #232334;
 }
 
-.arena-recent__result {
+.arena-recent__row .shared-match-result {
   color: var(--result-color);
   font-family: var(--font-title);
   font-size: 17px;
@@ -642,14 +642,10 @@
 }
 
 .arena-recent__points {
-  color: #8fd4a4;
+  color: var(--result-color);
   font-family: var(--font-title);
   font-size: 18px;
   font-weight: 700;
-}
-
-.arena-recent__points.is-loss {
-  color: #f0848e;
 }
 
 .arena-recent__open {
@@ -866,7 +862,7 @@
     gap: 6px 12px;
   }
 
-  .arena-recent__result {
+  .arena-recent__row .shared-match-result {
     grid-column: 1 / -1;
   }
 

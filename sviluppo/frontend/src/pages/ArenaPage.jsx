@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { api } from '../api.js';
 import HomeHeader from '../components/home/HomeHeader';
+import MatchResult from '../components/Comuni/MatchResult';
 import '../styles/home.css';
 import '../components/Dashboard/Dashboard.css';
 import '../components/Arena/Arena.css';
@@ -16,7 +17,6 @@ const searchMessages = {
   casual: ['Cerco un avversario...', 'Mescolo i mazzi...', 'Preparo il campo...'],
 };
 
-const resultNames = { WIN: 'Vittoria', LOSS: 'Sconfitta', DRAW: 'Pareggio' };
 const typeNames = { RANKED: 'Classificata', CASUAL: 'Rapida', CHALLENGE: 'Sfida' };
 
 const formatDate = (iso) => new Date(iso).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' });
@@ -372,13 +372,13 @@ export default function ArenaPage() {
                 {recent.map((match) => (
                   <li key={match.id}>
                     <a href={`/partite/${match.id}`} className={`arena-recent__row arena-recent__row--${match.result.toLowerCase()}`}>
-                      <span className="arena-recent__result">{resultNames[match.result]}</span>
+                      <MatchResult result={match.result} />
                       <span className="arena-recent__who">
                         <strong>{match.opponent.username}</strong>
                         <small>{typeNames[match.matchType] ?? match.matchType} · {match.totalRounds} round · {formatDate(match.playedAt)}</small>
                       </span>
                       {match.ratingChange !== null && (
-                        <span className={`arena-recent__points${match.ratingChange < 0 ? ' is-loss' : ''}`}>
+                        <span className="arena-recent__points">
                           {match.ratingChange > 0 ? '+' : ''}{match.ratingChange}
                         </span>
                       )}

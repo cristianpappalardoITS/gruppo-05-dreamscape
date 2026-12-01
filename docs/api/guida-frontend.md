@@ -1794,7 +1794,7 @@ Ingredienti:
 | Coordinate di nome, simbolo, testi, ATT e DIF sulla cornice | File JavaScript del frontend (es. `cardZones.js`) |
 | Nome, descrizione, effetto, ATT, DIF | Backend, per ogni carta |
 
-Il componente mette i livelli uno sopra l'altro, in elementi HTML e CSS (proporzioni 2:3, come la carta grande di 1024 × 1536):
+Il componente mette i livelli uno sopra l'altro, in elementi HTML e CSS (proporzioni 260 / 362, quelle delle cornici: con 2:3 la carta viene circa l'8% più alta e le cornici si allungano):
 
 1. Illustrazione, ritagliata in verticale con `illustrationFocusY`, senza zoom.
 2. Cornice sopra (la finestra trasparente lascia vedere l'illustrazione).

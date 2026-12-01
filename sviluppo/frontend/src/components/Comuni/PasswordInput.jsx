@@ -1,6 +1,7 @@
 import { useId, useState } from 'react'
 import './PasswordInput.css'
 
+// Campo password con il pulsante per mostrarla: un clic accende e spegne. L'errore compare sotto il campo
 export default function PasswordInput({
   label,
   name,
@@ -41,6 +42,8 @@ export default function PasswordInput({
           className="password-input__toggle"
           type="button"
           aria-controls={inputId}
+          // Il nome resta lo stesso: aria-pressed dice ai lettori di schermo se la password si vede
+          aria-label="Mostra la password"
           aria-pressed={visible}
           onClick={() => setVisible((current) => !current)}
         >
@@ -48,7 +51,7 @@ export default function PasswordInput({
         </button>
       </div>
       {error && (
-        <small className="password-input__error" id={errorId}>
+        <small className="password-input__error" id={errorId} role="alert">
           {error}
         </small>
       )}

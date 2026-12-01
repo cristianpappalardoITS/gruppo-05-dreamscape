@@ -2009,7 +2009,6 @@ Accesso: **pubblico** = senza accesso; **utente** = serve il token; **admin** = 
 ### Da fare
 
 Nessuno: gli endpoint previsti sono tutti pronti.
-Sprint 5: 16-22/11, prima del SAL del 23/11. Sprint 6: 23-29/11.
 
 ---
 

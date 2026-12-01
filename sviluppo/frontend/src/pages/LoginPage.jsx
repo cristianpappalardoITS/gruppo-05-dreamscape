@@ -3,7 +3,7 @@ import BackToHomeLink from '../components/Login/BackToHomeLink';
 import { login } from '../api.js';
 import AuthArtwork from '../components/Login/AuthArtwork';
 import InputField from '../components/Login/InputField';
-import PasswordField from '../components/Login/PasswordField';
+import PasswordInput from '../components/Comuni/PasswordInput';
 import LoginButton from '../components/Login/LoginButton';
 import AuthFooter from '../components/Login/AuthFooter';
 import '../components/Login/Login.css';
@@ -53,7 +53,7 @@ const LoginPage = () => {
 
           <form onSubmit={handleSubmit}>
             <InputField label="Username o email" name="login" type="text" autoComplete="username" placeholder="nome@esempio.com" maxLength={255} required />
-            <PasswordField label="Password" name="password" autoComplete="current-password" placeholder="Inserisci la password" maxLength={100} required />
+            <PasswordInput label="Password" name="password" autoComplete="current-password" placeholder="Inserisci la password" maxLength={100} required />
             <div className="login-options login-options--end">
               <a className="forgot-password" href="/password-dimenticata">Password dimenticata?</a>
             </div>

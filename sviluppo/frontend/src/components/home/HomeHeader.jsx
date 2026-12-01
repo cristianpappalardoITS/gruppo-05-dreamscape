@@ -8,10 +8,11 @@ const publicLinks = [
   { label: 'Regolamento', href: '/#regolamento' },
 ];
 
-// Menu per chi è collegato, come nei mockup. Ogni voce è attiva anche nelle sue pagine interne
-// (es. Mazzi nell'editor, Arena nelle partite). Dashboard dal logo, Negozio dal carrello,
+// Menu per chi è collegato. Ogni voce è attiva anche nelle sue pagine interne
+// (es. Mazzi nell'editor, Arena nelle partite). Negozio dal carrello,
 // Profilo dall'icona; Amici si apre da Scambio e Arena.
 const playerLinks = [
+  { label: 'Dashboard', href: '/dashboard', paths: ['/dashboard'] },
   { label: 'Collezione', href: '/collezione', paths: ['/collezione'] },
   { label: 'Mazzi', href: '/mazzi', paths: ['/mazzi'] },
   { label: 'Scambio', href: '/scambi', paths: ['/scambi'] },

@@ -996,7 +996,7 @@ Per ogni pagina: le chiamate da fare e cosa mostrare. 🔓 = pagina pubblica, �
 | Home | `GET /cards?featured=true` | Alcune carte del catalogo come anteprima |
 | Il gioco / Lore | `GET /factions` | Le tre fazioni con forze, debolezze e il loro Lord |
 | Regolamento | `GET /rules` | I numeri del regolamento, sempre aggiornati |
-| Contatti | `POST /contact-messages` | Form: `name`, `email`, `message` → `201` e messaggio di conferma |
+| Contatti | `POST /contact-messages` | Form: `name` (fino a 80 caratteri), `email` (fino a 255), `message` (fino a 2.000) → `201` con `{ id, createdAt }` e messaggio di conferma; `400 VALIDATION_ERROR` con `fieldErrors` |
 | Chi siamo, FAQ, Glossario, Privacy, Cookie, Termini, 404 | Nessuna | Pagine statiche |
 
 Il catalogo `GET /cards` è una lista paginata (`{ items, page, size, totalItems, totalPages }`) di oggetti [Carta](#carta), in ordine di codice. Ci sono solo le carte normali attive: niente full art e niente carte disattivate. Parametri, tutti facoltativi:
@@ -1957,6 +1957,7 @@ Accesso: **pubblico** = senza accesso; **utente** = serve il token; **admin** = 
 | `GET /cards/{cardId}` | pubblico | Una carta |
 | `GET /factions` | pubblico | Le tre fazioni con il loro Lord |
 | `GET /rules` | pubblico | I numeri del regolamento |
+| `POST /contact-messages` | pubblico | Form Contatti |
 | `GET /images/...` | pubblico | Illustrazioni e immagini dei pacchetti, con la cache |
 | `GET /me/cards` | utente | La mia collezione, con filtri e copie disponibili per gli scambi |
 | `GET /decks` | utente | I miei mazzi |
@@ -2007,10 +2008,7 @@ Accesso: **pubblico** = senza accesso; **utente** = serve il token; **admin** = 
 
 ### Da fare
 
-| Metodo e indirizzo | Accesso | A cosa serve | Issue | Chi | Sprint |
-|--------------------|---------|--------------|-------|-----|--------|
-| `POST /contact-messages` | pubblico | Form Contatti | #162 | Nicolas | 5 |
-
+Nessuno: gli endpoint previsti sono tutti pronti.
 Sprint 5: 16-22/11, prima del SAL del 23/11. Sprint 6: 23-29/11.
 
 ---

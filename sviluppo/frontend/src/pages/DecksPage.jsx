@@ -152,7 +152,8 @@ export default function DecksPage() {
                 </div>
 
                 <div className="deck-row__actions">
-                  {deck.isValid && (
+                  {/* Un mazzo classificato diventato non valido (scambio o carte tolte) si può sempre togliere */}
+                  {(deck.isValid || deck.isRanked) && (
                     <button
                       type="button"
                       className="deck-ranked"

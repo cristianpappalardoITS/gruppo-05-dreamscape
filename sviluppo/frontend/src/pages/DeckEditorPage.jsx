@@ -64,7 +64,9 @@ export default function DeckEditorPage() {
   const total = deckEntries.reduce((sum, entry) => sum + entry.quantity, 0);
   const incomplete = total > 0 && total < (rules?.deckSize ?? 0);
   const missingCards = rules ? rules.deckSize - total : 0;
+  // Un mazzo incompleto si salva (#181): blocca il salvataggio solo un problema diverso dal numero di carte
   const blockingProblems = problems.filter((problem) => !problem.startsWith('Il mazzo ha'));
+  const shownProblems = incomplete ? blockingProblems : problems;
   const canSave =
     Boolean(name.trim())
     && !sending
@@ -100,7 +102,16 @@ export default function DeckEditorPage() {
       await api(deckId ? `/decks/${deckId}` : '/decks', { method: deckId ? 'PUT' : 'POST', body });
       window.location.assign('/mazzi');
     } catch (err) {
-      setSaveError(err);
+      // Finché il backend salva solo mazzi completi (prima della #181) il mazzo incompleto torna
+      // indietro con il solo problema del numero di carte: si spiega cosa fare
+      const onlyMissingCards = err.code === 'INVALID_DECK' && incomplete
+        && err.problems.length > 0 && err.problems.every((problem) => problem.startsWith('Il mazzo ha'));
+      setSaveError(onlyMissingCards
+        ? {
+          message: `Per ora si possono salvare solo mazzi completi: aggiungi ancora ${missingCards} ${missingCards === 1 ? 'carta' : 'carte'} e salva di nuovo.`,
+          problems: [],
+        }
+        : err);
       setSending(false);
     }
   };
@@ -177,21 +188,18 @@ export default function DeckEditorPage() {
                 </div>
               </div>
 
-              {total > 0 && problems.length > 0 && (
+              {total > 0 && shownProblems.length > 0 && (
                 <ul className="deck-problems">
-                  {(incomplete
-                    ? problems.filter((problem) => !problem.startsWith('Il mazzo ha'))
-                    : problems
-                  ).map((problem) => <li key={problem}>{problem}</li>)}
+                  {shownProblems.map((problem) => <li key={problem}>{problem}</li>)}
                 </ul>
               )}
-              {incomplete && blockingProblems.length === 0 && (
+              {incomplete && blockingProblems.length === 0 && !saveError && (
                 <p className="deck-hint deck-hint--incomplete" role="status">
                   Mancano {missingCards} {missingCards === 1 ? 'carta' : 'carte'}:
                   {' '}lo salvi, ma non puoi giocarlo finché non è completo.
                 </p>
               )}
-              {problems.length === 0 && !name.trim() && <p className="deck-hint">Dai un nome al mazzo per salvarlo.</p>}
+              {total > 0 && blockingProblems.length === 0 && !name.trim() && <p className="deck-hint">Dai un nome al mazzo per salvarlo.</p>}
 
               {saveError && !nameError && (
                 <div className="deck-problems" role="alert">

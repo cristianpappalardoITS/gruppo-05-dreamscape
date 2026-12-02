@@ -17,8 +17,12 @@ export default function ConfirmDialog({
   const dialogRef = useRef(null);
   const cancelRef = useRef(onCancel);
   const loadingRef = useRef(loading);
-  cancelRef.current = onCancel;
-  loadingRef.current = loading;
+
+  // Escape usa sempre l'ultimo onCancel e l'ultimo loading senza rifare la trappola del focus
+  useEffect(() => {
+    cancelRef.current = onCancel;
+    loadingRef.current = loading;
+  });
 
   useEffect(() => {
     if (!open) return;

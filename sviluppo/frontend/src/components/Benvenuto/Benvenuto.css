@@ -418,7 +418,6 @@ section.pack-opening:has(.pack-opening__all) {
   max-width: var(--open-card-w);
 }
 
-
 /* Dettagli della carta durante l'apertura */
 .opening-stage .card-detail__description {
   max-height: 130px;
@@ -465,7 +464,6 @@ section.pack-opening:has(.pack-opening__all) {
 .opening-stage .card-detail__info {
   display: none;
 }
-
 
 .opening-stage .pack-opening__progress {
   margin: 8px 0 12px;

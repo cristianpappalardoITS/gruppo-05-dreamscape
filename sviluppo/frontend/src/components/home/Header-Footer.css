@@ -1,0 +1,227 @@
+/* src/components/home/Header-Footer.css */
+/* Mobile first: logo a sinistra, account e hamburger a destra, voci centrate;
+   da tablet in poi navbar normale con voci centrate */
+
+.home-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky, 100);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 12px;
+  padding: 10px 16px;
+  background: var(--bg-dark, #111522);
+}
+
+.home-header__brand {
+  order: 1;
+  margin-right: auto;
+}
+
+.home-header__icons,
+.site-header__actions,
+.site-header__session {
+  order: 2;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.site-header__burger {
+  order: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-sm, 8px);
+  background: transparent;
+  color: var(--text-light);
+  cursor: pointer;
+}
+
+.site-header__burger:hover,
+.site-header__burger:focus-visible {
+  border-color: var(--gold-primary);
+  color: var(--gold-primary);
+}
+
+.home-header .home-header__navigation {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+  width: 100%;
+  order: 4;
+  padding-top: 10px;
+  border-top: 1px solid var(--input-border);
+}
+
+.home-header .home-header__navigation.is-open {
+  display: flex;
+}
+
+.site-header__session {
+  flex-wrap: wrap;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.site-header__badge {
+  padding: 3px 10px;
+  border: 1px solid var(--gold-primary);
+  border-radius: var(--radius-pill, 9999px);
+  color: var(--gold-hover);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* Footer: usa lo stesso sfondo dell'header e i token delle variabili */
+.home-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  padding: 32px 16px 28px;
+  background: var(--bg-dark);
+  color: var(--text-muted);
+  font-family: var(--font-body);
+}
+
+.home-footer__brand {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-primary);
+  text-decoration: none;
+}
+
+.home-footer__logo {
+  display: block;
+  width: 150px;
+  height: 76px;
+  background: currentColor;
+  -webkit-mask: url("/artwork/dreamscape-logo-with-wordmark.svg") center / contain no-repeat;
+  mask: url("/artwork/dreamscape-logo-with-wordmark.svg") center / contain no-repeat;
+}
+
+.home-footer p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.home-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 8px;
+  font-size: 13px;
+}
+
+.home-footer a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.home-footer a:hover,
+.home-footer a:focus-visible {
+  color: var(--gold-hover);
+}
+
+.home-footer__social {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin-top: 2px;
+}
+
+.home-footer__social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-primary);
+}
+
+.home-footer__social a:hover,
+.home-footer__social a:focus-visible {
+  color: var(--gold-hover);
+  transform: translateY(-1px);
+}
+
+.home-footer__contact {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.home-footer small {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* Da tablet in poi: navbar e footer con lo stesso sfondo coordinato (#10131f) */
+@media (min-width: 768px) {
+  .home-header {
+    flex-wrap: nowrap;
+    min-height: 112px;
+    padding: 12px clamp(24px, 3.4vw, 56px);
+    background: #10131f;
+  }
+
+  .home-header__brand {
+    order: 0;
+    margin-right: 0;
+  }
+
+  .site-header__burger {
+    display: none;
+  }
+
+  .home-header .home-header__navigation,
+  .home-header .home-header__navigation.is-open {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: clamp(20px, 3.5vw, 56px);
+    width: auto;
+    order: 0;
+    margin: 0 auto;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .home-header__icons,
+  .site-header__actions,
+  .site-header__session {
+    order: 0;
+    margin-left: 0;
+  }
+
+  /* Le voci del backoffice sono più di quelle del giocatore: spazi più stretti */
+  .home-header--admin .home-header__navigation,
+  .home-header--admin .home-header__navigation.is-open {
+    gap: clamp(16px, 2.5vw, 40px);
+  }
+
+  .home-footer {
+    padding: 40px 24px 32px;
+    gap: 16px;
+    background: #10131f;
+  }
+}

@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { api } from '../api.js';
 import HomeHeader from '../components/home/HomeHeader';
+import MatchResult from '../components/Comuni/MatchResult';
+import { clearMissionSnapshot, saveMissionSnapshot } from '../components/Comuni/missionSnapshot.js';
 import '../styles/home.css';
 import '../components/Dashboard/Dashboard.css';
 import '../components/Arena/Arena.css';
@@ -16,7 +18,6 @@ const searchMessages = {
   casual: ['Cerco un avversario...', 'Mescolo i mazzi...', 'Preparo il campo...'],
 };
 
-const resultNames = { WIN: 'Vittoria', LOSS: 'Sconfitta', DRAW: 'Pareggio' };
 const typeNames = { RANKED: 'Classificata', CASUAL: 'Rapida', CHALLENGE: 'Sfida' };
 
 const formatDate = (iso) => new Date(iso).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' });
@@ -161,12 +162,15 @@ export default function ArenaPage() {
     setSearch({ mode, opponent: null });
     const started = Date.now();
     try {
+      const beforeMatch = await api('/me/summary');
+      saveMissionSnapshot(beforeMatch.missions);
       const match = await api(`/matches/${mode}`, { method: 'POST', body: { deckId: chosenDeck.id } });
       await new Promise((resolve) => setTimeout(resolve, Math.max(MIN_SEARCH_MS - (Date.now() - started), 0)));
       setSearch({ mode, opponent: match.opponent.username });
       await new Promise((resolve) => setTimeout(resolve, FOUND_PAUSE_MS));
       window.location.assign(`/partite/${match.id}`);
     } catch (err) {
+      clearMissionSnapshot();
       await new Promise((resolve) => setTimeout(resolve, Math.max(900 - (Date.now() - started), 0)));
       setSearch(null);
       setError(err);
@@ -372,13 +376,13 @@ export default function ArenaPage() {
                 {recent.map((match) => (
                   <li key={match.id}>
                     <a href={`/partite/${match.id}`} className={`arena-recent__row arena-recent__row--${match.result.toLowerCase()}`}>
-                      <span className="arena-recent__result">{resultNames[match.result]}</span>
+                      <MatchResult result={match.result} />
                       <span className="arena-recent__who">
                         <strong>{match.opponent.username}</strong>
                         <small>{typeNames[match.matchType] ?? match.matchType} · {match.totalRounds} round · {formatDate(match.playedAt)}</small>
                       </span>
                       {match.ratingChange !== null && (
-                        <span className={`arena-recent__points${match.ratingChange < 0 ? ' is-loss' : ''}`}>
+                        <span className="arena-recent__points">
                           {match.ratingChange > 0 ? '+' : ''}{match.ratingChange}
                         </span>
                       )}

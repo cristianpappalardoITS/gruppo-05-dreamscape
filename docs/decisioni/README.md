@@ -16,7 +16,7 @@ Se una decisione cambia, non si riscrive il file vecchio: si crea un file nuovo 
 | [008](008-regole-della-partita.md) | Regole della partita: una modalità Base con effetti, 20 punti vita e 60 round (verificati con le simulazioni), vantaggio di fazione | 26/10–18/11 | Approvata (effetti: vedi 028) |
 | [009](009-amici-e-scambi.md) | Amici e scambi | 26/10–3/11 | Approvata (sfide: vedi 010; carte bloccate: vedi 024; amicizia tolta: vedi 026) |
 | [010](010-tipi-di-partita-e-rank.md) | Partite classificate e rapide, matchmaking e rank | 3/11 | Approvata |
-| [011](011-premi-di-lega.md) | Leghe e premi di lega | 3/11 | Approvata, importi da proporre |
+| [011](011-premi-di-lega.md) | Leghe e premi di lega | 3/11, importi 2/12 | Approvata |
 | [012](012-pacchetti.md) | Pacchetti: Dream Pack, apertura subito, più tipi | 31/10–3/11 | Approvata (nuovi pacchetti e copertina del Dream Pack: vedi 030) |
 | [013](013-crediti-e-ricompense.md) | Dream Credits e ricompense | 31/10–3/11 | Approvata |
 | [014](014-dotazione-iniziale.md) | Dotazione iniziale: 500 DC, set di una fazione, benvenuto | 2/11, 3/11 | Approvata |
@@ -46,7 +46,6 @@ Se una decisione cambia, non si riscrive il file vecchio: si crea un file nuovo 
 |------|-----|------|
 | Immagini di Nap Pack e REM Pack | Digital | [030](030-nuovi-pacchetti.md) |
 | Numero esatto di carte: 99 o 102 | Nicolas, Maie | [016](016-catalogo-fase-1.md) |
-| Soglie e premi delle leghe | Maie | [011](011-premi-di-lega.md) |
 | DC a chi viene scelto dal matchmaking e vince | Maie, SWD | [010](010-tipi-di-partita-e-rank.md) |
 | Partite che contano per le missioni (applicata la proposta il 25/11, da confermare) | Maie, Nicolas | [015](015-missioni.md) |
 | Bilanciamento degli effetti: valori di X, effetti da aggiungere o togliere | Nicolas, Maie | [028](028-catalogo-degli-effetti.md) |

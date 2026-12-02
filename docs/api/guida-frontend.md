@@ -996,7 +996,7 @@ Per ogni pagina: le chiamate da fare e cosa mostrare. 🔓 = pagina pubblica, �
 | Home | `GET /cards?featured=true` | Alcune carte del catalogo come anteprima |
 | Il gioco / Lore | `GET /factions` | Le tre fazioni con forze, debolezze e il loro Lord |
 | Regolamento | `GET /rules` | I numeri del regolamento, sempre aggiornati |
-| Contatti | `POST /contact-messages` | Form: `name`, `email`, `message` → `201` e messaggio di conferma |
+| Contatti | `POST /contact-messages` | Form: `name` (fino a 80 caratteri), `email` (fino a 255), `message` (fino a 2.000) → `201` con `{ id, createdAt }` e messaggio di conferma; `400 VALIDATION_ERROR` con `fieldErrors` |
 | Chi siamo, FAQ, Glossario, Privacy, Cookie, Termini, 404 | Nessuna | Pagine statiche |
 
 Il catalogo `GET /cards` è una lista paginata (`{ items, page, size, totalItems, totalPages }`) di oggetti [Carta](#carta), in ordine di codice. Ci sono solo le carte normali attive: niente full art e niente carte disattivate. Parametri, tutti facoltativi:
@@ -1538,7 +1538,7 @@ Il risultato:
 
 - `winnerId: null` = pareggio.
 - `challenger` è chi ha avviato la partita, `opponent` l'avversario.
-- `ratingChange` è `null` nelle partite rapide, e nelle classificate oltre la terza del giorno contro lo stesso avversario. `creditsEarned` sono i DC vinti da chi guarda. `leagueReached` dice se **chi guarda** è entrato per la prima volta in una lega con questa partita (`{ "name": "Sognatore", "rewardCredits": 100 }`, con `rewardCredits` i DC del premio già aggiunti al saldo): è il momento per un'animazione. È `null` se non è entrato in nessuna lega nuova; non arriva mai per Dormiente, la lega di partenza.
+- `ratingChange` è `null` nelle partite rapide, e nelle classificate oltre la terza del giorno contro lo stesso avversario. `creditsEarned` sono i DC vinti da chi guarda. `leagueReached` dice se **chi guarda** è entrato per la prima volta in una lega con questa partita (`{ "name": "Sognatore", "rewardCredits": 500 }`, con `rewardCredits` i DC del premio già aggiunti al saldo): è il momento per un'animazione. È `null` se non è entrato in nessuna lega nuova; non arriva mai per Dormiente, la lega di partenza.
 - `endReason`: `LIFE_POINTS` (punti vita a 0), `DECK_EXHAUSTED` (mazzo finito), `ROUND_LIMIT` (60 round, pareggio).
 - `outcome`: `NONE_DIED`, `CHALLENGER_CARD_DIED`, `OPPONENT_CARD_DIED`, `BOTH_DIED`.
 - **Replay:** ogni round ha `events`, gli eventi **in ordine**: carta giocata, effetti, i due colpi, morti, danno al giocatore, fine della partita. Il replay li mostra uno alla volta. `afterRound` è lo stato dei due lati a fine round (carta in campo, attacco, difesa, punti vita, carte nel mazzo e negli scarti): serve per saltare a un round. L'elenco dei tipi di evento e dei loro campi è in [schema.md](../database/schema.md#formato-dei-campi-json-di-matches).
@@ -1575,18 +1575,28 @@ Il risultato:
 ```json
 [
   { "code": "DORMANT", "name": "Dormiente", "minRating": 0, "rewardCredits": 0 },
-  { "code": "DREAMER", "name": "Sognatore", "minRating": 1100, "rewardCredits": 100 },
-  { "code": "LUCID", "name": "Lucido", "minRating": 1300, "rewardCredits": 200 },
-  { "code": "DREAMWEAVER", "name": "Dreamweaver", "minRating": 1500, "rewardCredits": 400 }
+  { "code": "DREAMER", "name": "Sognatore", "minRating": 1100, "rewardCredits": 500 },
+  { "code": "LUCID", "name": "Lucido", "minRating": 1300, "rewardCredits": 1000 },
+  { "code": "DREAMWEAVER", "name": "Dreamweaver", "minRating": 1500, "rewardCredits": 2000 }
 ]
 ```
 
 - La lega del giocatore e il suo punteggio sono in `GET /me/summary` (`rating` e `league`, con quanto manca alla lega successiva).
 - Si parte da **1000 punti**, in Dormiente. Il punteggio cambia **solo con le classificate**: Elo con K = 32, quindi al massimo 32 punti a partita. Con punteggi uguali chi vince prende 16 punti e chi perde ne perde 16; battere chi è più avanti dà di più. Il pareggio fa guadagnare qualcosa a chi è più indietro.
 - Contro lo stesso avversario contano per il rank **al massimo 3 classificate al giorno** (da mezzanotte, ora italiana); le altre si giocano ma hanno `ratingChange: null`.
-- Il **premio** di una lega arriva solo la **prima volta** che ci si entra: chi scende e risale non lo riprende. I premi li decide Maie: finché non ci sono valgono 0 (gli importi dell'esempio sono inventati).
+- Il **premio** di una lega arriva solo la **prima volta** che ci si entra: chi scende e risale non lo riprende. I premi sono quelli dell'esempio: 500 DC per Sognatore, 1000 per Lucido e 2000 per Dreamweaver (decisione [011](../decisioni/011-premi-di-lega.md)).
 - Soglie e premi si cambiano dal backoffice: non scriveteli nelle pagine, leggeteli sempre da qui.
-- Una classifica con gli altri giocatori (solo username e punteggio) si aggiunge se c'è tempo.
+- La **classifica** con gli altri giocatori è `GET /leaderboard?page=0&size=20` (utente): `page` da 0, `size` da 1 a 100, altrimenti `400 VALIDATION_ERROR`. Prima il punteggio più alto, a parità in ordine di username; senza admin e account cancellati. Degli altri giocatori ci sono solo id, username, punteggio e lega:
+
+```json
+{
+  "items": [
+    { "position": 1, "user": { "id": "…", "username": "bruno_test" }, "rating": 1532,
+      "league": { "code": "DREAMWEAVER", "name": "Dreamweaver" } }
+  ],
+  "page": 0, "size": 20, "totalItems": 8, "totalPages": 1
+}
+```
 
 ### Backoffice 🛠️ (solo `role: ADMIN`)
 
@@ -1794,7 +1804,7 @@ Ingredienti:
 | Coordinate di nome, simbolo, testi, ATT e DIF sulla cornice | File JavaScript del frontend (es. `cardZones.js`) |
 | Nome, descrizione, effetto, ATT, DIF | Backend, per ogni carta |
 
-Il componente mette i livelli uno sopra l'altro, in elementi HTML e CSS (proporzioni 2:3, come la carta grande di 1024 × 1536):
+Il componente mette i livelli uno sopra l'altro, in elementi HTML e CSS (proporzioni 260 / 362, quelle delle cornici: con 2:3 la carta viene circa l'8% più alta e le cornici si allungano):
 
 1. Illustrazione, ritagliata in verticale con `illustrationFocusY`, senza zoom.
 2. Cornice sopra (la finestra trasparente lascia vedere l'illustrazione).
@@ -1957,6 +1967,7 @@ Accesso: **pubblico** = senza accesso; **utente** = serve il token; **admin** = 
 | `GET /cards/{cardId}` | pubblico | Una carta |
 | `GET /factions` | pubblico | Le tre fazioni con il loro Lord |
 | `GET /rules` | pubblico | I numeri del regolamento |
+| `POST /contact-messages` | pubblico | Form Contatti |
 | `GET /images/...` | pubblico | Illustrazioni e immagini dei pacchetti, con la cache |
 | `GET /me/cards` | utente | La mia collezione, con filtri e copie disponibili per gli scambi |
 | `GET /decks` | utente | I miei mazzi |
@@ -1987,6 +1998,7 @@ Accesso: **pubblico** = senza accesso; **utente** = serve il token; **admin** = 
 | `POST /challenges/{challengeId}/cancel` | utente | Annulla (chi sfida) |
 | `GET /matches/{matchId}` | utente | Risultato e replay di una partita, solo per i due giocatori |
 | `GET /leagues` | utente | Le leghe con soglie e premi |
+| `GET /leaderboard?page=&size=` | utente | La classifica dei giocatori, a pagine |
 | `PUT /me/ranked-deck` | utente | Scegli o togli il mazzo classificato |
 | `POST /matches/ranked` | utente | Cerca e gioca una classificata |
 | `POST /matches/casual` | utente | Cerca e gioca una rapida |
@@ -2007,11 +2019,7 @@ Accesso: **pubblico** = senza accesso; **utente** = serve il token; **admin** = 
 
 ### Da fare
 
-| Metodo e indirizzo | Accesso | A cosa serve | Issue | Chi | Sprint |
-|--------------------|---------|--------------|-------|-----|--------|
-| `POST /contact-messages` | pubblico | Form Contatti | #162 | Nicolas | 5 |
-
-Sprint 5: 16-22/11, prima del SAL del 23/11. Sprint 6: 23-29/11.
+Nessuno: gli endpoint previsti sono tutti pronti.
 
 ---
 

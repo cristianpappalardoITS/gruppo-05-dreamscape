@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api.js';
 import HomeHeader from '../components/home/HomeHeader';
+import MatchResult from '../components/Comuni/MatchResult';
 import { endReasonNames } from '../components/Partita/matchLog.js';
 import '../styles/home.css';
 import '../components/Storico/Storico.css';
 
 const PAGE_SIZE = 20;
 
-const resultNames = { WIN: 'Vittoria', LOSS: 'Sconfitta', DRAW: 'Pareggio' };
 const typeNames = { RANKED: 'Classificata', CASUAL: 'Rapida' };
 
 // Nomi dei movimenti dei Dream Credits (guida per il frontend, "Crediti")
@@ -107,7 +107,7 @@ function MatchHistory() {
           {data.items.map((match) => (
             <li key={match.id}>
               <a href={`/partite/${match.id}`} className={`history-match history-match--${match.result.toLowerCase()}`}>
-                <span className="history-match__result">{resultNames[match.result] ?? match.result}</span>
+                <MatchResult result={match.result} />
                 <span className="history-match__who">
                   <strong>contro {match.opponent.username}</strong>
                   <small>
@@ -117,7 +117,7 @@ function MatchHistory() {
                   </small>
                 </span>
                 <time className="history-match__date" dateTime={match.playedAt}>{formatDateTime(match.playedAt)}</time>
-                <span className={`history-match__points${match.ratingChange < 0 ? ' is-loss' : ''}`}>
+                <span className="history-match__points">
                   {match.ratingChange === null ? '' : `${match.ratingChange > 0 ? '+' : ''}${match.ratingChange} punti`}
                 </span>
                 <span className="history-match__open" aria-hidden="true">Rivedi</span>

@@ -12,6 +12,15 @@
   --font-title: "Cinzel", serif;
   --font-body: "Inter", sans-serif;
   --font-editorial: "Cormorant Garamond", Georgia, serif;
+  /* Pulsanti */
+  --gold-filled: #ce985e;
+  --gold-filled-hover: #e3ae72;
+  --danger: #b5545c;
+  --danger-text: #f0a0a7;
+  /* Colori delle fazioni */
+  --faction-dreams: #88c8f3;
+  --faction-nightmares: #b07ac8;
+  --faction-memories: #d9a466;
 }
 
 html {
@@ -25,7 +34,9 @@ body {
   font-family: var(--font-body);
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 

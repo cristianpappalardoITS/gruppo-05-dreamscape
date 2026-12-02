@@ -1,6 +1,6 @@
 # Frontend Dreamscape
 
-Frontend React e Vite del progetto Dreamscape. Come parlare con il backend è spiegato nella [guida per il frontend](../../docs/api/guida-frontend.md).
+Frontend del progetto Dreamscape con Vite: pagine pubbliche in HTML, gioco e backoffice in React (decisione [005](../../docs/decisioni/005-frontend-componenti-react.md)). Come parlare con il backend è spiegato nella [guida per il frontend](../../docs/api/guida-frontend.md).
 
 ## Avvio
 
@@ -15,7 +15,17 @@ Su Windows, se PowerShell blocca `npm`, si usa `npm.cmd` al suo posto.
 
 Apri `http://localhost:5173/`. In sviluppo Vite passa al backend tutto quello che inizia con `/api` e `/images`.
 
-## Pagine
+## Pagine pubbliche in HTML
+
+Ogni file `.html` in questa cartella è una pagina: `index.html` è la home (`/`), `faq.html` si apre con `/faq`, `il-gioco.html` con `/il-gioco`. Per aggiungerne una basta creare il file e riavviare Vite: non serve cambiare la configurazione.
+
+- `app.html` non è una pagina pubblica: accende il gioco e il backoffice (`src/main.jsx`). Si apre per tutti gli indirizzi che non hanno un file HTML. Non va cancellato né rinominato.
+- Finché non c'è `index.html`, in `/` si vede la home in React.
+- Nei link si usa l'indirizzo senza `.html` (`href="/faq"`, `href="/login"`); per CSS, JavaScript e immagini il percorso che inizia con `/` (`href="/css/main.css"`).
+- Non si chiama una pagina HTML come un percorso del gioco (per esempio `collezione.html`): coprirebbe quella in React.
+- Per i dati, uno script della pagina può importare `api.js`: `import { api } from '/src/api.js'` dentro `<script type="module">`.
+
+## Pagine del gioco
 
 | Percorso | Pagina | Dati |
 |----------|--------|------|
@@ -47,13 +57,15 @@ Le pagine usano `AdminLayout` (`components/Admin/`): menu del backoffice e contr
 | `/admin/configurazione` | Fazioni e vantaggi, limiti delle rarità, punti vita e round, soglie e premi delle leghe | `GET/PUT /admin/factions`, `/admin/rarities`, `/admin/game-modes`, `GET/PUT /admin/leagues`, `GET /rules` |
 | `/admin/messaggi` | Per ora solo l'avviso: i messaggi arrivano con il form Contatti (#162) | — |
 
-I percorsi che non esistono mostrano la home. Dopo l'accesso il giocatore va alla Dashboard, l'admin a `/admin`.
+I percorsi che non esistono mostrano la home in React. Dopo l'accesso il giocatore va alla Dashboard, l'admin a `/admin`.
 
 In sviluppo usate Chrome o Firefox: Safari non salva il cookie del refresh token su `http://localhost` e a ogni cambio pagina si perde l'accesso (guida per il frontend, 4.2).
 
 ## Organizzazione
 
 ```text
+app.html                    Accende il gioco (src/main.jsx)
+*.html                      Pagine pubbliche
 public/
   artwork/                  Immagini usate dalle pagine
 src/

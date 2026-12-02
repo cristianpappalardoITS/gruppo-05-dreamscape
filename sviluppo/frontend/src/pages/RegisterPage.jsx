@@ -3,7 +3,7 @@ import BackToHomeLink from '../components/Login/BackToHomeLink';
 import { api, errorsByField, login } from '../api.js';
 import AuthArtwork from '../components/Login/AuthArtwork';
 import InputField from '../components/Login/InputField';
-import PasswordField from '../components/Login/PasswordField';
+import PasswordInput from '../components/Comuni/PasswordInput';
 import LoginButton from '../components/Login/LoginButton';
 import '../components/Login/Login.css';
 
@@ -48,7 +48,7 @@ export default function RegisterPage() {
     // Account creato: si entra subito e si passa al Benvenuto per scegliere la fazione.
     // Se l'accesso non riesce, l'utente lo rifà dalla pagina di accesso.
     try {
-      await login(form.get('email'), password);
+      await login(form.get('username'), password);
       window.location.assign('/benvenuto');
     } catch {
       window.location.assign('/login');
@@ -82,8 +82,8 @@ export default function RegisterPage() {
           <form onSubmit={handleSubmit}>
             <InputField label="Email" name="email" type="email" autoComplete="email" placeholder="nome@esempio.com" maxLength={255} required error={errors.email} />
             <InputField label="Username" name="username" type="text" icon="key" autoComplete="username" placeholder="Scegli il tuo nome" minLength={3} maxLength={30} pattern="[A-Za-z0-9_]+" required error={errors.username} />
-            <PasswordField label="Password" name="password" autoComplete="new-password" placeholder="Crea una password" minLength={8} maxLength={100} required error={errors.password} />
-            <PasswordField label="Conferma password" name="confirmPassword" autoComplete="new-password" placeholder="Ripeti la password" minLength={8} required error={errors.confirmPassword} />
+            <PasswordInput label="Password" name="password" autoComplete="new-password" placeholder="Crea una password" minLength={8} maxLength={100} required error={errors.password} />
+            <PasswordInput label="Conferma password" name="confirmPassword" autoComplete="new-password" placeholder="Ripeti la password" minLength={8} required error={errors.confirmPassword} />
 
             <div className="register-consents">
               <label className="checkbox-container"><input type="checkbox" name="terms" required /> Accetto i Termini di servizio</label>

@@ -5,6 +5,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -37,6 +39,9 @@ public interface UserRepository extends JpaRepository<User, UUID> {
     // Se il mazzo è ancora valido lo controlla il service
     @EntityGraph(attributePaths = "rankedDeck")
     List<User> findByEnabledTrueAndRoleAndRankedDeckIsNotNullAndIdNot(UserRole role, UUID excludedUserId);
+
+    // I giocatori attivi per la classifica (GET /leaderboard): l'ordine lo sceglie il service
+    Page<User> findByEnabledTrueAndRole(UserRole role, Pageable pageable);
 
     // Numeri della Dashboard admin (GET /admin/stats): solo i giocatori, anche gli account cancellati per i nuovi
     long countByRoleAndEnabledTrue(UserRole role);

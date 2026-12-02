@@ -28,6 +28,7 @@ export default function WelcomePage() {
   const [welcome, setWelcome] = useState(null);
   const [factions, setFactions] = useState([]);
   const [lords, setLords] = useState({});
+  const [factionsLoading, setFactionsLoading] = useState(true);
   const [chosenFaction, setChosenFaction] = useState(null);
   // 'starter' = set iniziale, un numero = pacchetto di benvenuto da aprire, 'summary' = riepilogo
   const [stage, setStage] = useState('summary');
@@ -43,10 +44,11 @@ export default function WelcomePage() {
         data.filter((faction) => faction.lordCardId).forEach((faction) => {
           api(`/cards/${faction.lordCardId}`)
             .then((card) => setLords((current) => ({ ...current, [faction.code]: card })))
-            .catch(() => {});
+            .catch(setError);
         });
       })
-      .catch(setError);
+      .catch(setError)
+      .finally(() => setFactionsLoading(false));
   }, []);
 
   const goTo = (nextStage) => {
@@ -81,7 +83,11 @@ export default function WelcomePage() {
         {error && <p className="collection-message" role="alert">{error.message}</p>}
         {!error && !welcome && <p className="collection-message">Caricamento...</p>}
 
-        {welcome && welcome.starterFaction === null && (
+        {welcome && welcome.starterFaction === null && factionsLoading && (
+          <p className="collection-message">Caricamento delle fazioni...</p>
+        )}
+
+        {welcome && welcome.starterFaction === null && !factionsLoading && factions.length > 0 && (
           <FactionChoice
             factions={factions}
             lords={lords}
@@ -148,7 +154,7 @@ function FactionChoice({ factions, lords, chosenFaction, onChoose, onConfirm, se
                 {lord?.illustrationThumbUrl && (
                   <img
                     src={lord.illustrationThumbUrl}
-                    alt=""
+                    alt={`${lord.name}, Lord di ${faction.name}`}
                     style={{ objectPosition: `center ${lord.illustrationFocusY * 100}%` }}
                   />
                 )}
@@ -156,7 +162,9 @@ function FactionChoice({ factions, lords, chosenFaction, onChoose, onConfirm, se
               </div>
               <h2>{faction.name}</h2>
               <p className="welcome-faction__description">{faction.description}</p>
-              {lord && <p className="welcome-faction__lord-name">{faction.lordTitle}: {lord.name}</p>}
+              <p className="welcome-faction__lord-name">
+                {lord ? `${faction.lordTitle}: ${lord.name}` : faction.lordTitle}
+              </p>
               <p className="welcome-faction__matchups">
                 Forte contro {faction.strongAgainst.map(factionName).join(', ')}
                 {' · '}

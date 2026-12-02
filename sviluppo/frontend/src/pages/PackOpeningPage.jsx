@@ -1,4 +1,3 @@
-
 import { useCallback, useEffect, useState } from 'react';
 import { api } from '../api.js';
 import HomeHeader from '../components/home/HomeHeader';
@@ -29,7 +28,7 @@ export default function PackOpeningPage({ openingId }) {
 
   const series = seriesFromLocation();
   const position = series.indexOf(openingId);
- const inSeries = series.length > 0 && position >= 0;
+  const inSeries = series.length > 1 && position >= 0;
   const nextId = inSeries ? series[position + 1] : null;
 
   const params = new URLSearchParams(window.location.search);
@@ -90,11 +89,11 @@ export default function PackOpeningPage({ openingId }) {
     nextUrl = `/negozio/apertura/${nextId}?serie=${series.join(',')}${partialQuery}`;
   } else if (inSeries) {
     nextLabel = `Riepilogo dei ${series.length} pacchetti`;
-    nextUrl = `${seriesSummaryUrl(series)}${partialPurchase ? `&completati=${completedCount}&richiesti=${requestedCount}` : ''}`;
+    nextUrl = `${seriesSummaryUrl(series)}${partialQuery}`;
   }
 
   const summaryUrl = inSeries
-    ? `${seriesSummaryUrl(series)}${partialPurchase ? `&completati=${completedCount}&richiesti=${requestedCount}` : ''}`
+    ? `${seriesSummaryUrl(series)}${partialQuery}`
     : null;
 
   return (
@@ -104,8 +103,8 @@ export default function PackOpeningPage({ openingId }) {
       <main className="opening-stage">
         {partialPurchase && (
           <p className="collection-message" role="alert">
-            Acquisto parziale: {completedCount} pacchetti su {requestedCount}
-            {' '}sono stati acquistati correttamente.
+            Acquisto parziale: comprati {completedCount} su {requestedCount} pacchetti
+            {' '}(il resto non è stato addebitato).
           </p>
         )}
 
@@ -252,8 +251,8 @@ function BuyAgain({ pack, balance }) {
       let destination = openingUrl(openingIds);
 
       if (buyError) {
-       const separator = destination.includes('?') ? '&' : '?';
-       destination += `${separator}completati=${completedCount}&richiesti=${requestedCount}`;
+        const separator = destination.includes('?') ? '&' : '?';
+        destination += `${separator}completati=${completedCount}&richiesti=${requestedCount}`;
       }
 
       window.location.assign(destination);

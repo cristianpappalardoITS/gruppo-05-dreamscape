@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import Card from '../Carta/Card';
 import CardZoom from '../Carta/CardZoom';

@@ -26,7 +26,6 @@ export function isMuted() {
   }
 }
 
-
 export function setMuted(muted) {
   try {
     window.localStorage.setItem(MUTE_KEY, muted ? '1' : '0');

@@ -273,7 +273,6 @@
   width: 100%;
 }
 
-
 /* Informazioni aggiuntive della carta */
 .card-detail__description {
   width: 100%;
@@ -351,33 +350,6 @@
   font-style: italic;
 }
 
-.card-detail__info {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 14px;
-}
-
-.card-detail__info > div {
-  flex: 1;
-  min-width: 120px;
-  padding: 12px;
-  border-radius: 8px;
-  background: rgba(18, 16, 22, 0.65);
-}
-
-.card-detail__info dt {
-  margin-bottom: 5px;
-  color: #c9b9a8;
-  font-size: 0.8rem;
-}
-
-.card-detail__info dd {
-  margin: 0;
-  color: #f3eee8;
-  font-weight: 600;
-}
-
 @media (max-width: 600px) {
   .card-detail__description {
     padding: 14px;
@@ -395,7 +367,6 @@
   color: var(--text-muted);
 }
 
-
 .card-detail__info {
   margin: 18px 0 0;
   display: flex;
@@ -405,23 +376,28 @@
   line-height: 1.5;
 }
 
-
+/* Ogni riga (Codice, Copie) in un riquadro scuro */
 .card-detail__info div {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  padding-bottom: 8px;
+  padding: 12px 12px 8px;
   border-bottom: 1px solid var(--input-border);
+  border-radius: 8px;
+  background: rgba(18, 16, 22, 0.65);
 }
 
 .card-detail__info dt {
+  margin-bottom: 5px;
   color: var(--text-muted);
+  font-size: 0.8rem;
   font-weight: 600;
 }
 
-
 .card-detail__info dd {
   margin: 0;
+  color: #f3eee8;
+  font-weight: 600;
   text-align: right;
 }
 

@@ -1,4 +1,3 @@
-
 import { useEffect, useMemo, useState } from 'react';
 import { api } from '../api.js';
 import HomeHeader from '../components/home/HomeHeader';
@@ -23,7 +22,10 @@ const rarityNames = {
 // Legge ogni apertura e mostra tutte le carte ottenute.
 export default function PackSeriesPage() {
   const [openings, setOpenings] = useState(null);
-  const [error, setError] = useState(null);
+  // Senza serie nell'indirizzo non c'è niente da riepilogare: l'errore c'è già dal primo render
+  const [error, setError] = useState(() => (seriesFromLocation().length === 0
+    ? { message: 'Nessun pacchetto da riepilogare.' }
+    : null));
   const [zoomCard, setZoomCard] = useState(null);
 
   // Informazioni su un eventuale acquisto parziale.
@@ -36,12 +38,7 @@ export default function PackSeriesPage() {
 
   useEffect(() => {
     const ids = seriesFromLocation();
-
-    // Se non ci sono ID nell'indirizzo, mostriamo un errore.
-    if (ids.length === 0) {
-      setError({ message: 'Nessun pacchetto da riepilogare.' });
-      return;
-    }
+    if (ids.length === 0) return;
 
     // Recupera tutte le aperture della serie.
     Promise.all(
@@ -79,8 +76,8 @@ export default function PackSeriesPage() {
       <main className="decks-content series-content">
         {partialPurchase && (
           <p className="collection-message" role="alert">
-            Acquisto parziale: {completedCount} pacchetti su {requestedCount}
-            {' '}sono stati acquistati correttamente.
+            Acquisto parziale: comprati {completedCount} su {requestedCount} pacchetti
+            {' '}(il resto non è stato addebitato).
           </p>
         )}
 

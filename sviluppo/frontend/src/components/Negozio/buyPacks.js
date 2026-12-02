@@ -1,4 +1,3 @@
-
 import { api } from '../../api.js';
 
 // Quanti pacchetti si comprano con "x10"
@@ -35,13 +34,14 @@ export async function buyPacks(pack, count, onProgress) {
   };
 }
 
-// Pagina dell'apertura
+// Pagina dell'apertura: con più pacchetti la serie va nell'indirizzo (?serie=id1,id2,...),
+// così ogni pacchetto si apre nella sua pagina e alla fine c'è il riepilogo
 export function openingUrl(openingIds) {
   const [first] = openingIds;
 
   return openingIds.length > 1
     ? `/negozio/apertura/${first}?serie=${openingIds.join(',')}`
-    : `/negozio/apertura/${first}?serie=${first}`;
+    : `/negozio/apertura/${first}`;
 }
 
 export function seriesSummaryUrl(openingIds) {

@@ -28,6 +28,7 @@ import AdminCardsPage from './pages/AdminCardsPage.jsx'
 import AdminPacksPage from './pages/AdminPacksPage.jsx'
 import AdminConfigPage from './pages/AdminConfigPage.jsx'
 import AdminMessagesPage from './pages/AdminMessagesPage.jsx'
+import ContactPage from './pages/ContactPage.jsx'
 import './styles/variables.css'
 
 // Pagine per percorso: quelle che non esistono mostrano la home
@@ -38,6 +39,7 @@ const pages = {
   '/password-dimenticata': { title: 'Password dimenticata', render: () => <ForgotPasswordPage /> },
   // Link dell'email per la password nuova (dreamscape.mail.password-reset-url nel backend)
   '/nuova-password': { title: 'Nuova password', render: () => <ResetPasswordPage /> },
+  '/contatti': { title: 'Contatti', render: () => <ContactPage /> },
   '/dashboard': { title: 'Dashboard', render: () => <DashboardPage /> },
   '/profilo': { title: 'Profilo', render: () => <ProfilePage /> },
   '/storico': { title: 'Storico', render: () => <HistoryPage /> },

@@ -76,9 +76,9 @@
 
 .faction-list {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-xs);
-  max-width: 52rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-sm);
+  max-width: 20rem;
   margin-inline: auto;
 }
 
@@ -87,7 +87,7 @@
   position: relative;
   display: grid;
   place-items: center;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 16 / 9;
   padding: 0.25rem;
   border-radius: var(--radius);
   background-color: var(--color-surface);
@@ -216,7 +216,13 @@
   }
 
   .faction-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--space-md);
+    max-width: 52rem;
+  }
+
+  .faction {
+    aspect-ratio: 3 / 4;
   }
 
   .rules-list {

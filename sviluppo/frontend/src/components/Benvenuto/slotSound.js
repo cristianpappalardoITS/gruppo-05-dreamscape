@@ -17,7 +17,6 @@ function audio() {
   return context;
 }
 
-e
 export function isMuted() {
   try {
     const preference = window.localStorage.getItem(MUTE_KEY);

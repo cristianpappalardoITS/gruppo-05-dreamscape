@@ -166,6 +166,71 @@
   gap: 10px;
 }
 
+.dashboard-recent {
+  margin-bottom: 24px;
+}
+
+.dashboard-recent__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dashboard-recent__heading h2 {
+  margin-bottom: 0;
+}
+
+.dashboard-recent__heading a {
+  color: var(--gold-primary);
+  font-size: 14px;
+}
+
+.dashboard-recent__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dashboard-recent__list li + li {
+  border-top: 1px solid var(--input-border);
+}
+
+.dashboard-recent__link {
+  min-height: 48px;
+  padding: 10px 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--text-light);
+  text-decoration: none;
+}
+
+.dashboard-recent__link:hover .dashboard-recent__opponent,
+.dashboard-recent__link:focus-visible .dashboard-recent__opponent {
+  color: var(--gold-primary);
+}
+
+.dashboard-recent__info {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.dashboard-recent__info small {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.dashboard-recent__points {
+  color: var(--gold-hover);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 @media (max-width: 800px) {
   .dashboard-stats,
   .dashboard-columns {

@@ -1,7 +1,7 @@
 :root {
-  --faction-dreams-color: #88c8f3;
-  --faction-nightmares-color: #b07ac8;
-  --faction-memories-color: #d9a466;
+  --faction-dreams-color: var(--color-faction-dreams, #88c8f3);
+  --faction-nightmares-color: var(--color-faction-nightmares, #b07ac8);
+  --faction-memories-color: var(--color-faction-memories, #d9a466);
 }
 
 .shared-match-result {

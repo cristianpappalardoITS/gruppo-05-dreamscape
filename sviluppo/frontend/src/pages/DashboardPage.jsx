@@ -3,24 +3,32 @@ import { api } from '../api.js';
 import HomeHeader from '../components/home/HomeHeader';
 import CardGridItem from '../components/Collezione/CardGridItem';
 import LeagueProgress from '../components/Comuni/LeagueProgress';
+import MatchResult from '../components/Comuni/MatchResult';
 import '../styles/home.css';
 import '../components/Collezione/Collezione.css';
 import '../components/Dashboard/Dashboard.css';
 
 // Migliaia sempre con il punto
 const formatNumber = (value) => String(value).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const formatDate = (iso) => new Date(iso).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' });
+const matchTypeNames = { RANKED: 'Classificata', CASUAL: 'Rapida', CHALLENGE: 'Sfida' };
 
 // Dashboard del Dreamweaver (GET /me/summary): crediti, punteggio e lega, missioni,
-// cose in attesa e le carte dell'ultima apertura. Se la fazione non è ancora scelta
-// (GET /me/welcome) invita ad andare al Benvenuto.
+// cose in attesa, ultime partite e le carte dell'ultima apertura. Se la fazione non è ancora
+// scelta (GET /me/welcome) invita ad andare al Benvenuto.
 export default function DashboardPage() {
   const [summary, setSummary] = useState(null);
   const [welcomeClaimed, setWelcomeClaimed] = useState(true);
   const [error, setError] = useState(null);
+  const [recentMatches, setRecentMatches] = useState(null);
+  const [matchesError, setMatchesError] = useState(null);
 
   useEffect(() => {
     api('/me/summary').then(setSummary).catch(setError);
     api('/me/welcome').then((welcome) => setWelcomeClaimed(welcome.starterFaction !== null)).catch(() => {});
+    api('/me/matches?page=0&size=5')
+      .then((data) => setRecentMatches(data.items))
+      .catch(setMatchesError);
   }, []);
 
   return (
@@ -107,6 +115,40 @@ export default function DashboardPage() {
                 </nav>
               </section>
             </div>
+
+            <section className="dashboard-panel dashboard-recent" aria-labelledby="recent-matches-title">
+              <div className="dashboard-recent__heading">
+                <h2 id="recent-matches-title">Ultime partite</h2>
+                <a href="/storico">Vedi tutte</a>
+              </div>
+              {matchesError && <p className="collection-message" role="alert">{matchesError.message}</p>}
+              {!matchesError && !recentMatches && <p className="collection-message">Caricamento...</p>}
+              {recentMatches && recentMatches.length === 0 && (
+                <p className="collection-message">Non hai ancora giocato: la prima partita ti aspetta.</p>
+              )}
+              {recentMatches && recentMatches.length > 0 && (
+                <ul className="dashboard-recent__list">
+                  {recentMatches.map((match) => (
+                    <li key={match.id}>
+                      <a href={`/partite/${match.id}`} className="dashboard-recent__link">
+                        <MatchResult result={match.result} />
+                        <span className="dashboard-recent__info">
+                          <strong className="dashboard-recent__opponent">{match.opponent.username}</strong>
+                          <small>
+                            {matchTypeNames[match.matchType] ?? match.matchType} · {match.totalRounds} round · {formatDate(match.playedAt)}
+                          </small>
+                        </span>
+                        {match.ratingChange !== null && (
+                          <span className="dashboard-recent__points">
+                            {match.ratingChange > 0 ? '+' : ''}{match.ratingChange}
+                          </span>
+                        )}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
 
             <section className="dashboard-panel dashboard-latest" aria-labelledby="latest-title">
               <h2 id="latest-title">Le tue ultime carte</h2>

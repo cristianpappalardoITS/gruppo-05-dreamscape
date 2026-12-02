@@ -202,18 +202,16 @@ export default function ShopPage() {
                             {tooExpensive ? 'Crediti insufficienti' : 'Acquista'}
                           </button>
                           {/* Dieci pacchetti uguali insieme: si aprono uno dopo l'altro, poi il riepilogo */}
-                          {!tooExpensive && (
-                            <button
-                              type="button"
-                              className="shop-buy shop-buy--bulk"
-                              onClick={() => setConfirming({ packId: pack.id, count: BULK_COUNT })}
-                              disabled={bulkTooExpensive || buyingPackId !== null}
-                              aria-label={`Acquista ${BULK_COUNT} ${pack.name}`}
-                              title={bulkTooExpensive ? 'Crediti insufficienti' : `${BULK_COUNT} pacchetti · ${credits(pack.priceCredits * BULK_COUNT)}`}
-                            >
-                              × {BULK_COUNT}
-                            </button>
-                          )}
+                          <button
+                            type="button"
+                            className="shop-buy shop-buy--bulk"
+                            onClick={() => setConfirming({ packId: pack.id, count: BULK_COUNT })}
+                            disabled={tooExpensive || bulkTooExpensive || buyingPackId !== null}
+                            aria-label={`Acquista ${BULK_COUNT} ${pack.name}`}
+                            title={tooExpensive || bulkTooExpensive ? 'Crediti insufficienti' : `${BULK_COUNT} pacchetti · ${credits(pack.priceCredits * BULK_COUNT)}`}
+                          >
+                            × {BULK_COUNT}
+                          </button>
                         </>
                       )}
                     </div>

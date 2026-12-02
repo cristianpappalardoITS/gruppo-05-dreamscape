@@ -418,6 +418,53 @@ section.pack-opening:has(.pack-opening__all) {
   max-width: var(--open-card-w);
 }
 
+/* Dettagli della carta durante l'apertura */
+.opening-stage .card-detail__description {
+  max-height: 130px;
+  overflow-y: auto;
+  margin-top: 8px;
+  padding: 10px 12px;
+}
+
+.opening-stage .card-detail__description h3 {
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.opening-stage .card-detail__faction {
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+
+.opening-stage .card-detail__stats {
+  margin-bottom: 8px;
+  gap: 8px;
+}
+
+.opening-stage .card-detail__stats > div {
+  padding: 5px;
+}
+
+.opening-stage .card-detail__stats dd {
+  font-size: 1rem;
+}
+
+.opening-stage .card-detail__lord {
+  margin-bottom: 5px;
+  font-size: 12px;
+}
+
+.opening-stage .card-detail__effect h4,
+.opening-stage .card-detail__effect p,
+.opening-stage .card-detail__flavour {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.opening-stage .card-detail__info {
+  display: none;
+}
+
 .opening-stage .pack-opening__progress {
   margin: 8px 0 12px;
 }

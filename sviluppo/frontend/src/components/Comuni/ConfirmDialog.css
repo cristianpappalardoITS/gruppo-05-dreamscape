@@ -43,48 +43,16 @@
   margin-top: 24px;
 }
 
-.confirm-dialog-actions button {
-  padding: 11px 20px;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s ease, transform 0.2s ease;
+/* Stile dei pulsanti condivisi di Gaia */
+.confirm-dialog-actions .btn {
+  transition: transform 0.2s ease;
 }
 
-.confirm-dialog-actions button:hover {
+.confirm-dialog-actions .btn:hover:not(:disabled) {
   transform: translateY(-2px);
 }
 
-.confirm-dialog-cancel {
-  border-color: #62596b !important;
-  background: transparent;
-  color: #f5eee5;
-}
-
-.confirm-dialog-cancel:hover {
-  background: #292330;
-}
-
-.confirm-dialog-confirm {
-  background: #dca466;
-  color: #121016;
-}
-
-.confirm-dialog-confirm:hover {
-  background: #e9b77f;
-}
-
-.confirm-dialog-confirm.danger {
-  background: #b94a48;
-  color: white;
-}
-
-.confirm-dialog-confirm.danger:hover {
-  background: #d45b58;
-}
-
+/* Animazione di apertura */
 @keyframes confirmDialogAppear {
   from {
     opacity: 0;
@@ -97,6 +65,7 @@
   }
 }
 
+/* Adattamento per smartphone */
 @media (max-width: 480px) {
   .confirm-dialog {
     padding: 22px;
@@ -106,7 +75,7 @@
     flex-direction: column-reverse;
   }
 
-  .confirm-dialog-actions button {
+  .confirm-dialog-actions .btn {
     width: 100%;
   }
 }

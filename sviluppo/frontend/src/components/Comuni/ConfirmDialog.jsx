@@ -1,5 +1,6 @@
 
 import { useEffect } from 'react';
+import Button from '../Button/Button';
 import './ConfirmDialog.css';
 
 export default function ConfirmDialog({
@@ -8,6 +9,7 @@ export default function ConfirmDialog({
   message,
   confirmLabel = 'Conferma',
   danger = false,
+  loading = false,
   onConfirm,
   onCancel,
   children,
@@ -16,7 +18,7 @@ export default function ConfirmDialog({
     if (!open) return;
 
     const handleKeyDown = (event) => {
-      if (event.key === 'Escape') {
+      if (event.key === 'Escape' && !loading) {
         onCancel?.();
       }
     };
@@ -26,7 +28,7 @@ export default function ConfirmDialog({
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [open, onCancel]);
+  }, [open, onCancel, loading]);
 
   if (!open) return null;
 
@@ -45,21 +47,21 @@ export default function ConfirmDialog({
         {children}
 
         <div className="confirm-dialog-actions">
-          <button
-            type="button"
-            className="confirm-dialog-cancel"
+          <Button
+            variant="outlined"
             onClick={onCancel}
+            disabled={loading}
           >
             Annulla
-          </button>
+          </Button>
 
-          <button
-            type="button"
-            className={`confirm-dialog-confirm ${danger ? 'danger' : ''}`}
+          <Button
+            variant={danger ? 'danger' : 'filled'}
             onClick={onConfirm}
+            loading={loading}
           >
             {confirmLabel}
-          </button>
+          </Button>
         </div>
       </div>
     </div>

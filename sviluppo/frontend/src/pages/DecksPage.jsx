@@ -164,6 +164,7 @@ export default function DecksPage() {
         )}
       </main>
 
+      
       <ConfirmDialog
         open={Boolean(deckToDelete)}
         title="Eliminare il mazzo?"
@@ -174,11 +175,13 @@ export default function DecksPage() {
         }
         confirmLabel={deleting ? 'Eliminazione...' : 'Elimina'}
         danger
+        loading={deleting}
         onConfirm={deleteDeck}
         onCancel={() => {
           if (!deleting) setDeckToDelete(null);
         }}
       />
+
     </div>
   );
 }

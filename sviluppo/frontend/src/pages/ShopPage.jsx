@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react';
 import { api } from '../api.js';
 import HomeHeader from '../components/home/HomeHeader';
@@ -68,14 +69,32 @@ export default function ShopPage() {
     setBuyingPackId(pack.id);
     setProgress(0);
     setError(null);
-    const { openingIds, error: buyError } = await buyPacks(pack, count, setProgress);
+
+    const {
+      openingIds,
+      error: buyError,
+      completedCount,
+      requestedCount,
+    } = await buyPacks(pack, count, setProgress);
+
     if (openingIds.length > 0) {
-      window.location.assign(openingUrl(openingIds));
+      let destination = openingUrl(openingIds);
+
+      // Se l'acquisto è stato parziale, conserviamo le informazioni
+      // nell'indirizzo per mostrarle nella pagina di apertura.
+      if (buyError) {
+        const separator = destination.includes('?') ? '&' : '?';
+        destination += `${separator}completati=${completedCount}&richiesti=${requestedCount}`;
+      }
+
+      window.location.assign(destination);
       return;
     }
+
     setError(buyError);
     setBuyingPackId(null);
     setConfirming(null);
+
     // Pacchetto non più in vendita: si ricarica l'elenco
     if (buyError?.code === 'PACK_NOT_ON_SALE') loadPacks();
   };

@@ -1,3 +1,4 @@
+
 import { useEffect, useMemo, useState } from 'react';
 import { api } from '../api.js';
 import HomeHeader from '../components/home/HomeHeader';
@@ -8,77 +9,162 @@ import '../styles/home.css';
 import '../components/Collezione/Collezione.css';
 import '../components/Benvenuto/Benvenuto.css';
 
-// Ordine del riepilogo: prima le carte più rare, e tra queste le full art
+// Ordine del riepilogo: prima le carte più rare, e tra queste le full art.
 const RARITY_ORDER = ['LEGENDARY', 'EPIC', 'RARE', 'COMMON'];
-const rarityNames = { LEGENDARY: 'Leggendarie', EPIC: 'Epiche', RARE: 'Rare', COMMON: 'Comuni' };
 
-// Riepilogo di più pacchetti comprati insieme (/negozio/riepilogo?serie=id1,id2,...): legge ogni
-// apertura (GET /pack-openings/{openingId}) e mostra tutte le carte uscite, dalle più rare.
-// Premendo una carta si ingrandisce e si gira.
+const rarityNames = {
+  LEGENDARY: 'Leggendarie',
+  EPIC: 'Epiche',
+  RARE: 'Rare',
+  COMMON: 'Comuni',
+};
+
+// Riepilogo di più pacchetti comprati insieme.
+// Legge ogni apertura e mostra tutte le carte ottenute.
 export default function PackSeriesPage() {
   const [openings, setOpenings] = useState(null);
   const [error, setError] = useState(null);
   const [zoomCard, setZoomCard] = useState(null);
 
+  // Informazioni su un eventuale acquisto parziale.
+  const params = new URLSearchParams(window.location.search);
+  const completedCount = Number(params.get('completati'));
+  const requestedCount = Number(params.get('richiesti'));
+
+  const partialPurchase = completedCount > 0
+    && requestedCount > completedCount;
+
   useEffect(() => {
-    // Senza serie nell'indirizzo Promise.all([]) dà subito una lista vuota
-    Promise.all(seriesFromLocation().map((id) => api(`/pack-openings/${id}`))).then(setOpenings).catch(setError);
+    const ids = seriesFromLocation();
+
+    // Se non ci sono ID nell'indirizzo, mostriamo un errore.
+    if (ids.length === 0) {
+      setError({ message: 'Nessun pacchetto da riepilogare.' });
+      return;
+    }
+
+    // Recupera tutte le aperture della serie.
+    Promise.all(
+      ids.map((id) => api(`/pack-openings/${id}`))
+    )
+      .then(setOpenings)
+      .catch(setError);
   }, []);
 
+  // Unisce le carte di tutti i pacchetti e le ordina per rarità.
   const cards = useMemo(() => (openings ?? [])
     .flatMap((opening) => opening.cards.map(({ card }) => card))
-    .sort((a, b) => RARITY_ORDER.indexOf(a.rarity.code) - RARITY_ORDER.indexOf(b.rarity.code)
+    .sort((a, b) =>
+      RARITY_ORDER.indexOf(a.rarity.code) - RARITY_ORDER.indexOf(b.rarity.code)
       || Number(b.variantType === 'FULL_ART') - Number(a.variantType === 'FULL_ART')
-      || a.code.localeCompare(b.code)), [openings]);
+      || a.code.localeCompare(b.code)
+    ), [openings]);
 
+  // Calcola quante carte sono uscite per ogni rarità.
   const counts = useMemo(() => RARITY_ORDER
-    .map((code) => ({ code, count: cards.filter((card) => card.rarity.code === code).length }))
+    .map((code) => ({
+      code,
+      count: cards.filter((card) => card.rarity.code === code).length,
+    }))
     .filter(({ count }) => count > 0), [cards]);
-  const fullArts = cards.filter((card) => card.variantType === 'FULL_ART').length;
+
+  const fullArts = cards.filter(
+    (card) => card.variantType === 'FULL_ART'
+  ).length;
 
   return (
     <div className="decks-page">
       <HomeHeader />
 
       <main className="decks-content series-content">
-        {error && <p className="collection-message" role="alert">{error.message} <a href="/negozio">Torna al negozio</a></p>}
-        {!error && !openings && <p className="collection-message">Caricamento...</p>}
+        {partialPurchase && (
+          <p className="collection-message" role="alert">
+            Acquisto parziale: {completedCount} pacchetti su {requestedCount}
+            {' '}sono stati acquistati correttamente.
+          </p>
+        )}
 
-        {openings && (
+        {error && (
+          <p className="collection-message" role="alert">
+            {error.message || 'Non è stato possibile caricare il riepilogo.'}
+            {' '}<a href="/negozio">Torna al negozio</a>
+          </p>
+        )}
+
+        {!error && !openings && (
+          <p className="collection-message">Caricamento...</p>
+        )}
+
+        {openings && openings.length > 0 && (
           <>
             <div className="welcome-intro">
-              <span className="welcome-eyebrow">{openings.length} {openings.length === 1 ? 'pacchetto aperto' : 'pacchetti aperti'}</span>
+              <span className="welcome-eyebrow">
+                {openings.length}{' '}
+                {openings.length === 1 ? 'pacchetto aperto' : 'pacchetti aperti'}
+              </span>
+
               <h1>{openings[0]?.packName ?? 'Riepilogo'}</h1>
+
               <p>{cards.length} carte, già nella tua collezione.</p>
             </div>
 
             <ul className="series-counts" aria-label="Carte per rarità">
               {counts.map(({ code, count }) => (
-                <li key={code} className={`series-counts__item series-counts__item--${code.toLowerCase()}`}>
+                <li
+                  key={code}
+                  className={`series-counts__item series-counts__item--${code.toLowerCase()}`}
+                >
                   <strong>{count}</strong> {rarityNames[code]}
                 </li>
               ))}
-              {fullArts > 0 && <li className="series-counts__item series-counts__item--fullart"><strong>{fullArts}</strong> Full art</li>}
+
+              {fullArts > 0 && (
+                <li className="series-counts__item series-counts__item--fullart">
+                  <strong>{fullArts}</strong> Full art
+                </li>
+              )}
             </ul>
 
             <div className="series-grid">
               {cards.map((card, position) => (
-                <div className="reveal-card" style={{ '--reveal-delay': `${Math.min(position, 30) * 40}ms` }} key={`${card.id}-${position}`}>
-                  <CardGridItem entry={{ card }} isSelected={false} onSelect={() => setZoomCard(card)} label={`${card.name}: ingrandisci`} />
+                <div
+                  className="reveal-card"
+                  style={{
+                    '--reveal-delay': `${Math.min(position, 30) * 40}ms`,
+                  }}
+                  key={`${card.id}-${position}`}
+                >
+                  <CardGridItem
+                    entry={{ card }}
+                    isSelected={false}
+                    onSelect={() => setZoomCard(card)}
+                    label={`${card.name}: ingrandisci`}
+                  />
                 </div>
               ))}
             </div>
 
             <div className="welcome-confirm">
               <div className="pack-opening__end-actions">
-                <a className="home-button home-button--filled" href="/negozio">Torna al negozio</a>
-                <a className="home-button home-button--outlined" href="/collezione">Vai alla collezione</a>
+                <a className="home-button home-button--filled" href="/negozio">
+                  Torna al negozio
+                </a>
+
+                <a className="home-button home-button--outlined" href="/collezione">
+                  Vai alla collezione
+                </a>
               </div>
             </div>
           </>
         )}
 
-        {zoomCard && <CardZoom card={zoomCard} label={zoomCard.rarity.name} onClose={() => setZoomCard(null)} />}
+        {zoomCard && (
+          <CardZoom
+            card={zoomCard}
+            label={zoomCard.rarity.name}
+            onClose={() => setZoomCard(null)}
+          />
+        )}
       </main>
     </div>
   );

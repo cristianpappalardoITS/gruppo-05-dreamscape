@@ -17,13 +17,16 @@ function audio() {
   return context;
 }
 
+e
 export function isMuted() {
   try {
-    return window.localStorage.getItem(MUTE_KEY) === '1';
+    const preference = window.localStorage.getItem(MUTE_KEY);
+    return preference === null || preference === '1';
   } catch {
-    return false;
+    return true;
   }
 }
+
 
 export function setMuted(muted) {
   try {

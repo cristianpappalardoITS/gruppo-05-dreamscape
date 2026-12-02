@@ -9,10 +9,16 @@ import '../components/Dashboard/Dashboard.css';
 
 // Migliaia sempre con il punto
 const formatNumber = (value) => String(value).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const formatMissionReset = (iso) => new Date(iso).toLocaleString('it-IT', {
+  timeZone: 'Europe/Rome',
+  weekday: 'long',
+  hour: '2-digit',
+  minute: '2-digit',
+});
 
 // Dashboard del Dreamweaver (GET /me/summary): crediti, punteggio e lega, missioni,
-// cose in attesa e le carte dell'ultima apertura. Se la fazione non è ancora scelta
-// (GET /me/welcome) invita ad andare al Benvenuto.
+// cose in attesa, ultime partite e carte dell'ultima apertura. Se la fazione non è ancora
+// scelta (GET /me/welcome) invita ad andare al Benvenuto.
 export default function DashboardPage() {
   const [summary, setSummary] = useState(null);
   const [welcomeClaimed, setWelcomeClaimed] = useState(true);
@@ -88,8 +94,13 @@ export default function DashboardPage() {
                           <strong>{mission.name}</strong>
                           <p>{mission.description}</p>
                         </div>
-                        <span>{mission.progress}/{mission.goalCount} · +{mission.rewardCredits} DC</span>
+                        <span>
+                          {mission.progress}/{mission.goalCount} · {mission.isCompleted
+                            ? `Completata: +${mission.rewardCredits} DC`
+                            : `Premio: ${mission.rewardCredits} DC`}
+                        </span>
                         <progress value={mission.progress} max={mission.goalCount} />
+                        <small>Si azzera {formatMissionReset(mission.resetsAt)}</small>
                       </li>
                     ))}
                   </ul>

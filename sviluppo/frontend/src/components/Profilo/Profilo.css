@@ -80,28 +80,6 @@
   font-size: clamp(16px, 1.3vw, 19px);
 }
 
-.profile-league {
-  margin-top: 14px;
-  padding: 6px 14px;
-  display: inline-flex;
-  align-items: baseline;
-  gap: 10px;
-  border: 1px solid color-mix(in srgb, var(--gold-primary) 60%, transparent);
-  border-radius: 999px;
-  background: rgba(16, 19, 31, .7);
-  color: var(--gold-hover);
-  font-size: 14px;
-  text-decoration: none;
-}
-
-.profile-league span {
-  color: #d8d2dc;
-}
-
-.profile-league:hover {
-  border-color: var(--gold-hover);
-}
-
 .profile-logout {
   align-self: start;
   padding: 9px 20px;
@@ -123,73 +101,6 @@
 .profile-logout:disabled {
   opacity: .6;
   cursor: default;
-}
-
-/* I numeri: cinque schede, ognuna è un link */
-.profile-stats {
-  margin: 18px 0 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 12px;
-  list-style: none;
-}
-
-.profile-stat {
-  height: 100%;
-  padding: 16px 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  box-sizing: border-box;
-  border: 1px solid var(--input-border);
-  border-radius: 14px;
-  background: var(--card-bg, #1a1a28);
-  color: var(--text-light);
-  text-decoration: none;
-  transition: border-color .2s ease, transform .2s ease;
-}
-
-.profile-stat:hover,
-.profile-stat:focus-visible {
-  border-color: var(--gold-primary);
-  transform: translateY(-2px);
-}
-
-.profile-stat__label {
-  color: var(--text-muted);
-  font-size: 12px;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
-
-.profile-stat__value {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-title);
-  font-size: clamp(24px, 2.2vw, 30px);
-  font-weight: 600;
-}
-
-.profile-stat__value .dc-coin {
-  width: 24px;
-  height: 24px;
-  font-family: var(--font-body);
-  font-size: 12px;
-}
-
-.profile-stat__note {
-  margin-top: auto;
-  color: var(--gold-primary);
-  font-size: 13px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .profile-stat:hover,
-  .profile-stat:focus-visible {
-    transform: none;
-  }
 }
 
 /* Impostazioni: email e password affiancate */
@@ -323,13 +234,7 @@
   color: #fff;
 }
 
-@media (max-width: 960px) {
-  .profile-stats {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-/* Telefono: testata in colonna, numeri due per riga, impostazioni una sotto l'altra */
+/* Telefono: testata in colonna e impostazioni una sotto l'altra */
 @media (max-width: 700px) {
   .profile-content {
     padding-top: 20px;
@@ -352,14 +257,6 @@
     grid-column: 2;
     grid-row: 1;
     justify-self: end;
-  }
-
-  .profile-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .profile-stats li:last-child {
-    grid-column: 1 / -1;
   }
 
   .profile-settings {

@@ -10,6 +10,7 @@ import "./Header-Footer.css";
 // il visitatore viene gestito direttamente tramite HTML.
 
 const playerLinks = [
+  { label: 'Dashboard', href: '/dashboard', paths: ['/dashboard'] },
   { label: "Collezione", href: "/collezione", paths: ["/collezione"] },
   { label: "Mazzi", href: "/mazzi", paths: ["/mazzi"] },
   {
@@ -58,17 +59,19 @@ export default function SiteHeader({ compact = false }) {
 
   useEffect(() => {
     let active = true;
-    if (isLoggedIn() && role === "PLAYER") {
-      api("/me/summary")
-        .then((data) => {
-          if (active) setSummary(data);
-        })
-        .catch(() => {
-          if (active) setSummary(null);
-        });
-    } else {
-      setSummary(null);
+
+    if (!isLoggedIn() || role !== "PLAYER") {
+      return;
     }
+
+    api("/me/summary")
+      .then((data) => {
+        if (active) setSummary(data);
+      })
+      .catch(() => {
+        if (active) setSummary(null);
+      });
+
     return () => {
       active = false;
     };

@@ -183,16 +183,16 @@
   text-decoration: none;
 }
 
-.history-match--win { --result-color: #8fd4a4; }
-.history-match--loss { --result-color: #f0848e; }
-.history-match--draw { --result-color: #9693a2; }
+.history-match--win { --result-color: var(--faction-dreams-color); }
+.history-match--loss { --result-color: var(--faction-nightmares-color); }
+.history-match--draw { --result-color: var(--faction-memories-color); }
 
 .history-match:hover,
 .history-match:focus-visible {
   background: #232334;
 }
 
-.history-match__result {
+.history-match .shared-match-result {
   color: var(--result-color);
   font-family: var(--font-title);
   font-size: 17px;
@@ -213,15 +213,11 @@
 }
 
 .history-match__points {
-  color: #8fd4a4;
+  color: var(--result-color);
   font-family: var(--font-title);
   font-size: 16px;
   font-weight: 700;
   text-align: right;
-}
-
-.history-match__points.is-loss {
-  color: #f0848e;
 }
 
 .history-match__open {

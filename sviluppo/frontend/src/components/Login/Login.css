@@ -507,11 +507,14 @@
     color: #9691a1;
   }
 
-  .input-group {
+  .input-group,
+  .login-card .password-input {
     margin-bottom: 18px;
   }
 
-  .input-group label {
+  /* Il campo password comune (PasswordInput) ha qui lo stesso aspetto degli altri campi */
+  .input-group label,
+  .login-card .password-input__label {
     margin-bottom: 8px;
     color: #aaa5af;
     font-size: clamp(9px, 0.7vw, 11px);
@@ -522,6 +525,15 @@
     height: clamp(48px, 4.1vw, 58px);
     padding-left: 45px;
     border-radius: 7px;
+    font-size: clamp(12px, 0.95vw, 15px);
+  }
+
+  .login-card .password-input__control {
+    border-radius: 7px;
+  }
+
+  .login-card .password-input__control input {
+    height: clamp(46px, calc(4.1vw - 2px), 56px);
     font-size: clamp(12px, 0.95vw, 15px);
   }
 
@@ -578,7 +590,13 @@
     height: 48px;
   }
 
-  .register-page .input-group {
+  /* Il bordo è sul contenitore del campo password: l'input è 2px più basso */
+  .register-page .password-input__control input {
+    height: 46px;
+  }
+
+  .register-page .input-group,
+  .register-page .password-input {
     margin-bottom: 11px;
   }
 
@@ -606,7 +624,12 @@
     height: 43px;
   }
 
-  .register-page .input-group {
+  .register-page .password-input__control input {
+    height: 41px;
+  }
+
+  .register-page .input-group,
+  .register-page .password-input {
     margin-bottom: 10px;
   }
 }

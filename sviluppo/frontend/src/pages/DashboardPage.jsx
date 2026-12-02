@@ -10,6 +10,12 @@ import '../components/Dashboard/Dashboard.css';
 
 // Migliaia sempre con il punto
 const formatNumber = (value) => String(value).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const formatMissionReset = (iso) => new Date(iso).toLocaleString('it-IT', {
+  timeZone: 'Europe/Rome',
+  weekday: 'long',
+  hour: '2-digit',
+  minute: '2-digit',
+});
 const formatDate = (iso) => new Date(iso).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' });
 const matchTypeNames = { RANKED: 'Classificata', CASUAL: 'Rapida', CHALLENGE: 'Sfida' };
 
@@ -96,8 +102,13 @@ export default function DashboardPage() {
                           <strong>{mission.name}</strong>
                           <p>{mission.description}</p>
                         </div>
-                        <span>{mission.progress}/{mission.goalCount} · +{mission.rewardCredits} DC</span>
+                        <span>
+                          {mission.progress}/{mission.goalCount} · {mission.isCompleted
+                            ? `Completata: +${mission.rewardCredits} DC`
+                            : `Premio: ${mission.rewardCredits} DC`}
+                        </span>
                         <progress value={mission.progress} max={mission.goalCount} />
+                        <small>Si azzera {formatMissionReset(mission.resetsAt)}</small>
                       </li>
                     ))}
                   </ul>

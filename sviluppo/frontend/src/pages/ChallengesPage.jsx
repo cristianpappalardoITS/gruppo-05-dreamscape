@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api.js';
 import HomeHeader from '../components/home/HomeHeader';
+import { clearMissionSnapshot, saveMissionSnapshot } from '../components/Comuni/missionSnapshot.js';
 import '../styles/home.css';
 import '../components/Collezione/Collezione.css';
 import '../components/Mazzi/Mazzi.css';
@@ -66,12 +67,15 @@ export default function ChallengesPage() {
     setMessage(null);
     setError(null);
     try {
+      const beforeMatch = await api('/me/summary');
+      saveMissionSnapshot(beforeMatch.missions);
       const result = await api(`/challenges/${item.id}/accept`, {
         method: 'POST',
         body: { deckId: acceptDecks[item.id] || validDecks[0]?.id },
       });
       window.location.assign(`/partite/${result.matchId}`);
     } catch (err) {
+      clearMissionSnapshot();
       setError(err);
       setBusy(false);
       loadChallenges();

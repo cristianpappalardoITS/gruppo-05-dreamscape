@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { api } from '../api.js';
 import HomeHeader from '../components/home/HomeHeader';
 import MatchResult from '../components/Comuni/MatchResult';
+import { clearMissionSnapshot, saveMissionSnapshot } from '../components/Comuni/missionSnapshot.js';
 import '../styles/home.css';
 import '../components/Dashboard/Dashboard.css';
 import '../components/Arena/Arena.css';
@@ -161,12 +162,15 @@ export default function ArenaPage() {
     setSearch({ mode, opponent: null });
     const started = Date.now();
     try {
+      const beforeMatch = await api('/me/summary');
+      saveMissionSnapshot(beforeMatch.missions);
       const match = await api(`/matches/${mode}`, { method: 'POST', body: { deckId: chosenDeck.id } });
       await new Promise((resolve) => setTimeout(resolve, Math.max(MIN_SEARCH_MS - (Date.now() - started), 0)));
       setSearch({ mode, opponent: match.opponent.username });
       await new Promise((resolve) => setTimeout(resolve, FOUND_PAUSE_MS));
       window.location.assign(`/partite/${match.id}`);
     } catch (err) {
+      clearMissionSnapshot();
       await new Promise((resolve) => setTimeout(resolve, Math.max(900 - (Date.now() - started), 0)));
       setSearch(null);
       setError(err);

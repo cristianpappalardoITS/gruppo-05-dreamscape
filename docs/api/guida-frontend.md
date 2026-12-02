@@ -996,7 +996,7 @@ Per ogni pagina: le chiamate da fare e cosa mostrare. 🔓 = pagina pubblica, �
 | Home | `GET /cards?featured=true` | Alcune carte del catalogo come anteprima |
 | Il gioco / Lore | `GET /factions` | Le tre fazioni con forze, debolezze e il loro Lord |
 | Regolamento | `GET /rules` | I numeri del regolamento, sempre aggiornati |
-| Contatti | `POST /contact-messages` | Form: `name`, `email`, `message` → `201` e messaggio di conferma |
+| Contatti | `POST /contact-messages` | Form: `name` (fino a 80 caratteri), `email` (fino a 255), `message` (fino a 2.000) → `201` con `{ id, createdAt }` e messaggio di conferma; `400 VALIDATION_ERROR` con `fieldErrors` |
 | Chi siamo, FAQ, Glossario, Privacy, Cookie, Termini, 404 | Nessuna | Pagine statiche |
 
 Il catalogo `GET /cards` è una lista paginata (`{ items, page, size, totalItems, totalPages }`) di oggetti [Carta](#carta), in ordine di codice. Ci sono solo le carte normali attive: niente full art e niente carte disattivate. Parametri, tutti facoltativi:
@@ -1586,7 +1586,17 @@ Il risultato:
 - Contro lo stesso avversario contano per il rank **al massimo 3 classificate al giorno** (da mezzanotte, ora italiana); le altre si giocano ma hanno `ratingChange: null`.
 - Il **premio** di una lega arriva solo la **prima volta** che ci si entra: chi scende e risale non lo riprende. I premi li decide Maie: finché non ci sono valgono 0 (gli importi dell'esempio sono inventati).
 - Soglie e premi si cambiano dal backoffice: non scriveteli nelle pagine, leggeteli sempre da qui.
-- Una classifica con gli altri giocatori (solo username e punteggio) si aggiunge se c'è tempo.
+- La **classifica** con gli altri giocatori è `GET /leaderboard?page=0&size=20` (utente): `page` da 0, `size` da 1 a 100, altrimenti `400 VALIDATION_ERROR`. Prima il punteggio più alto, a parità in ordine di username; senza admin e account cancellati. Degli altri giocatori ci sono solo id, username, punteggio e lega:
+
+```json
+{
+  "items": [
+    { "position": 1, "user": { "id": "…", "username": "bruno_test" }, "rating": 1532,
+      "league": { "code": "DREAMWEAVER", "name": "Dreamweaver" } }
+  ],
+  "page": 0, "size": 20, "totalItems": 8, "totalPages": 1
+}
+```
 
 ### Backoffice 🛠️ (solo `role: ADMIN`)
 
@@ -1957,6 +1967,7 @@ Accesso: **pubblico** = senza accesso; **utente** = serve il token; **admin** = 
 | `GET /cards/{cardId}` | pubblico | Una carta |
 | `GET /factions` | pubblico | Le tre fazioni con il loro Lord |
 | `GET /rules` | pubblico | I numeri del regolamento |
+| `POST /contact-messages` | pubblico | Form Contatti |
 | `GET /images/...` | pubblico | Illustrazioni e immagini dei pacchetti, con la cache |
 | `GET /me/cards` | utente | La mia collezione, con filtri e copie disponibili per gli scambi |
 | `GET /decks` | utente | I miei mazzi |
@@ -1987,6 +1998,7 @@ Accesso: **pubblico** = senza accesso; **utente** = serve il token; **admin** = 
 | `POST /challenges/{challengeId}/cancel` | utente | Annulla (chi sfida) |
 | `GET /matches/{matchId}` | utente | Risultato e replay di una partita, solo per i due giocatori |
 | `GET /leagues` | utente | Le leghe con soglie e premi |
+| `GET /leaderboard?page=&size=` | utente | La classifica dei giocatori, a pagine |
 | `PUT /me/ranked-deck` | utente | Scegli o togli il mazzo classificato |
 | `POST /matches/ranked` | utente | Cerca e gioca una classificata |
 | `POST /matches/casual` | utente | Cerca e gioca una rapida |
@@ -2007,11 +2019,7 @@ Accesso: **pubblico** = senza accesso; **utente** = serve il token; **admin** = 
 
 ### Da fare
 
-| Metodo e indirizzo | Accesso | A cosa serve | Issue | Chi | Sprint |
-|--------------------|---------|--------------|-------|-----|--------|
-| `POST /contact-messages` | pubblico | Form Contatti | #162 | Nicolas | 5 |
-
-Sprint 5: 16-22/11, prima del SAL del 23/11. Sprint 6: 23-29/11.
+Nessuno: gli endpoint previsti sono tutti pronti.
 
 ---
 

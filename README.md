@@ -35,7 +35,7 @@ I dettagli sono nella [proposta di regolamento](docs/proposte/proposta-regolamen
 | Backend / portale | **Java 25** + **Spring Boot 4**, Spring Data **JPA** (Hibernate 7), accesso con token **JWT** e con **Google**, documentazione delle API con **Swagger** (springdoc) |
 | Database | **PostgreSQL 18**, chiavi **UUID v7**, migration con **Flyway**, test con **Testcontainers** |
 | Immagini | Copie **WebP** create dal backend al caricamento, servite su `/images/...` con cache lunga |
-| Frontend | **React 19** con **Vite** (decisione del 2/11) |
+| Frontend | Pagine pubbliche in **HTML, CSS e JavaScript**, gioco e backoffice in **React 19**, tutto con **Vite** (decisione [005](docs/decisioni/005-frontend-componenti-react.md)) |
 | Gestione progetto | **GitHub Projects** |
 
 Il pagamento con denaro reale non fa parte della fase 1: i crediti sono solo virtuali.
@@ -99,7 +99,7 @@ gruppo-05-dreamscape/
 ├── sviluppo/
 │   ├── engine/    # Motore di gioco: microservizio (nucleo Java puro + servizio)
 │   ├── backend/   # Applicazione Spring Boot (portale + API REST); migration e dati di prova in src/main/resources/db
-│   ├── frontend/  # Frontend React con Vite
+│   ├── frontend/  # Frontend con Vite: pagine pubbliche in HTML, gioco e backoffice in React
 │   └── frontend-riserva/  # Copia del frontend del 30/11: guida e riserva, non si sviluppa qui
 ├── carte/       # Set di carte di prova: cornici, illustrazioni, carte finite, script, effetti
 ├── docs/        # Documentazione e linee guida

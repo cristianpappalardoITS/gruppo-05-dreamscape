@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="initial-scale=1, width=device-width">
+  <title>Glossario — Dreamscape</title>
+  <meta name="description" content="Consulta il glossario di Dreamscape: fazioni, rarità, pacchetti, meccaniche di gioco, leghe e termini del mondo oltre la Soglia.">
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,700;1,400&display=swap" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container site-header-inner">
+
+      <!-- Logo -->
+      <a class="logo-link" href="/" aria-label="Dreamscape, torna alla home">
+        <img class="logo" src="/assets/images/logo/dreamscape-logo-header.svg" alt="Logo di Dreamscape">
+      </a>
+
+      <nav class="navbar" aria-label="Navigazione principale">
+        <button class="hamburger-menu" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="main-menu">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+
+        <!-- Dropdown on mobile, part of the grid on desktop -->
+        <div id="main-menu" class="menu-list">
+
+          <!-- Page links -->
+          <ul class="menu-links">
+            <li><a class="menu-link" href="/">Home</a></li>
+            <li><a class="menu-link" href="/il-gioco">Gioco</a></li>
+            <li><a class="menu-link" href="/regolamento">Regolamento</a></li>
+            <li><a class="menu-link" href="/glossario" aria-current="page">Glossario</a></li>
+            <li><a class="menu-link" href="/chi-siamo">Chi siamo</a></li>
+            <li><a class="menu-link" href="/faq">FAQ</a></li>
+          </ul>
+
+          <!-- Profile -->
+          <a class="menu-link account-link" href="/login">
+            <img class="account-icon" src="/assets/images/icons/account.svg" alt="">
+            <span class="account-label">Accedi</span>
+          </a>
+
+        </div>
+      </nav>
+    </div>
+  </header>
+
+<main class="glossary-page page-glow">
+  <div class="container-wide">
+
+    <header class="glossary-hero">
+      <h1 class="glossary-title">Glossario</h1>
+      <p class="glossary-subtitle">I termini che incontri sulle carte, durante una partita e nel mondo di Dreamscape.</p>
+    </header>
+
+    <div class="glossary-layout">
+
+      <div class="glossary-controls">
+        <form class="glossary-search" role="search">
+          <label class="visually-hidden" for="glossary-search">Cerca un termine</label>
+          <input id="glossary-search" class="glossary-search-input" type="search" placeholder="Cerca un termine…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        </form>
+
+        <div class="glossary-filters" role="group" aria-label="Filtra i termini per lettera">
+          <button class="glossary-filter" type="button" data-group="group-a-d" aria-pressed="true">A – D</button>
+          <button class="glossary-filter" type="button" data-group="group-e-l" aria-pressed="false">E – L</button>
+          <button class="glossary-filter" type="button" data-group="group-m-r" aria-pressed="false">M – R</button>
+          <button class="glossary-filter" type="button" data-group="group-s-v" aria-pressed="false">S – V</button>
+        </div>
+      </div>
+
+      <div class="glossary-content">
+
+        <section id="group-a-d" class="glossary-group" aria-labelledby="group-a-d-title">
+          <h2 id="group-a-d-title" class="visually-hidden">Termini A–D</h2>
+          <dl class="glossary-list">
+            <div class="glossary-card">
+              <dt class="glossary-term">ATT (Attacco)</dt>
+              <dd class="glossary-definition">Valore che indica quanto forte colpisce una creatura. Il vantaggio di fazione e gli effetti possono modificare l'attacco nello scontro.</dd>
+            </div>
+            <div class="glossary-card">
+              <dt class="glossary-term">Collezione</dt>
+              <dd class="glossary-definition">L'insieme delle carte che possiedi. Da qui scegli le creature per i tuoi mazzi.</dd>
+            </div>
+            <div class="glossary-card">
+              <dt class="glossary-term">Creatura</dt>
+              <dd class="glossary-definition">L'essere rappresentato da una carta. Ogni creatura appartiene a una fazione, ha ATT e DIF e può avere un effetto.</dd>
+            </div>
+            <div class="glossary-card">
+              <dt class="glossary-term">DIF (Difesa)</dt>
+              <dd class="glossary-definition">Valore che indica quanti danni può ancora subire una creatura. Quando la difesa scende a zero, la creatura è sconfitta.</dd>
+            </div>
+            <div class="glossary-card">
+              <dt class="glossary-term">Dream Credits (DC)</dt>
+              <dd class="glossary-definition">Crediti virtuali che guadagni nel gioco e spendi per acquistare pacchetti.</dd>
+            </div>
+            <div class="glossary-card">
+              <dt class="glossary-term">Dream Pack</dt>
+              <dd class="glossary-definition">Pacchetto da cinque carte che si apre all'acquisto. Fa parte dell'offerta del negozio insieme ai pacchetti Nap, Dream, Lucid, Faceless, Still Time e REM.</dd>
+            </div>
+            <div class="glossary-card">
+              <dt class="glossary-term">Dreamweaver</dt>
+              <dd class="glossary-definition">Il nome dei giocatori di Dreamscape. Nella storia, sono le persone che si accorgono di sognare e imparano a raccogliere le creature oltre la Soglia. Dreamweaver è anche il nome di una lega.</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section id="group-e-l" class="glossary-group" aria-labelledby="group-e-l-title">
+          <h2 id="group-e-l-title" class="visually-hidden">Termini E–L</h2>
+          <dl class="glossary-list">
+            <div class="glossary-card">
+              <dt class="glossary-term">Effetto</dt>
+              <dd class="glossary-definition">Abilità scritta sulla carta che si attiva automaticamente quando si verifica la condizione indicata. Una carta può averne al massimo uno.</dd>
+            </div>
+            <div class="glossary-card">
+              <dt class="glossary-term">Faceless (pacchetto)</dt>
+              <dd class="glossary-definition">Uno dei sei pacchetti disponibili nel negozio (insieme a Nap, Dream, Lucid, Still Time e REM).</dd>
+            </div>
+            <div class="glossary-card">
+              <dt class="glossary-term">Fazione</dt>
+              <dd class="glossary-definition">Il gruppo a cui appartiene una creatura. Le tre fazioni sono Dreams, Nightmares e Memories.</dd>
+            </div>
+            <div class="glossary-card">
+              <dt class="glossary-term">Frammento</dt>
+              <dd class="glossary-definition">Nella storia, una traccia lasciata da un desiderio, una paura o un ricordo. Un Frammento abbastanza intenso può prendere la forma di una creatura.</dd>
+            </div>
+            <div class="glossary-card">
+              <dt class="glossary-term">Full art</dt>
+              <dd class="glossary-definition">Versione di una carta che dà più spazio all'illustrazione. Ha gli stessi valori e lo stesso effetto della versione standard.</dd>
+            </div>
+            <div class="glossary-card">
+              <dt class="glossary-term">Lega</dt>
+              <dd class="glossary-definition">Fascia della classifica determinata dal punteggio del giocatore. Le leghe sono Dormiente, Sognatore, Lucido e Dreamweaver.</dd>
+            </div>
+            <div class="glossary-card">
+              <dt class="glossary-term">Lord</dt>
+              <dd class="glossary-definition">Creatura simbolo di una fazione. Il titolo rappresenta il suo ruolo nel mondo di Dreamscape e non aggiunge abilità in partita.</dd>
+            </div>
+            <div class="glossary-card">
+              <dt class="glossary-term">Lucid (pacchetto)</dt>
+              <dd class="glossary-definition">Uno dei sei pacchetti disponibili nel negozio (insieme a Nap, Dream, Faceless, Still Time e REM).</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section id="group-m-r" class="glossary-group" aria-labelledby="group-m-r-title">
+          <h2 id="group-m-r-title" class="visually-hidden">Termini M–R</h2>
+          <dl class="glossary-list">
+            <div class="glossary-card">
+              <dt class="glossary-term">Matchmaking</dt>
+              <dd class="glossary-definition">Il sistema che trova un avversario. In classificata cerca un punteggio simile al tuo. In rapida sceglie un avversario a caso.</dd>
+            </div>
+            <div class="glossary-card">
+              <dt class="glossary-term">Mazzo</dt>
+              <dd class="glossary-definition">L'insieme delle 20 carte che porti in partita, scelte dalla tua collezione nel rispetto dei limiti di copie e rarità.</dd>
+            </div>
+            <div class="glossary-card">
+              <dt class="glossary-term">Mazzo classificato</dt>
+              <dd class="glossary-definition">Il mazzo che selezioni nella pagina Mazzi e che il gioco usa quando ti abbina come avversario, anche se sei offline.</dd>
+            </div>
+            <div class="glossary-card">
+              <dt class="glossary-term">Modalità Base</dt>
+              <dd class="glossary-definition">Il regolamento di combattimento comune a tutte le partite. Comprende gli effetti delle carte.</dd>
+            </div>
+            <div class="glossary-card">
+              <dt class="glossary-term">Nap (pacchetto)</dt>
+              <dd class="glossary-definition">Uno dei sei pacchetti disponibili nel negozio (insieme a Dream, Lucid, Faceless, Still Time e REM).</dd>
+            </div>
+            <div class="glossary-card">
+              <dt class="glossary-term">Partita classificata</dt>
+              <dd class="glossary-definition">Partita che incide sul rank. Le vittorie idonee assegnano Dream Credits.</dd>
+            </div>
+            <div class="glossary-card">
+              <dt class="glossary-term">Partita rapida</dt>
+              <dd class="glossary-definition">Partita senza variazioni di rank. Una sfida diretta tra amici è una partita rapida.</dd>
+            </div>
+            <div class="glossary-card">
+              <dt class="glossary-term">Punti vita</dt>
+              <dd class="glossary-definition">Misurano quanto danno può ancora sostenere un Dreamweaver. Ogni giocatore inizia la partita con 20 punti vita.</dd>
+            </div>
+            <div class="glossary-card">
+              <dt class="glossary-term">Rank</dt>
+              <dd class="glossary-definition">Il punteggio competitivo che parte da 1.000 e può cambiare con i risultati delle partite classificate.</dd>
+            </div>
+            <div class="glossary-card">
+              <dt class="glossary-term">Rarità</dt>
+              <dd class="glossary-definition">Categoria di una carta. Le rarità sono Comune, Rara, Epica e Leggendaria. Per Rare, Epiche e Leggendarie il regolamento stabilisce un limite totale nel mazzo.</dd>
+            </div>
+            <div class="glossary-card">
+              <dt class="glossary-term">REM (pacchetto)</dt>
+              <dd class="glossary-definition">Uno dei sei pacchetti disponibili nel negozio (insieme a Nap, Dream, Lucid, Faceless e Still Time).</dd>
+            </div>
+            <div class="glossary-card">
+              <dt class="glossary-term">Round</dt>
+              <dd class="glossary-definition">Un passaggio della partita in cui si risolvono gli effetti applicabili e lo scambio di colpi tra le creature in campo. Se entrambe sopravvivono, possono affrontarsi di nuovo nel round successivo.</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section id="group-s-v" class="glossary-group" aria-labelledby="group-s-v-title">
+          <h2 id="group-s-v-title" class="visually-hidden">Termini S–V</h2>
+          <dl class="glossary-list">
+            <div class="glossary-card">
+              <dt class="glossary-term">Scambio</dt>
+              <dd class="glossary-definition">Accordo tra amici per cedere e ricevere carte. Si conclude quando il destinatario accetta.</dd>
+            </div>
+            <div class="glossary-card">
+              <dt class="glossary-term">Soglia</dt>
+              <dd class="glossary-definition">Nella storia, il luogo neutrale tra veglia e sonno dove i Dreamweaver si incontrano e si sfidano.</dd>
+            </div>
+            <div class="glossary-card">
+              <dt class="glossary-term">Still Time (pacchetto)</dt>
+              <dd class="glossary-definition">Uno dei sei pacchetti disponibili nel negozio (insieme a Nap, Dream, Lucid, Faceless e REM).</dd>
+            </div>
+            <div class="glossary-card">
+              <dt class="glossary-term">Trama</dt>
+              <dd class="glossary-definition">L'equilibrio tra sogni, incubi e ricordi che tiene insieme il Dreamscape.</dd>
+            </div>
+            <div class="glossary-card">
+              <dt class="glossary-term">Vantaggio di fazione</dt>
+              <dd class="glossary-definition">Bonus di +1 ATT che spetta a Dreams contro Memories, a Memories contro Nightmares e a Nightmares contro Dreams.</dd>
+            </div>
+          </dl>
+        </section>
+
+        <p class="glossary-empty" role="status" hidden>Nessun termine trovato.</p>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <a class="logo-link" href="/" aria-label="Dreamscape, torna alla home">
+        <img class="logo" src="/assets/images/logo/dreamscape-logo-footer.svg" alt="Logo di Dreamscape">
+      </a>
+
+      <p class="closing-tagline">Every dream has a dark side. Quale parte della tua mente scenderà in campo?</p>
+
+      <ul class="social-list">
+        <li>
+            <a class="social-link" href="#" aria-label="Instagram di Dreamscape">
+            <i class="fa-brands fa-instagram social-icon" aria-hidden="true"></i>
+            </a>
+        </li>
+        <li>
+            <a class="social-link" href="#" aria-label="Facebook di Dreamscape">
+            <i class="fa-brands fa-facebook-f social-icon" aria-hidden="true"></i>
+            </a>
+        </li>
+        <li>
+            <a class="social-link" href="#" aria-label="YouTube di Dreamscape">
+            <i class="fa-brands fa-youtube social-icon" aria-hidden="true"></i>
+            </a>
+        </li>
+      </ul>
+
+      <address class="contact">
+        Email: <a href="mailto:support@dreamscape-tcg.it">support@dreamscape-tcg.it</a>
+      </address>
+
+      <small class="copyright">© 2026 Dreamscape TCG. Tutti i diritti riservati.</small>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/main.js"></script>
+  <script type="module" src="/js/pages/glossary.js"></script>
+</body>
+</html>

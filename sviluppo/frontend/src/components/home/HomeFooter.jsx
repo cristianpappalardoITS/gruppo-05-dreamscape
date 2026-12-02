@@ -1,6 +1,6 @@
 import "../../styles/home.css";
 
-// Piè di pagina comune: lo mette main.jsx sotto ogni pagina (tranne accesso, partita e apertura pacchetto)
+// Piè di pagina comune: ora c'è nella home in React; le altre pagine lo prendono con PageLayout
 export default function SiteFooter() {
   return (
     <footer className="home-footer">

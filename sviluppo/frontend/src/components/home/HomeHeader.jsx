@@ -10,7 +10,7 @@ import "./Header-Footer.css";
 // il visitatore viene gestito direttamente tramite HTML.
 
 const playerLinks = [
-  { label: 'Dashboard', href: '/dashboard', paths: ['/dashboard'] },
+  { label: "Dashboard", href: "/dashboard", paths: ["/dashboard"] },
   { label: "Collezione", href: "/collezione", paths: ["/collezione"] },
   { label: "Mazzi", href: "/mazzi", paths: ["/mazzi"] },
   {

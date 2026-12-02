@@ -1,4 +1,4 @@
-// src/session.js
+// Chi è collegato e con che ruolo: main.jsx chiama initSession() all'avvio, l'header legge getRole()
 import { api, isLoggedIn } from './api.js';
 
 let currentUser = null;

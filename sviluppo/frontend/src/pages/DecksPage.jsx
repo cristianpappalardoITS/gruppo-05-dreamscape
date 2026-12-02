@@ -11,20 +11,32 @@ export default function DecksPage() {
   const [error, setError] = useState(null);
   const [deckToDelete, setDeckToDelete] = useState(null);
   const [deleting, setDeleting] = useState(false);
+  const [rankedBusy, setRankedBusy] = useState(null);
+
+  const rarityOrder = {
+    LEGENDARY: 0,
+    EPIC: 1,
+    RARE: 2,
+    COMMON: 3,
+  };
 
   useEffect(() => {
     api('/decks').then(setDecks).catch(setError);
   }, []);
 
   const makeRanked = async (deck) => {
+    setRankedBusy(deck.id);
+    setError(null);
     try {
       await api('/me/ranked-deck', {
         method: 'PUT',
-        body: { deckId: deck.id },
+        body: { deckId: deck.isRanked ? null : deck.id },
       });
       setDecks(await api('/decks'));
     } catch (err) {
       setError(err);
+    } finally {
+      setRankedBusy(null);
     }
   };
 
@@ -91,7 +103,13 @@ export default function DecksPage() {
                 className={`deck-row${deck.isValid ? '' : ' deck-row--invalid'}`}
               >
                 <div className="deck-row__cards" aria-hidden="true">
-                  {deck.cards.slice(0, 4).map(({ card }) =>
+                  {[...deck.cards]
+                    .sort((a, b) =>
+                      (rarityOrder[a.card.rarity.code] ?? 4)
+                      - (rarityOrder[b.card.rarity.code] ?? 4)
+                    )
+                    .slice(0, 5)
+                    .map(({ card }) =>
                     card.illustrationThumbUrl ? (
                       <img
                         key={card.id}
@@ -121,7 +139,7 @@ export default function DecksPage() {
                   ) : (
                     <>
                       <span className="deck-badge deck-badge--invalid">
-                        Da sistemare
+                        Non valido
                       </span>
                       <ul className="deck-problems">
                         {deck.problems.map((problem) => (
@@ -133,13 +151,18 @@ export default function DecksPage() {
                 </div>
 
                 <div className="deck-row__actions">
-                  {deck.isValid && !deck.isRanked && (
+                  {deck.isValid && (
                     <button
                       type="button"
                       className="deck-ranked"
                       onClick={() => makeRanked(deck)}
+                      disabled={rankedBusy === deck.id}
                     >
-                      Usa per le classificate
+                      {rankedBusy === deck.id
+                        ? 'Aggiornamento...'
+                        : deck.isRanked
+                          ? 'Togli dalle classificate'
+                          : 'Usa nelle classificate'}
                     </button>
                   )}
 
@@ -167,10 +190,12 @@ export default function DecksPage() {
       
       <ConfirmDialog
         open={Boolean(deckToDelete)}
-        title="Eliminare il mazzo?"
+        title={deckToDelete ? `Eliminare "${deckToDelete.name}"?` : 'Eliminare il mazzo?'}
         message={
           deckToDelete
-            ? `Eliminare il mazzo "${deckToDelete.name}"? Non si può annullare.`
+            ? deckToDelete.isRanked
+              ? 'È il tuo mazzo delle classificate: finché non ne scegli un altro, nessuno potrà sfidarti.'
+              : 'Il mazzo sparisce. Le carte restano nella tua collezione.'
             : ''
         }
         confirmLabel={deleting ? 'Eliminazione...' : 'Elimina'}

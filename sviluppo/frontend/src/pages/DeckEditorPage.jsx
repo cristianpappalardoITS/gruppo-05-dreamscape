@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { api, errorsByField } from '../api.js';
 import HomeHeader from '../components/home/HomeHeader';
 import CardGridItem from '../components/Collezione/CardGridItem';
+import CardZoom from '../components/Carta/CardZoom';
 import { loadAllCards } from '../components/Collezione/loadAllCards.js';
 import { canAddCopy, deckProblems, rarityPlural } from '../components/Mazzi/deckRules.js';
 import '../styles/home.css';
@@ -32,6 +33,7 @@ export default function DeckEditorPage() {
   const [loadError, setLoadError] = useState(null);
   const [saveError, setSaveError] = useState(null);
   const [sending, setSending] = useState(false);
+  const [zoomCard, setZoomCard] = useState(null);
 
   useEffect(() => {
     Promise.all([
@@ -60,6 +62,15 @@ export default function DeckEditorPage() {
 
   const problems = rules ? deckProblems(deckEntries, rules, owned) : [];
   const total = deckEntries.reduce((sum, entry) => sum + entry.quantity, 0);
+  const incomplete = total > 0 && total < (rules?.deckSize ?? 0);
+  const missingCards = rules ? rules.deckSize - total : 0;
+  const blockingProblems = problems.filter((problem) => !problem.startsWith('Il mazzo ha'));
+  const canSave =
+    Boolean(name.trim())
+    && !sending
+    && total > 0
+    && total <= (rules?.deckSize ?? 0)
+    && blockingProblems.length === 0;
 
   const addCopy = (card) => {
     if (!canAddCopy(card, deckEntries, rules, owned)) return;
@@ -133,6 +144,7 @@ export default function DeckEditorPage() {
                     value={name}
                     onChange={(event) => setName(event.target.value)}
                     maxLength={40}
+                    spellCheck={false}
                     placeholder="Es. Incubi veloci"
                     aria-invalid={Boolean(nameError)}
                   />
@@ -158,7 +170,7 @@ export default function DeckEditorPage() {
                     type="button"
                     className="home-button home-button--filled deck-save"
                     onClick={save}
-                    disabled={sending || problems.length > 0 || !name.trim()}
+                    disabled={!canSave}
                   >
                     {sending ? 'Salvataggio...' : 'Salva il mazzo'}
                   </button>
@@ -167,8 +179,17 @@ export default function DeckEditorPage() {
 
               {total > 0 && problems.length > 0 && (
                 <ul className="deck-problems">
-                  {problems.map((problem) => <li key={problem}>{problem}</li>)}
+                  {(incomplete
+                    ? problems.filter((problem) => !problem.startsWith('Il mazzo ha'))
+                    : problems
+                  ).map((problem) => <li key={problem}>{problem}</li>)}
                 </ul>
+              )}
+              {incomplete && blockingProblems.length === 0 && (
+                <p className="deck-hint deck-hint--incomplete" role="status">
+                  Mancano {missingCards} {missingCards === 1 ? 'carta' : 'carte'}:
+                  {' '}lo salvi, ma non puoi giocarlo finché non è completo.
+                </p>
               )}
               {problems.length === 0 && !name.trim() && <p className="deck-hint">Dai un nome al mazzo per salvarlo.</p>}
 
@@ -265,6 +286,14 @@ export default function DeckEditorPage() {
                         badge={inDeck > 0 ? `${inDeck}/${entry.quantity}` : `x${entry.quantity}`}
                         label={`Aggiungi ${entry.card.name} al mazzo (nel mazzo ${inDeck} su ${entry.quantity} copie)`}
                       />
+                      <button
+                        type="button"
+                        className="deck-card-zoom"
+                        onClick={() => setZoomCard(entry.card)}
+                        aria-label={`Ingrandisci ${entry.card.name}`}
+                      >
+                        Ingrandisci
+                      </button>
                     </div>
                   );
                 })}
@@ -273,6 +302,13 @@ export default function DeckEditorPage() {
           </div>
         )}
       </main>
+      {zoomCard && (
+        <CardZoom
+          card={zoomCard}
+          label={zoomCard.rarity.name}
+          onClose={() => setZoomCard(null)}
+        />
+      )}
     </div>
   );
 }

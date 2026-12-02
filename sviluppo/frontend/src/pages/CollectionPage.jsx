@@ -41,7 +41,6 @@ export default function CollectionPage() {
   const [zoomCard, setZoomCard] = useState(null);
   const [error, setError] = useState(null);
   const detailRef = useRef(null);
-  const urlCardHandled = useRef(false);
 
   // Catalogo completo e collezione personale: entrambi possono essere paginati dal backend.
   useEffect(() => {
@@ -70,14 +69,20 @@ export default function CollectionPage() {
         }
 
         if (!ignore) {
+          // Con ?carta=CODICE nell'indirizzo si parte da quella carta, già ingrandita
+          const code = new URLSearchParams(window.location.search).get('carta');
+          const urlCard = code ? normalCards.find((card) => card.code === code) : undefined;
+          const urlEntry = (urlCard && (ownedCards.get(urlCard.id) ?? { card: urlCard }))
+            ?? (code ? fullArtCards.find((entry) => entry.card.code === code) : undefined);
+          const firstEntry = normalCards[0]
+            ? ownedCards.get(normalCards[0].id) ?? { card: normalCards[0] }
+            : null;
+
           setCatalog(normalCards);
           setOwned(ownedCards);
           setFullArtEntries(fullArtCards);
-          setSelectedEntry(
-            normalCards[0]
-              ? ownedCards.get(normalCards[0].id) ?? { card: normalCards[0] }
-              : null,
-          );
+          setSelectedEntry(urlEntry ?? firstEntry);
+          setZoomCard(urlEntry?.card ?? null);
           setError(null);
         }
       } catch (err) {
@@ -89,18 +94,6 @@ export default function CollectionPage() {
       ignore = true;
     };
   }, []);
-
-  useEffect(() => {
-    if (!catalog || urlCardHandled.current) return;
-    const code = new URLSearchParams(window.location.search).get('carta');
-    if (!code) return;
-    const card = catalog.find((item) => item.code === code);
-    if (!card) return;
-    const entry = owned.get(card.id) ?? { card };
-    setSelectedEntry(entry);
-    setZoomCard(card);
-    urlCardHandled.current = true;
-  }, [catalog, owned]);
 
   // Un filtro nuovo riparte dalla prima pagina
   const changeFilter = (name) => (event) => {

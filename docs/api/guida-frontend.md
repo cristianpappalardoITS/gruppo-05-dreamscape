@@ -1538,7 +1538,7 @@ Il risultato:
 
 - `winnerId: null` = pareggio.
 - `challenger` è chi ha avviato la partita, `opponent` l'avversario.
-- `ratingChange` è `null` nelle partite rapide, e nelle classificate oltre la terza del giorno contro lo stesso avversario. `creditsEarned` sono i DC vinti da chi guarda. `leagueReached` dice se **chi guarda** è entrato per la prima volta in una lega con questa partita (`{ "name": "Sognatore", "rewardCredits": 100 }`, con `rewardCredits` i DC del premio già aggiunti al saldo): è il momento per un'animazione. È `null` se non è entrato in nessuna lega nuova; non arriva mai per Dormiente, la lega di partenza.
+- `ratingChange` è `null` nelle partite rapide, e nelle classificate oltre la terza del giorno contro lo stesso avversario. `creditsEarned` sono i DC vinti da chi guarda. `leagueReached` dice se **chi guarda** è entrato per la prima volta in una lega con questa partita (`{ "name": "Sognatore", "rewardCredits": 500 }`, con `rewardCredits` i DC del premio già aggiunti al saldo): è il momento per un'animazione. È `null` se non è entrato in nessuna lega nuova; non arriva mai per Dormiente, la lega di partenza.
 - `endReason`: `LIFE_POINTS` (punti vita a 0), `DECK_EXHAUSTED` (mazzo finito), `ROUND_LIMIT` (60 round, pareggio).
 - `outcome`: `NONE_DIED`, `CHALLENGER_CARD_DIED`, `OPPONENT_CARD_DIED`, `BOTH_DIED`.
 - **Replay:** ogni round ha `events`, gli eventi **in ordine**: carta giocata, effetti, i due colpi, morti, danno al giocatore, fine della partita. Il replay li mostra uno alla volta. `afterRound` è lo stato dei due lati a fine round (carta in campo, attacco, difesa, punti vita, carte nel mazzo e negli scarti): serve per saltare a un round. L'elenco dei tipi di evento e dei loro campi è in [schema.md](../database/schema.md#formato-dei-campi-json-di-matches).
@@ -1575,16 +1575,16 @@ Il risultato:
 ```json
 [
   { "code": "DORMANT", "name": "Dormiente", "minRating": 0, "rewardCredits": 0 },
-  { "code": "DREAMER", "name": "Sognatore", "minRating": 1100, "rewardCredits": 100 },
-  { "code": "LUCID", "name": "Lucido", "minRating": 1300, "rewardCredits": 200 },
-  { "code": "DREAMWEAVER", "name": "Dreamweaver", "minRating": 1500, "rewardCredits": 400 }
+  { "code": "DREAMER", "name": "Sognatore", "minRating": 1100, "rewardCredits": 500 },
+  { "code": "LUCID", "name": "Lucido", "minRating": 1300, "rewardCredits": 1000 },
+  { "code": "DREAMWEAVER", "name": "Dreamweaver", "minRating": 1500, "rewardCredits": 2000 }
 ]
 ```
 
 - La lega del giocatore e il suo punteggio sono in `GET /me/summary` (`rating` e `league`, con quanto manca alla lega successiva).
 - Si parte da **1000 punti**, in Dormiente. Il punteggio cambia **solo con le classificate**: Elo con K = 32, quindi al massimo 32 punti a partita. Con punteggi uguali chi vince prende 16 punti e chi perde ne perde 16; battere chi è più avanti dà di più. Il pareggio fa guadagnare qualcosa a chi è più indietro.
 - Contro lo stesso avversario contano per il rank **al massimo 3 classificate al giorno** (da mezzanotte, ora italiana); le altre si giocano ma hanno `ratingChange: null`.
-- Il **premio** di una lega arriva solo la **prima volta** che ci si entra: chi scende e risale non lo riprende. I premi li decide Maie: finché non ci sono valgono 0 (gli importi dell'esempio sono inventati).
+- Il **premio** di una lega arriva solo la **prima volta** che ci si entra: chi scende e risale non lo riprende. I premi sono quelli dell'esempio: 500 DC per Sognatore, 1000 per Lucido e 2000 per Dreamweaver (decisione [011](../decisioni/011-premi-di-lega.md)).
 - Soglie e premi si cambiano dal backoffice: non scriveteli nelle pagine, leggeteli sempre da qui.
 - La **classifica** con gli altri giocatori è `GET /leaderboard?page=0&size=20` (utente): `page` da 0, `size` da 1 a 100, altrimenti `400 VALIDATION_ERROR`. Prima il punteggio più alto, a parità in ordine di username; senza admin e account cancellati. Degli altri giocatori ci sono solo id, username, punteggio e lega:
 

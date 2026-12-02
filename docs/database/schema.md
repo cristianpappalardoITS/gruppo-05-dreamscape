@@ -959,7 +959,7 @@ Quello che resta da decidere prima delle migration. Le decisioni già prese, con
 |-------|-------------|----------|-----|
 | Numero di carte del catalogo | 99 o 102 (risposta del cliente) | 102, cioè 34 per fazione | Nicolas + Maie |
 | Punti vita e limite di round | 20 punti vita confermati dal cliente, da verificare con le simulazioni del motore (#87) | 20 punti vita e 60 round finché non si decide | Marco + Maie |
-| Leghe | Punteggio minimo di ogni lega e premio in DC | Le quattro leghe sono già in `V10` con le soglie proposte (Dormiente 0, Sognatore 1100, Lucido 1300, Dreamweaver 1500) e premio 0: soglie e premi si cambiano dal backoffice | Maie |
+| Leghe | Punteggio minimo di ogni lega e premio in DC | Le quattro leghe sono in `V10` con le soglie (Dormiente 0, Sognatore 1100, Lucido 1300, Dreamweaver 1500); i premi (500, 1000 e 2000 DC, Dormiente 0) in `V106`, decisi il 2/12: soglie e premi si cambiano dal backoffice | Maie |
 | Crediti a chi viene scelto dal matchmaking | Se vince il giocatore scelto come avversario (anche non collegato), riceve i 30 DC? | No: i DC della vittoria vanno solo a chi ha avviato la partita; il rank cambia per tutti e due | Maie + SWD |
 | Partite che contano per le missioni | Se le partite rapide contano per "gioca una partita" e "vinci 5 partite" | La missione giornaliera conta ogni partita; l'obiettivo settimanale solo le vittorie classificate, così non si fa con gli amici. Lo schema è già pronto (`missions.match_type`): basta cambiare il dato. Applicata con `V105` (#125), da confermare | Maie + Nicolas |
 | Distanza del matchmaking | Quanto può essere lontano il punteggio dell'avversario in una classificata | ±100, poi si allarga di 100 alla volta fino a ±400, poi chiunque | SWD |

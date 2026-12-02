@@ -52,7 +52,7 @@ class AdminLeagueApiTest extends AdminApiTestSupport {
                 .andExpect(jsonPath("$[0].minRating").value(0))
                 .andExpect(jsonPath("$[1].name").value("Sognatore"))
                 .andExpect(jsonPath("$[1].minRating").value(1100))
-                .andExpect(jsonPath("$[1].rewardCredits").value(0))
+                .andExpect(jsonPath("$[1].rewardCredits").value(500))
                 .andExpect(jsonPath("$[3].name").value("Dreamweaver"))
                 .andExpect(jsonPath("$[3].minRating").value(1500));
     }

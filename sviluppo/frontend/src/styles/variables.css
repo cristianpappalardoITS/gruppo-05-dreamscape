@@ -1,0 +1,31 @@
+@import "./design-tokens.css";
+
+:root {
+  /* Alias e token aggiuntivi per layout e componenti */
+  --color-background: var(--bg-dark);
+  --color-surface: var(--card-bg);
+  --color-text: var(--text-light);
+  --color-primary: var(--gold-primary);
+  --color-primary-hover: var(--gold-hover);
+  --color-border: var(--input-border);
+
+  --color-faction-dreams: var(--faction-dreams);
+  --color-faction-nightmares: var(--faction-nightmares);
+  --color-faction-memories: var(--faction-memories);
+  --color-faction-neutral: var(--text-muted);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+
+  --z-sticky: 100;
+  --z-drawer: 200;
+}

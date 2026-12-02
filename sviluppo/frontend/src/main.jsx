@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { refresh } from './api.js'
+import { initSession } from './session.js'
 import LoginPage from './pages/LoginPage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
 import HomePage from './pages/HomePage.jsx'
@@ -27,7 +28,7 @@ import AdminCardsPage from './pages/AdminCardsPage.jsx'
 import AdminPacksPage from './pages/AdminPacksPage.jsx'
 import AdminConfigPage from './pages/AdminConfigPage.jsx'
 import AdminMessagesPage from './pages/AdminMessagesPage.jsx'
-import './styles/design-tokens.css'
+import './styles/variables.css'
 
 // Pagine per percorso: quelle che non esistono mostrano la home
 const pages = {
@@ -68,11 +69,13 @@ if (openingMatch) page = { title: 'Apertura del pacchetto', render: () => <PackO
 if (matchMatch) page = { title: 'Partita', render: () => <MatchPage matchId={matchMatch[1]} /> }
 document.title = `Dreamscape | ${page.title}`
 
-// All'avvio si chiede un token nuovo con il cookie: chi è già collegato non rifà l'accesso
-refresh().then(() => {
-  createRoot(document.getElementById('root')).render(
-    <StrictMode>
-      {page.render()}
-    </StrictMode>,
-  )
-})
+// All'avvio si chiede un token nuovo con il cookie e si carica la sessione prima del render
+refresh()
+  .then(() => initSession())
+  .finally(() => {
+    createRoot(document.getElementById('root')).render(
+      <StrictMode>
+        {page.render()}
+      </StrictMode>,
+    )
+  })

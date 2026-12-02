@@ -207,6 +207,51 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.collection-grid > li {
+  min-width: 0;
+}
+
+/* Dentro un <li> il pulsante della carta non si allarga da solo: senza larghezza la carta è larga 0 */
+.collection-grid > li > .grid-card {
+  width: 100%;
+}
+
+.collection-grid .is-missing {
+  filter: grayscale(1) brightness(.35);
+}
+
+.collection-only-mine {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--text-light);
+  font-size: 14px;
+}
+
+.collection-only-mine input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--gold-primary);
+}
+
+.collection-full-art {
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid var(--input-border);
+}
+
+.collection-full-art h2 {
+  margin: 0 0 16px;
+  color: var(--gold-primary);
+  font-family: var(--font-title);
+  font-size: 22px;
+  font-weight: 400;
 }
 
 /* Colore del bordo per rarità */

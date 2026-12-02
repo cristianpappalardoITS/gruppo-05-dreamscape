@@ -216,6 +216,11 @@
   min-width: 0;
 }
 
+/* Dentro un <li> il pulsante della carta non si allarga da solo: senza larghezza la carta è larga 0 */
+.collection-grid > li > .grid-card {
+  width: 100%;
+}
+
 .collection-grid .is-missing {
   filter: grayscale(1) brightness(.35);
 }

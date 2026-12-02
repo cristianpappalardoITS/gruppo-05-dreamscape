@@ -1,6 +1,6 @@
 import './Button.css';
 
-// Pulsante unico del sito. 
+// Pulsante unico del sito.
 // Da sostituire: home-button, admin-button, social-action e btn-primary.
 //   <Button onClick={salva}>Salva</Button>                          pieno (azione principale)
 //   <Button variant="outlined">Annulla</Button>                     con solo il bordo

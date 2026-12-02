@@ -234,7 +234,9 @@
 .shop-pack__details {
   margin-top: 10px;
   color: var(--text-muted);
-  font-size: 13px;
+  color: #d8d2dc;
+  font-size: 15px;
+  line-height: 1.5;
 }
 
 .shop-pack__details summary {

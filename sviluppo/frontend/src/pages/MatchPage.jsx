@@ -4,6 +4,7 @@ import HomeHeader from '../components/home/HomeHeader';
 import Card from '../components/Carta/Card';
 import CardZoom from '../components/Carta/CardZoom';
 import { CARD_BACK_URL } from '../components/Carta/cardBack';
+import { takeMissionSnapshot } from '../components/Comuni/missionSnapshot.js';
 import FullscreenButton from '../components/SchermoIntero/FullscreenButton';
 import useFullscreen from '../components/SchermoIntero/useFullscreen';
 import { buildNames, combatCards, describeRound, discardTops, endReasonNames, sideNumbers, startFields } from '../components/Partita/matchLog.js';
@@ -177,9 +178,24 @@ export default function MatchPage({ matchId }) {
   // Carta ingrandita: { cardId, from: 'top' | 'bottom', label, numbers }
   const [zoom, setZoom] = useState(null);
   const [error, setError] = useState(null);
+  const [completedMissions, setCompletedMissions] = useState([]);
+  const [missionCheckError, setMissionCheckError] = useState(null);
   const fullscreen = useFullscreen();
 
   useEffect(() => {
+    Promise.resolve()
+      .then(() => takeMissionSnapshot())
+      .then((previousMissions) => {
+        if (!previousMissions) return undefined;
+        return api('/me/summary').then((summary) => {
+          const previousByCode = new Map(previousMissions.map(({ code, isCompleted }) => [code, isCompleted]));
+          setCompletedMissions((summary.missions ?? [])
+            .filter((mission) => previousByCode.get(mission.code) === false && mission.isCompleted)
+            .map(({ code, rewardCredits }) => ({ code, rewardCredits })));
+        });
+      })
+      .catch(setMissionCheckError);
+
     api(`/matches/${matchId}`)
       .then((data) => {
         setMatch(data);
@@ -344,6 +360,16 @@ export default function MatchPage({ matchId }) {
                         match.creditsEarned > 0 && `+${match.creditsEarned} DC`,
                         match.leagueReached && `Nuova lega: ${match.leagueReached.name}`,
                       ].filter(Boolean).join(' · ')}
+                    </p>
+                  )}
+                  {completedMissions.map((mission) => (
+                    <p className="match-rewards" role="status" key={mission.code}>
+                      Missione completata: +{mission.rewardCredits} DC
+                    </p>
+                  ))}
+                  {missionCheckError && (
+                    <p className="match-rewards" role="alert">
+                      Non è stato possibile verificare il premio missione: {missionCheckError.message}
                     </p>
                   )}
                   <div className="match-result__actions">

@@ -1588,6 +1588,7 @@ Il risultato:
 - Soglie e premi si cambiano dal backoffice: non scriveteli nelle pagine, leggeteli sempre da qui.
 - La **classifica** con gli altri giocatori è `GET /leaderboard?page=0&size=20` (utente): `page` da 0, `size` da 1 a 100, altrimenti `400 VALIDATION_ERROR`. Prima il punteggio più alto, a parità in ordine di username; senza admin e account cancellati. Degli altri giocatori ci sono solo id, username, punteggio e lega:
 
+```json
 {
   "items": [
     { "position": 1, "user": { "id": "…", "username": "bruno_test" }, "rating": 1532,
@@ -1595,6 +1596,7 @@ Il risultato:
   ],
   "page": 0, "size": 20, "totalItems": 8, "totalPages": 1
 }
+```
 
 ### Backoffice 🛠️ (solo `role: ADMIN`)
 

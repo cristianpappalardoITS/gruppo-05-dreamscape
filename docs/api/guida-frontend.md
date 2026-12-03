@@ -1279,7 +1279,7 @@ Errori dei mazzi:
 
 | Codice | Stato | Quando |
 |--------|-------|--------|
-| `INVALID_DECK` | `400` | Il mazzo non rispetta le regole. `message` è il primo problema, `problems` li elenca tutti |
+| `INVALID_DECK` | `400` | Il mazzo non si può salvare o giocare. `message` è il primo problema, `problems` li elenca tutti |
 | `VALIDATION_ERROR` | `400` | Nome vuoto o più lungo di 40 caratteri, carte mancanti, copie minori di 1 (con `fieldErrors`) |
 | `DECK_NOT_FOUND` | `404` | Il mazzo non esiste o è di un altro giocatore |
 | `DECK_NAME_TAKEN` | `409` | Hai già un altro mazzo con questo nome (con `fieldErrors` su `name`) |
@@ -1290,9 +1290,9 @@ Un mazzo non valido al salvataggio:
 {
   "status": 400,
   "code": "INVALID_DECK",
-  "message": "Il mazzo ha 18 carte: ne servono 20.",
+  "message": "Il mazzo ha 22 carte: ne servono 20.",
   "fieldErrors": [],
-  "problems": [ "Il mazzo ha 18 carte: ne servono 20.", "Le Rare sono 9: il massimo è 8." ]
+  "problems": [ "Il mazzo ha 22 carte: ne servono 20.", "Le Rare sono 9: il massimo è 8." ]
 }
 ```
 
@@ -1309,7 +1309,7 @@ Un mazzo non valido al salvataggio:
 
 - Se il mazzo non rispetta le regole il salvataggio risponde `400`, e `problems` dice cosa non va, es. `"Le Rare sono 9: il massimo è 8."`.
 - L'editor mostra i contatori in diretta (carte totali, copie, limiti per rarità) con i numeri di `GET /rules`, così l'utente vede l'errore prima di salvare. Il backend controlla comunque.
-- Si salvano **solo i mazzi validi**: niente bozze.
+- Un mazzo **a cui mancano solo delle carte** (da 1 a 19, con tutte le altre regole rispettate) si salva lo stesso, con `isValid: false` e il problema in `problems`. Non si può giocare né scegliere come mazzo classificato finché non ha 20 carte. Con 0 carte, più di 20 o altre regole non rispettate il salvataggio risponde `400 INVALID_DECK`.
 - Un mazzo salvato può diventare non valido dopo uno scambio o se l'admin **disattiva** una carta che contiene: `isValid: false` e `problems` lo dicono nella lista dei mazzi (es. `"La carta Il Faro nella Nebbia non è più disponibile."`). Conviene mostrarlo bene in vista: è l'avviso al giocatore.
 - Il **mazzo classificato** (`isRanked: true` nella lista) è quello con cui si gioca quando il matchmaking ti sceglie come avversario, anche se non sei collegato. Se diventa non valido, nessuno ti sceglie finché non lo sistemi: conviene segnalarlo nella lista dei mazzi.
 - `PUT /me/ranked-deck` con `{ "deckId": "…" }` sceglie il mazzo classificato e risponde `204`. Si sceglie solo un proprio mazzo **valido**: altrimenti `400 INVALID_DECK` con `problems`, o `404 DECK_NOT_FOUND`. Con `{ "deckId": null }` lo si toglie: nessuno ti sceglie più come avversario. Senza mazzo classificato si può comunque cercare una partita.

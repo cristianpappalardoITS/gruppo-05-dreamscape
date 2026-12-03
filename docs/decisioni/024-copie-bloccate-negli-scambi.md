@@ -18,7 +18,7 @@ Il 2/11 si era deciso di non bloccare le carte offerte in uno scambio in attesa 
 - Le copie offerte in uno scambio **in attesa** sono **bloccate per gli altri scambi** di chi le offre. Restano usabili nei mazzi. Il blocco finisce quando lo scambio è accettato, rifiutato o annullato.
 - Le carte **richieste** all'amico non si bloccano: lui non ha ancora accettato.
 - Alla proposta e all'accettazione si **avvisa** se una carta che esce sta in un mazzo e quale mazzo diventerà non valido (anche se è il mazzo classificato). Lo scambio si può fare lo stesso.
-- **Niente bozze:** "solo mazzi validi" vale al salvataggio. Un mazzo che diventa non valido dopo uno scambio resta salvato con `isValid: false` e il motivo, non si gioca e, se è il mazzo classificato, il matchmaking non sceglie il giocatore finché non lo sistema.
+- **Mazzi:** al salvataggio un mazzo deve essere valido o solo incompleto ([017](017-mazzi.md)). Un mazzo che diventa non valido dopo uno scambio resta salvato con `isValid: false` e il motivo, non si gioca e, se è il mazzo classificato, il matchmaking non sceglie il giocatore finché non lo sistema.
 
 ## Motivazione
 Nessuno può promettere la stessa copia due volte. Il giocatore sa prima cosa succede ai suoi mazzi, senza dover gestire bozze. Bloccare le carte anche nei mazzi avrebbe reso inutilizzabili mazzi interi per uno scambio che magari viene rifiutato.

@@ -538,7 +538,7 @@ Al salvataggio di un mazzo il service verifica:
 
 Il giocatore mette nel mazzo la versione che vuole mostrare (la normale o la full art): si vede nell'editor, nella lista dei mazzi e in partita, e finisce nella copia del mazzo salvata in `matches`.
 
-Si salvano **solo i mazzi validi**: niente bozze.
+Si salvano i mazzi validi e quelli **incompleti**, a cui mancano solo delle carte (da 1 a 19): un mazzo incompleto non si può giocare.
 
 Un mazzo può diventare non valido dopo, se l'utente scambia carte che ci stavano dentro o se l'admin cambia o **disattiva** una carta. Per questo il mazzo si **ricontrolla prima di ogni partita**, e la lista dei mazzi avvisa il giocatore con il motivo (es. "La carta X non è più disponibile"). Se il mazzo classificato non è più valido, il matchmaking non sceglie quel giocatore finché non lo sistema.
 

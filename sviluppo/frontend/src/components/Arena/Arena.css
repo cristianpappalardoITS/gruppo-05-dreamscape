@@ -115,7 +115,7 @@
 
 .arena-rank__value {
   position: absolute;
-  inset: 0;
+  inset: 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -124,7 +124,8 @@
 
 .arena-rank__value strong {
   font-family: var(--font-title);
-  font-size: clamp(22px, 3.4vh, 30px);
+  font-size: clamp(16px, 2.4vh, 21px);
+  letter-spacing: -.04em;
   line-height: 1;
 }
 
@@ -846,7 +847,7 @@
   }
 
   .arena-rank__value strong {
-    font-size: 24px;
+    font-size: 17px;
   }
 
   .arena-ladder strong {

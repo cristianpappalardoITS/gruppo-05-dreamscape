@@ -68,7 +68,7 @@ export function refresh() {
 //   await api('/admin/images', { method: 'POST', body: formData })   (FormData con il file)
 // Restituisce i dati della risposta, oppure null se la risposta è vuota (202, 204).
 // Se qualcosa va storto lancia un ApiError.
-export async function api(path, { method = 'GET', body } = {}) {
+export async function api(path, { method = 'GET', body, expectedStatus } = {}) {
   const isAuthCall = path.startsWith('/auth/');
   let response;
   try {
@@ -84,10 +84,26 @@ export async function api(path, { method = 'GET', body } = {}) {
     window.location.href = LOGIN_PAGE; // sessione finita: si torna all'accesso
     return new Promise(() => {}); // la pagina sta cambiando: non continua
   }
-  if (response.status === 202 || response.status === 204) return null;
+  if (response.status === 202 || response.status === 204) {
+    if (expectedStatus !== undefined && response.status !== expectedStatus) {
+      throw new ApiError({
+        status: response.status,
+        code: 'UNEXPECTED_STATUS',
+        message: `Risposta inattesa dal server (HTTP ${response.status}).`,
+      });
+    }
+    return null;
+  }
 
   const data = await response.json().catch(() => null);
   if (!response.ok) throw new ApiError(data ?? { ...NETWORK_ERROR, status: response.status });
+  if (expectedStatus !== undefined && response.status !== expectedStatus) {
+    throw new ApiError({
+      status: response.status,
+      code: 'UNEXPECTED_STATUS',
+      message: `Risposta inattesa dal server (HTTP ${response.status}).`,
+    });
+  }
   return data;
 }
 

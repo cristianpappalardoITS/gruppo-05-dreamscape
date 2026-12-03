@@ -28,6 +28,8 @@ export default function DashboardPage() {
   const [error, setError] = useState(null);
   const [recentMatches, setRecentMatches] = useState(null);
   const [matchesError, setMatchesError] = useState(null);
+  const [topPlayers, setTopPlayers] = useState(null);
+  const [leaderboardError, setLeaderboardError] = useState(null);
 
   useEffect(() => {
     api('/me/summary').then(setSummary).catch(setError);
@@ -35,6 +37,14 @@ export default function DashboardPage() {
     api('/me/matches?page=0&size=5')
       .then((data) => setRecentMatches(data.items))
       .catch(setMatchesError);
+    api('/leaderboard?page=0&size=5')
+      .then((data) => {
+        if (!Array.isArray(data?.items)) {
+          throw new Error('Il server ha restituito una classifica non valida.');
+        }
+        setTopPlayers(data.items);
+      })
+      .catch(setLeaderboardError);
   }, []);
 
   return (
@@ -119,6 +129,7 @@ export default function DashboardPage() {
                 <h2 id="links-title">Vai a</h2>
                 <nav className="dashboard-links">
                   <a href="/arena">Arena</a>
+                  <a href="/classifica">Classifica</a>
                   <a href="/collezione">Collezione</a>
                   <a href="/mazzi">Mazzi</a>
                   <a href="/mazzi/editor">Nuovo mazzo</a>
@@ -126,6 +137,41 @@ export default function DashboardPage() {
                 </nav>
               </section>
             </div>
+
+            <section className="dashboard-panel dashboard-leaderboard" aria-labelledby="dashboard-leaderboard-title">
+              <div className="dashboard-recent__heading">
+                <h2 id="dashboard-leaderboard-title">Classifica</h2>
+                <span className="dashboard-leaderboard__top">Top 5</span>
+              </div>
+
+              {leaderboardError && (
+                <p className="collection-message" role="alert">{leaderboardError.message}</p>
+              )}
+              {!leaderboardError && !topPlayers && (
+                <p className="collection-message" role="status">Caricamento classifica...</p>
+              )}
+              {topPlayers && topPlayers.length === 0 && (
+                <p className="collection-message">Non ci sono ancora giocatori in classifica.</p>
+              )}
+              {topPlayers && topPlayers.length > 0 && (
+                <ol className="dashboard-leaderboard__list" aria-label="Primi cinque giocatori">
+                  {topPlayers.map((entry) => (
+                    <li className="dashboard-leaderboard__row" key={entry.user.id}>
+                      <span className="dashboard-leaderboard__position" aria-label={`Posizione ${entry.position}`}>
+                        {entry.position}
+                      </span>
+                      <strong className="dashboard-leaderboard__username">{entry.user.username}</strong>
+                      <span className="dashboard-leaderboard__rating">
+                        {formatNumber(entry.rating)} <small>punti</small>
+                      </span>
+                      <span className="dashboard-leaderboard__league">{entry.league.name}</span>
+                    </li>
+                  ))}
+                </ol>
+              )}
+
+              <a className="dashboard-leaderboard__all" href="/classifica">Vedi tutta</a>
+            </section>
 
             <section className="dashboard-panel dashboard-recent" aria-labelledby="recent-matches-title">
               <div className="dashboard-recent__heading">

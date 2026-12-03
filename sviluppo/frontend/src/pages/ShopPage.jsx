@@ -68,14 +68,32 @@ export default function ShopPage() {
     setBuyingPackId(pack.id);
     setProgress(0);
     setError(null);
-    const { openingIds, error: buyError } = await buyPacks(pack, count, setProgress);
+
+    const {
+      openingIds,
+      error: buyError,
+      completedCount,
+      requestedCount,
+    } = await buyPacks(pack, count, setProgress);
+
     if (openingIds.length > 0) {
-      window.location.assign(openingUrl(openingIds));
+      let destination = openingUrl(openingIds);
+
+      // Se l'acquisto è stato parziale, conserviamo le informazioni
+      // nell'indirizzo per mostrarle nella pagina di apertura.
+      if (buyError) {
+        const separator = destination.includes('?') ? '&' : '?';
+        destination += `${separator}completati=${completedCount}&richiesti=${requestedCount}`;
+      }
+
+      window.location.assign(destination);
       return;
     }
+
     setError(buyError);
     setBuyingPackId(null);
     setConfirming(null);
+
     // Pacchetto non più in vendita: si ricarica l'elenco
     if (buyError?.code === 'PACK_NOT_ON_SALE') loadPacks();
   };
@@ -184,18 +202,16 @@ export default function ShopPage() {
                             {tooExpensive ? 'Crediti insufficienti' : 'Acquista'}
                           </button>
                           {/* Dieci pacchetti uguali insieme: si aprono uno dopo l'altro, poi il riepilogo */}
-                          {!tooExpensive && (
-                            <button
-                              type="button"
-                              className="shop-buy shop-buy--bulk"
-                              onClick={() => setConfirming({ packId: pack.id, count: BULK_COUNT })}
-                              disabled={bulkTooExpensive || buyingPackId !== null}
-                              aria-label={`Acquista ${BULK_COUNT} ${pack.name}`}
-                              title={bulkTooExpensive ? 'Crediti insufficienti' : `${BULK_COUNT} pacchetti · ${credits(pack.priceCredits * BULK_COUNT)}`}
-                            >
-                              × {BULK_COUNT}
-                            </button>
-                          )}
+                          <button
+                            type="button"
+                            className="shop-buy shop-buy--bulk"
+                            onClick={() => setConfirming({ packId: pack.id, count: BULK_COUNT })}
+                            disabled={tooExpensive || bulkTooExpensive || buyingPackId !== null}
+                            aria-label={`Acquista ${BULK_COUNT} ${pack.name}`}
+                            title={tooExpensive || bulkTooExpensive ? 'Crediti insufficienti' : `${BULK_COUNT} pacchetti · ${credits(pack.priceCredits * BULK_COUNT)}`}
+                          >
+                            × {BULK_COUNT}
+                          </button>
                         </>
                       )}
                     </div>

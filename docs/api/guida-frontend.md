@@ -1131,7 +1131,7 @@ Il set iniziale ha 20 carte della fazione scelta (14 Comuni e 6 Rare), estratte 
 | Cambiare password | `PUT /me/password` |
 | Cancellare l'account | `DELETE /me` con `{ "password": "…" }` → `204` |
 
-Lo username non si cambia (è il nome visibile agli amici). La cancellazione rende anonimo l'account: username ed email spariscono, lo storico di partite e scambi resta per gli altri giocatori. Chiedere conferma prima di mandarla.
+Lo username non si cambia (è il nome visibile agli amici). La cancellazione rende anonimo l'account: username ed email spariscono (anche dai messaggi mandati con il form Contatti), lo storico di partite e scambi resta per gli altri giocatori. Chiedere conferma prima di mandarla.
 
 #### Crediti
 

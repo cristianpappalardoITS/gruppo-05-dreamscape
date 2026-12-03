@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { api, errorsByField, logout } from '../api.js';
 import HomeHeader from '../components/home/HomeHeader';
 import FactionEmblem from '../components/home/FactionEmblem';
+import ConfirmDialog from '../components/Comuni/ConfirmDialog';
 import '../styles/home.css';
 import '../components/Collezione/Collezione.css';
 import '../components/Mazzi/Mazzi.css';
@@ -216,15 +217,17 @@ function DeleteAccountForm() {
   const [errors, setErrors] = useState({});
   const [error, setError] = useState(null);
   const [sending, setSending] = useState(false);
+  const [password, setPassword] = useState('');
+  const [confirmOpen, setConfirmOpen] = useState(false);
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    const password = new FormData(event.currentTarget).get('password');
+    setConfirmOpen(true);
+  };
+
+  const deleteAccount = async () => {
     setErrors({});
     setError(null);
-
-    if (!window.confirm('Vuoi davvero cancellare il tuo account? Perdi carte, mazzi, crediti e amici, e non si può tornare indietro.')) return;
-
     setSending(true);
     try {
       await api('/me', { method: 'DELETE', body: { password } });
@@ -234,20 +237,42 @@ function DeleteAccountForm() {
       setErrors(fieldErrors);
       if (Object.keys(fieldErrors).length === 0) setError(err);
       setSending(false);
+      setConfirmOpen(false);
     }
   };
 
   return (
-    <details className="profile-danger">
-      <summary>Cancella l'account</summary>
-      <p className="profile-card__note">
-        Username ed email spariscono e l'account non si può recuperare. Le partite e gli scambi già fatti restano nello storico degli altri giocatori.
-      </p>
-      <form className="profile-form" onSubmit={handleSubmit}>
-        <ProfileField label="Password" name="password" type="password" autoComplete="current-password" required error={errors.password} />
-        {error && <p className="collection-message shop-error" role="alert">{errorText(error)}</p>}
-        <button type="submit" className="social-action profile-delete" disabled={sending}>{sending ? 'Cancellazione...' : 'Cancella account'}</button>
-      </form>
-    </details>
+    <>
+      <details className="profile-danger">
+        <summary>Cancella l'account</summary>
+        <p className="profile-card__note">
+          Username ed email spariscono e l'account non si può recuperare. Le partite e gli scambi già fatti restano nello storico degli altri giocatori.
+        </p>
+        <form className="profile-form" onSubmit={handleSubmit}>
+          <ProfileField
+            label="Password"
+            name="password"
+            type="password"
+            autoComplete="current-password"
+            required
+            error={errors.password}
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+          />
+          {error && <p className="collection-message shop-error" role="alert">{errorText(error)}</p>}
+          <button type="submit" className="social-action profile-delete" disabled={sending}>Cancella account</button>
+        </form>
+      </details>
+      <ConfirmDialog
+        open={confirmOpen}
+        title="Vuoi cancellare il tuo account?"
+        message="Perdi carte, mazzi, crediti e amici. L'account non si può recuperare."
+        confirmLabel={sending ? 'Cancellazione...' : 'Cancella account'}
+        danger
+        loading={sending}
+        onConfirm={deleteAccount}
+        onCancel={() => setConfirmOpen(false)}
+      />
+    </>
   );
 }

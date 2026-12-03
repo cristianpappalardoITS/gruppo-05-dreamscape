@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { api, errorsByField } from '../api.js';
 import HomeHeader from '../components/home/HomeHeader';
 import CardGridItem from '../components/Collezione/CardGridItem';
+import CardZoom from '../components/Carta/CardZoom';
 import { loadAllCards } from '../components/Collezione/loadAllCards.js';
 import { canAddCopy, deckProblems, rarityPlural } from '../components/Mazzi/deckRules.js';
 import '../styles/home.css';
@@ -32,6 +33,7 @@ export default function DeckEditorPage() {
   const [loadError, setLoadError] = useState(null);
   const [saveError, setSaveError] = useState(null);
   const [sending, setSending] = useState(false);
+  const [zoomCard, setZoomCard] = useState(null);
 
   useEffect(() => {
     Promise.all([
@@ -60,6 +62,17 @@ export default function DeckEditorPage() {
 
   const problems = rules ? deckProblems(deckEntries, rules, owned) : [];
   const total = deckEntries.reduce((sum, entry) => sum + entry.quantity, 0);
+  const incomplete = total > 0 && total < (rules?.deckSize ?? 0);
+  const missingCards = rules ? rules.deckSize - total : 0;
+  // Un mazzo incompleto si salva (#181): blocca il salvataggio solo un problema diverso dal numero di carte
+  const blockingProblems = problems.filter((problem) => !problem.startsWith('Il mazzo ha'));
+  const shownProblems = incomplete ? blockingProblems : problems;
+  const canSave =
+    Boolean(name.trim())
+    && !sending
+    && total > 0
+    && total <= (rules?.deckSize ?? 0)
+    && blockingProblems.length === 0;
 
   const addCopy = (card) => {
     if (!canAddCopy(card, deckEntries, rules, owned)) return;
@@ -89,7 +102,16 @@ export default function DeckEditorPage() {
       await api(deckId ? `/decks/${deckId}` : '/decks', { method: deckId ? 'PUT' : 'POST', body });
       window.location.assign('/mazzi');
     } catch (err) {
-      setSaveError(err);
+      // Finché il backend salva solo mazzi completi (prima della #181) il mazzo incompleto torna
+      // indietro con il solo problema del numero di carte: si spiega cosa fare
+      const onlyMissingCards = err.code === 'INVALID_DECK' && incomplete
+        && err.problems.length > 0 && err.problems.every((problem) => problem.startsWith('Il mazzo ha'));
+      setSaveError(onlyMissingCards
+        ? {
+          message: `Per ora si possono salvare solo mazzi completi: aggiungi ancora ${missingCards} ${missingCards === 1 ? 'carta' : 'carte'} e salva di nuovo.`,
+          problems: [],
+        }
+        : err);
       setSending(false);
     }
   };
@@ -133,6 +155,7 @@ export default function DeckEditorPage() {
                     value={name}
                     onChange={(event) => setName(event.target.value)}
                     maxLength={40}
+                    spellCheck={false}
                     placeholder="Es. Incubi veloci"
                     aria-invalid={Boolean(nameError)}
                   />
@@ -158,19 +181,25 @@ export default function DeckEditorPage() {
                     type="button"
                     className="home-button home-button--filled deck-save"
                     onClick={save}
-                    disabled={sending || problems.length > 0 || !name.trim()}
+                    disabled={!canSave}
                   >
                     {sending ? 'Salvataggio...' : 'Salva il mazzo'}
                   </button>
                 </div>
               </div>
 
-              {total > 0 && problems.length > 0 && (
+              {total > 0 && shownProblems.length > 0 && (
                 <ul className="deck-problems">
-                  {problems.map((problem) => <li key={problem}>{problem}</li>)}
+                  {shownProblems.map((problem) => <li key={problem}>{problem}</li>)}
                 </ul>
               )}
-              {problems.length === 0 && !name.trim() && <p className="deck-hint">Dai un nome al mazzo per salvarlo.</p>}
+              {incomplete && blockingProblems.length === 0 && !saveError && (
+                <p className="deck-hint deck-hint--incomplete" role="status">
+                  Mancano {missingCards} {missingCards === 1 ? 'carta' : 'carte'}:
+                  {' '}lo salvi, ma non puoi giocarlo finché non è completo.
+                </p>
+              )}
+              {total > 0 && blockingProblems.length === 0 && !name.trim() && <p className="deck-hint">Dai un nome al mazzo per salvarlo.</p>}
 
               {saveError && !nameError && (
                 <div className="deck-problems" role="alert">
@@ -265,6 +294,14 @@ export default function DeckEditorPage() {
                         badge={inDeck > 0 ? `${inDeck}/${entry.quantity}` : `x${entry.quantity}`}
                         label={`Aggiungi ${entry.card.name} al mazzo (nel mazzo ${inDeck} su ${entry.quantity} copie)`}
                       />
+                      <button
+                        type="button"
+                        className="deck-card-zoom"
+                        onClick={() => setZoomCard(entry.card)}
+                        aria-label={`Ingrandisci ${entry.card.name}`}
+                      >
+                        Ingrandisci
+                      </button>
                     </div>
                   );
                 })}
@@ -273,6 +310,13 @@ export default function DeckEditorPage() {
           </div>
         )}
       </main>
+      {zoomCard && (
+        <CardZoom
+          card={zoomCard}
+          label={zoomCard.rarity.name}
+          onClose={() => setZoomCard(null)}
+        />
+      )}
     </div>
   );
 }

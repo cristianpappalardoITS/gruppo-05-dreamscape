@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { api, errorsByField } from '../api.js';
 import HomeHeader from '../components/home/HomeHeader';
+import ConfirmDialog from '../components/Comuni/ConfirmDialog';
 import '../styles/home.css';
 import '../components/Collezione/Collezione.css';
 import '../components/Mazzi/Mazzi.css';
@@ -16,6 +17,7 @@ export default function FriendsPage() {
   const [results, setResults] = useState([]);
   const [message, setMessage] = useState(null);
   const [error, setError] = useState(null);
+  const [friendToRemove, setFriendToRemove] = useState(null);
 
   const reload = () => {
     api('/friends').then(setFriends).catch(setError);
@@ -59,8 +61,8 @@ export default function FriendsPage() {
   );
 
   const removeFriend = (friend) => {
-    if (!window.confirm(`Togliere ${friend.user.username} dagli amici? Si annullano anche gli scambi e le sfide in attesa tra voi.`)) return;
     run(() => api(`/friends/${friend.user.id}`, { method: 'DELETE' }), `${friend.user.username} non è più tra i tuoi amici.`);
+    setFriendToRemove(null);
   };
 
   const friendIds = new Set((friends ?? []).map((friend) => friend.user.id));
@@ -167,7 +169,7 @@ export default function FriendsPage() {
                   <span className="social-buttons">
                     <a className="social-action" href={`/scambi/nuovo?amico=${friend.user.id}`}>Proponi scambio</a>
                     <a className="social-action social-action--quiet" href={`/sfide?amico=${friend.user.id}`}>Sfida</a>
-                    <button type="button" className="social-action social-action--quiet" onClick={() => removeFriend(friend)}>Togli</button>
+                    <button type="button" className="social-action social-action--quiet" onClick={() => setFriendToRemove(friend)}>Togli</button>
                   </span>
                 </li>
               ))}
@@ -175,6 +177,17 @@ export default function FriendsPage() {
           )}
         </section>
       </main>
+      <ConfirmDialog
+        open={Boolean(friendToRemove)}
+        title="Togliere dagli amici?"
+        message={friendToRemove
+          ? `Togliere ${friendToRemove.user.username} dagli amici? Si annullano anche gli scambi e le sfide in attesa tra voi.`
+          : ''}
+        confirmLabel="Togli"
+        danger
+        onConfirm={() => removeFriend(friendToRemove)}
+        onCancel={() => setFriendToRemove(null)}
+      />
     </div>
   );
 }

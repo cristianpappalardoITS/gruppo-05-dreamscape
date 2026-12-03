@@ -69,19 +69,16 @@ class DeckIntegrationTest extends IntegrationTestSupport {
         String bearer = bearer(login(username));
         String deckId = readJson(createStarterDeck(bearer, "Primo mazzo")).path("id").asString();
 
-        // When: la modifica toglie due carte (18 in tutto)
+        // When: la modifica aggiunge una copia (21 carte in tutto)
         JsonNode cards = objectMapper.readTree(starterDeckBody(bearer, "Primo mazzo")).path("cards");
-        List<Map<String, Object>> fewerCards = new ArrayList<>();
-        int toRemove = 2;
+        List<Map<String, Object>> moreCards = new ArrayList<>();
+        int toAdd = 1;
         for (JsonNode card : cards) {
-            int quantity = card.path("quantity").asInt();
-            int removed = Math.min(toRemove, quantity);
-            toRemove -= removed;
-            if (quantity - removed > 0) {
-                fewerCards.add(Map.of("cardId", card.path("cardId").asString(), "quantity", quantity - removed));
-            }
+            int quantity = card.path("quantity").asInt() + toAdd;
+            toAdd = 0;
+            moreCards.add(Map.of("cardId", card.path("cardId").asString(), "quantity", quantity));
         }
-        String body = objectMapper.writeValueAsString(Map.of("name", "Mazzo corto", "cards", fewerCards));
+        String body = objectMapper.writeValueAsString(Map.of("name", "Mazzo lungo", "cards", moreCards));
         mockMvc.perform(put("/api/v1/decks/" + deckId).header(HttpHeaders.AUTHORIZATION, bearer)
                         .contentType(MediaType.APPLICATION_JSON).content(body))
                 .andExpect(status().isBadRequest())

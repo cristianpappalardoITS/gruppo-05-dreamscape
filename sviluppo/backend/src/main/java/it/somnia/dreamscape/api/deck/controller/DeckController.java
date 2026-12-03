@@ -52,9 +52,10 @@ public class DeckController {
     }
 
     @Operation(summary = "Nuovo mazzo", description = "Nome e carte con le copie. Se la stessa carta compare due "
-            + "volte, le copie si sommano.")
+            + "volte, le copie si sommano. Un mazzo a cui mancano solo delle carte si salva con isValid false: si "
+            + "gioca quando è completo.")
     @ApiResponse(responseCode = "201", description = "Mazzo creato")
-    @ApiResponse(responseCode = "400", description = "INVALID_DECK (il mazzo non rispetta le regole: problems li "
+    @ApiResponse(responseCode = "400", description = "INVALID_DECK (il mazzo non si può salvare: problems li "
             + "elenca tutti) o VALIDATION_ERROR (nome vuoto o troppo lungo, carte mancanti)")
     @ApiResponse(responseCode = "409", description = "DECK_NAME_TAKEN")
     @PostMapping
@@ -63,7 +64,8 @@ public class DeckController {
         return ResponseEntity.status(HttpStatus.CREATED).body(deckService.createDeck(CurrentUser.id(jwt), request));
     }
 
-    @Operation(summary = "Modifica di un mazzo", description = "Le carte mandate sostituiscono quelle di prima.")
+    @Operation(summary = "Modifica di un mazzo", description = "Le carte mandate sostituiscono quelle di prima. Come "
+            + "per un mazzo nuovo, possono essere meno di 20.")
     @ApiResponse(responseCode = "200", description = "Mazzo aggiornato")
     @ApiResponse(responseCode = "400", description = "INVALID_DECK o VALIDATION_ERROR")
     @ApiResponse(responseCode = "404", description = "DECK_NOT_FOUND")

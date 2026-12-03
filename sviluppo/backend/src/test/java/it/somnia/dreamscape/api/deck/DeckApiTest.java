@@ -96,20 +96,74 @@ class DeckApiTest {
     }
 
     @Test
-    void createDeck_eighteenCards_returnsInvalidDeckWithProblems() throws Exception {
+    void createDeck_eighteenCards_savesItAsNotValid() throws Exception {
         // Given: 9 carte diverse da 2 copie
         Map<String, Integer> cards = twoOfEach(DREAMS_DECK.subList(0, 9));
 
         // When / Then
         createDeck(deckJson("Incompleto", cards))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.totalCards").value(18))
+                .andExpect(jsonPath("$.isValid").value(false))
+                .andExpect(jsonPath("$.problems.length()").value(1))
+                .andExpect(jsonPath("$.problems[0]").value("Il mazzo ha 18 carte: ne servono 20."));
+        assertThat(countDecks("anna_test")).isEqualTo(1);
+    }
+
+    @Test
+    void createDeck_twentyTwoCards_returnsInvalidDeckWithProblems() throws Exception {
+        // Given: un mazzo con troppe carte non si salva
+        giveCards("anna_test", "TEST-034", 2);
+
+        // When / Then
+        createDeck(deckJson("Troppo pieno", twentyTwoCards()))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.status").value(400))
                 .andExpect(jsonPath("$.code").value("INVALID_DECK"))
-                .andExpect(jsonPath("$.message").value("Il mazzo ha 18 carte: ne servono 20."))
-                .andExpect(jsonPath("$.problems.length()").value(1))
-                .andExpect(jsonPath("$.problems[0]").value("Il mazzo ha 18 carte: ne servono 20."))
+                .andExpect(jsonPath("$.message").value("Il mazzo ha 22 carte: ne servono 20."))
+                .andExpect(jsonPath("$.problems[0]").value("Il mazzo ha 22 carte: ne servono 20."))
                 .andExpect(jsonPath("$.fieldErrors.length()").value(0));
         assertThat(countDecks("anna_test")).isZero();
+    }
+
+    @Test
+    void createDeck_incompleteWithACardNotOwned_returnsAllTheProblems() throws Exception {
+        // Given: oltre alle carte mancanti c'è una carta che non si possiede
+        Map<String, Integer> cards = twoOfEach(DREAMS_DECK.subList(0, 5));
+        cards.put("TEST-011", 1);
+
+        // When / Then
+        createDeck(deckJson("Incompleto", cards))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.problems.length()").value(2))
+                .andExpect(jsonPath("$.problems[0]").value("Il mazzo ha 11 carte: ne servono 20."))
+                .andExpect(jsonPath("$.problems[1]").value("Non possiedi la carta Arcobaleno Notturno (prova)."));
+        assertThat(countDecks("anna_test")).isZero();
+    }
+
+    @Test
+    void createDeck_withoutCards_returnsInvalidDeck() throws Exception {
+        createDeck("{ \"name\": \"Vuoto\", \"cards\": [] }")
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("INVALID_DECK"));
+    }
+
+    @Test
+    void setRankedDeck_incompleteDeck_returnsInvalidDeck() throws Exception {
+        // Given: un mazzo incompleto si salva, ma non si gioca
+        String response = createDeck(deckJson("Incompleto", twoOfEach(DREAMS_DECK.subList(0, 9))))
+                .andReturn().getResponse().getContentAsString();
+        String deckId = objectMapper.readTree(response).path("id").asString();
+
+        // When / Then
+        mockMvc.perform(put("/api/v1/me/ranked-deck").header(HttpHeaders.AUTHORIZATION, bearer)
+                        .contentType(MediaType.APPLICATION_JSON).content("{ \"deckId\": \"" + deckId + "\" }"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("INVALID_DECK"));
+        mockMvc.perform(post("/api/v1/matches/casual").header(HttpHeaders.AUTHORIZATION, bearer)
+                        .contentType(MediaType.APPLICATION_JSON).content("{ \"deckId\": \"" + deckId + "\" }"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("INVALID_DECK"));
     }
 
     @Test
@@ -290,11 +344,12 @@ class DeckApiTest {
     void updateDeck_invalidCards_keepsTheOldDeck() throws Exception {
         // Given
         UUID deckId = createdDeckId("Sogni tranquilli");
+        giveCards("anna_test", "TEST-034", 2);
 
         // When
         mockMvc.perform(put("/api/v1/decks/{deckId}", deckId).header(HttpHeaders.AUTHORIZATION, bearer)
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(deckJson("Rovinato", twoOfEach(DREAMS_DECK.subList(0, 5)))))
+                        .content(deckJson("Rovinato", twentyTwoCards())))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.code").value("INVALID_DECK"));
 
@@ -369,6 +424,13 @@ class DeckApiTest {
 
     private static Map<String, Integer> twoOfEach(List<String> codes) {
         return codes.stream().collect(Collectors.toMap(code -> code, code -> 2, (a, b) -> a, LinkedHashMap::new));
+    }
+
+    // Il mazzo valido più 2 copie di un'altra carta
+    private static Map<String, Integer> twentyTwoCards() {
+        Map<String, Integer> cards = twoOfEach(DREAMS_DECK);
+        cards.put("TEST-034", 2);
+        return cards;
     }
 
     private String deckJson(String name, Map<String, Integer> quantityByCode) {

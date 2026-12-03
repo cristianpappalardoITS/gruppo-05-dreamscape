@@ -27,7 +27,7 @@ public final class DeckExceptions {
         }
     }
 
-    // Si salvano solo mazzi validi (decisione 017): message è il primo problema, problems li elenca tutti
+    // Mazzo che non si può salvare o giocare (decisione 017): message è il primo problema, problems li elenca tutti
     public static class InvalidDeckException extends ApiException {
 
         private final transient List<String> problems;

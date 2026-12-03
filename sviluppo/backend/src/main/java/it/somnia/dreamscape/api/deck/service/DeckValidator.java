@@ -18,8 +18,8 @@ import lombok.RequiredArgsConstructor;
 /**
  * Controlla le regole di un mazzo e restituisce i problemi da mostrare al giocatore (decisioni 017, 025 e 026).
  *
- * <p>Si usa al salvataggio, dove un solo problema blocca il mazzo, e alla lettura, dove i problemi dicono
- * perché un mazzo già salvato non è più valido (scambio, carta disattivata). Le regole:
+ * <p>Si usa alla lettura, dove i problemi dicono perché un mazzo non si può giocare, e al salvataggio, dove un
+ * mazzo a cui mancano solo delle carte si salva lo stesso ({@link #findSaveProblems}). Le regole:
  * <ul>
  *   <li>il numero di carte della configurazione ({@code dreamscape.game.deck-size}, oggi 20);</li>
  *   <li>tutte le carte attive, anche la carta base di una full art;</li>
@@ -87,6 +87,23 @@ public class DeckValidator {
         problems.addAll(copiesProblems(sortedEntries));
         problems.addAll(rarityProblems(sortedEntries));
         return problems;
+    }
+
+    /**
+     * Restituisce i problemi che impediscono di salvare il mazzo. Un mazzo incompleto si salva, ma non si gioca:
+     * se mancano solo delle carte la lista è vuota. Con qualsiasi altro problema ci sono tutti, come in
+     * {@link #findProblems}. Un mazzo senza carte o con troppe carte non si salva.
+     *
+     * @param entries       le carte del mazzo, una voce per carta
+     * @param ownedByCardId le copie possedute dal giocatore, per id della carta
+     * @return i problemi in italiano, lista vuota se il mazzo si può salvare
+     */
+    public List<String> findSaveProblems(List<Entry> entries, Map<UUID, Integer> ownedByCardId) {
+        List<String> problems = findProblems(entries, ownedByCardId);
+        int totalCards = entries.stream().mapToInt(Entry::quantity).sum();
+        boolean isIncomplete = totalCards > 0 && totalCards < gameProperties.deckSize();
+        // Un mazzo incompleto ha sempre il problema del numero di carte: se è l'unico, si salva
+        return isIncomplete && problems.size() == 1 ? List.of() : problems;
     }
 
     // Copie massime per carta: le versioni della stessa carta contano insieme (decisione 025)

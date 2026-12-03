@@ -34,8 +34,9 @@ import lombok.RequiredArgsConstructor;
 /**
  * I mazzi dell'utente collegato: lista, dettaglio, creazione, modifica ed eliminazione.
  *
- * <p>Si salvano solo mazzi validi (decisione 017): le regole sono in {@link DeckValidator}. Alla lettura lo stesso
- * controllo dice se un mazzo salvato è ancora valido e perché no ({@code isValid}, {@code problems}).
+ * <p>Un mazzo a cui mancano solo delle carte si salva, ma non si gioca (decisione 017): le regole sono in
+ * {@link DeckValidator}. Alla lettura lo stesso controllo dice se un mazzo salvato è ancora valido e perché no
+ * ({@code isValid}, {@code problems}).
  * Il mazzo classificato ({@code isRanked}) è quello con cui si gioca quando il matchmaking ti sceglie come
  * avversario (#127).
  */
@@ -95,7 +96,7 @@ public class DeckService {
     }
 
     /**
-     * Crea un mazzo ({@code POST /decks}), solo se rispetta tutte le regole.
+     * Crea un mazzo ({@code POST /decks}), anche incompleto; le altre regole vanno rispettate.
      *
      * <p>Se la stessa carta compare più volte nella richiesta, le copie si sommano.
      *
@@ -103,7 +104,7 @@ public class DeckService {
      * @param request nome e carte del mazzo
      * @return il mazzo salvato
      * @throws DeckNameTakenException se l'utente ha già un mazzo con questo nome
-     * @throws InvalidDeckException   se il mazzo non rispetta le regole, con tutti i problemi
+     * @throws InvalidDeckException   se il mazzo ha altri problemi oltre alle carte mancanti, con tutti i problemi
      */
     @Transactional
     public DeckResponse createDeck(UUID userId, DeckRequest request) {
@@ -112,14 +113,15 @@ public class DeckService {
         if (deckRepository.existsByUser_IdAndName(userId, name)) {
             throw new DeckNameTakenException();
         }
-        Map<Card, Integer> cards = validCards(userId, request);
+        Map<Card, Integer> cards = savableCards(userId, request);
         Deck deck = deckRepository.save(new Deck(user, name));
         saveCards(deck, cards);
         return toResponse(deck, user);
     }
 
     /**
-     * Modifica nome e carte di un mazzo ({@code PUT /decks/{deckId}}), solo se il risultato rispetta tutte le regole.
+     * Modifica nome e carte di un mazzo ({@code PUT /decks/{deckId}}), che può restare incompleto; le altre
+     * regole vanno rispettate.
      *
      * <p>Le carte della richiesta sostituiscono quelle di prima. Un mazzo diventato non valido si sistema così.
      *
@@ -129,7 +131,7 @@ public class DeckService {
      * @return il mazzo salvato
      * @throws DeckNotFoundException  se il mazzo non esiste o è di un altro utente
      * @throws DeckNameTakenException se l'utente ha già un altro mazzo con questo nome
-     * @throws InvalidDeckException   se il mazzo non rispetta le regole, con tutti i problemi
+     * @throws InvalidDeckException   se il mazzo ha altri problemi oltre alle carte mancanti, con tutti i problemi
      */
     @Transactional
     public DeckResponse updateDeck(UUID userId, UUID deckId, DeckRequest request) {
@@ -139,7 +141,7 @@ public class DeckService {
         if (deckRepository.existsByUser_IdAndNameAndIdNot(userId, name, deckId)) {
             throw new DeckNameTakenException();
         }
-        Map<Card, Integer> cards = validCards(userId, request);
+        Map<Card, Integer> cards = savableCards(userId, request);
         deck.setName(name);
         deckCardsRepository.deleteAllCardsOf(deck);
         saveCards(deck, cards);
@@ -221,8 +223,8 @@ public class DeckService {
         return new DeckCheck(deck, deckCards, problems);
     }
 
-    // Le carte della richiesta con le copie sommate, dopo il controllo delle regole
-    private Map<Card, Integer> validCards(UUID userId, DeckRequest request) {
+    // Le carte della richiesta con le copie sommate, se il mazzo si può salvare
+    private Map<Card, Integer> savableCards(UUID userId, DeckRequest request) {
         Map<UUID, Integer> quantityByCardId = new LinkedHashMap<>();
         for (DeckCardRequest cardRequest : request.cards()) {
             quantityByCardId.merge(cardRequest.cardId(), cardRequest.quantity(), Integer::sum);
@@ -234,7 +236,7 @@ public class DeckService {
         }
         Map<Card, Integer> cards = new LinkedHashMap<>();
         quantityByCardId.forEach((cardId, quantity) -> cards.put(cardsById.get(cardId), quantity));
-        List<String> problems = deckValidator.findProblems(toEntries(cards),
+        List<String> problems = deckValidator.findSaveProblems(toEntries(cards),
                 collectionService.ownedQuantities(userId));
         if (!problems.isEmpty()) {
             throw new InvalidDeckException(problems);

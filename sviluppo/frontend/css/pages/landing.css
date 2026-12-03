@@ -29,10 +29,6 @@
   color: var(--color-cream);
 }
 
-.hero-content .button-group {
-  margin-top: var(--space-md);
-}
-
 /* Challenge */
 .step-list {
   display: grid;
@@ -140,7 +136,7 @@
 
 .rules-list {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-sm);
   width: 100%;
   max-width: 64rem;
@@ -171,10 +167,6 @@
 
 .rule-text {
   font-size: 0.9rem;
-}
-
-.rules .button {
-  align-self: stretch;
 }
 
 /* Arena CTA */
@@ -226,7 +218,7 @@
   }
 
   .rules-list {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--space-md);
   }
 
@@ -241,11 +233,6 @@
   .rule-icon {
     width: 4rem;
     height: 4rem;
-  }
-
-  .rules .button {
-    align-self: center;
-    min-width: 17rem;
   }
 
   .arena-cta {

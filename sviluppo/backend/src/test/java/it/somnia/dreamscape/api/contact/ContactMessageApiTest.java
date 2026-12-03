@@ -1,6 +1,8 @@
 package it.somnia.dreamscape.api.contact;
 
+import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import org.junit.jupiter.api.Test;
@@ -12,6 +14,8 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -20,7 +24,7 @@ import org.springframework.transaction.annotation.Transactional;
 import it.somnia.dreamscape.api.TestcontainersConfiguration;
 import tools.jackson.databind.ObjectMapper;
 
-// Form Contatti (POST /contact-messages, #162)
+// Form Contatti (POST /contact-messages, #162) e messaggi di un account cancellato
 @Import(TestcontainersConfiguration.class)
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -99,6 +103,50 @@ class ContactMessageApiTest {
                         .content(body("Giulia", "giulia@example.com", "a".repeat(2001))))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.fieldErrors[0].field").value("message"));
+    }
+
+    @Test
+    void deleteAccount_removesNameAndEmailFromTheMessages() throws Exception {
+        // Given: anna_test scrive da collegata con un'altra email e senza accesso con la sua email (maiuscole
+        // diverse); Giulia scrive senza accesso
+        String anna = bearer("anna_test");
+        UUID annaId = jdbcTemplate.queryForObject("SELECT id FROM users WHERE username = 'anna_test'", UUID.class);
+        send(anna, "Anna", "anna.altra@example.com", "Ho trovato un errore.");
+        send(null, "Anna R.", "Anna_Test@Example.test", "Scrivo senza accesso.");
+        send(null, "Giulia", "giulia@example.com", "Quando arrivano i nuovi pacchetti?");
+
+        // When
+        mockMvc.perform(delete("/api/v1/me").header(HttpHeaders.AUTHORIZATION, anna)
+                        .contentType(MediaType.APPLICATION_JSON).content("{ \"password\": \"" + TEST_PASSWORD + "\" }"))
+                .andExpect(status().isNoContent());
+
+        // Then: nei due messaggi di Anna restano solo il testo e l'email anonima del suo account
+        String anonymousEmail = jdbcTemplate.queryForObject("SELECT email FROM users WHERE id = ?", String.class,
+                annaId);
+        assertThat(anonymousEmail).endsWith("@deleted.invalid");
+        List<Map<String, Object>> annaRows = jdbcTemplate.queryForList("""
+                SELECT name, email, message FROM contact_messages
+                WHERE message IN ('Ho trovato un errore.', 'Scrivo senza accesso.') ORDER BY message""");
+        assertThat(annaRows).hasSize(2).allSatisfy(row -> {
+            assertThat(row.get("name")).isEqualTo("Account cancellato");
+            assertThat(row.get("email")).isEqualTo(anonymousEmail);
+        });
+        assertThat(annaRows).extracting(row -> row.get("message"))
+                .containsExactly("Ho trovato un errore.", "Scrivo senza accesso.");
+        // Il messaggio di Giulia non cambia
+        Map<String, Object> giulia = jdbcTemplate.queryForMap(
+                "SELECT name, email FROM contact_messages WHERE message = 'Quando arrivano i nuovi pacchetti?'");
+        assertThat(giulia.get("name")).isEqualTo("Giulia");
+        assertThat(giulia.get("email")).isEqualTo("giulia@example.com");
+    }
+
+    private void send(String bearer, String name, String email, String message) throws Exception {
+        MockHttpServletRequestBuilder request = post("/api/v1/contact-messages").contentType(MediaType.APPLICATION_JSON)
+                .content(body(name, email, message));
+        if (bearer != null) {
+            request.header(HttpHeaders.AUTHORIZATION, bearer);
+        }
+        mockMvc.perform(request).andExpect(status().isCreated());
     }
 
     private String body(String name, String email, String message) {

@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="initial-scale=1, width=device-width">
-  <title>Il gioco — Dreamscape</title>
-  <meta name="description" content="Scopri come si gioca a Dreamscape, la lore oltre la Soglia e le tre fazioni: Dreams, Nightmares e Memories.">
+  <!-- SEO: title e meta description mirati a gameplay, lore e fazioni -->
+  <title>Come Giocare a Dreamscape: Fazioni, Lore e Carte TCG</title>
+  <meta name="description" content="Scopri come si gioca a Dreamscape, la storia oltre la Soglia e le tre fazioni Dreams, Nightmares e Memories. Costruisci il tuo mazzo e entra nell'arena.">
+  <link rel="canonical" href="https://dreamscape-tcg.it/il-gioco">
   <link rel="stylesheet" href="/css/main.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&display=swap" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" />
@@ -68,9 +70,9 @@
 
       <!-- Card: art and frame are images, the rest is text on top -->
       <article class="game-card">
-        <!-- Layers -->
-        <img class="game-card-art" src="/assets/images/characters/il-sogno-lucido.webp" alt="Una dreamweaver seduta tra le stelle">
-        <img class="game-card-frame" src="/cards/frames/cornice-dreams-leggendaria-v1.webp" alt="Cornice leggendaria fazione dreams con simbolo della fazione">
+        <!-- Layers con attributi alt descrittivi -->
+        <img class="game-card-art" src="/assets/images/characters/il-sogno-lucido.webp" alt="Illustrazione de Il Sogno Lucido, una Dreamweaver seduta tra le stelle">
+        <img class="game-card-frame" src="/cards/frames/cornice-dreams-leggendaria-v1.webp" alt="Cornice leggendaria della fazione Dreams con relativo simbolo">
 
         <!-- Name -->
         <h3 class="game-card-name">-</h3>
@@ -89,7 +91,7 @@
   </section>
 
   <!-- Story: the Threshold -->
-  <section class="game-threshold" aria-labelledby="threshold-title">
+  <section id="soglia" class="game-threshold" aria-labelledby="threshold-title">
     <div class="container-wide">
       <h2 id="threshold-title" class="game-subtitle">Oltre la soglia</h2>
       <p class="game-text">Ti è mai capitato di accorgerti che stavi sognando? I <strong>Dreamweaver</strong> imparano a riconoscere quell'istante. È lì che trovano la <strong>Soglia</strong>, un luogo tra veglia e sonno fatto di porte socchiuse e luce che filtra dalle finestre. Da qui partono le loro sfide.</p>
@@ -99,7 +101,7 @@
   </section>
 
   <!-- The three factions -->
-  <section class="game-factions" aria-labelledby="factions-title">
+  <section id="fazione" class="game-factions" aria-labelledby="factions-title">
     <div class="container-wide">
       <h2 id="factions-title" class="game-factions-title">Le tre fazioni</h2>
 
@@ -154,7 +156,8 @@
       <!-- Social links -->
       <ul class="social-list">
         <li>
-            <a class="social-link" href="#" aria-label="Instagram di Dreamscape">
+            <!-- Link ufficiale Instagram di Dreamscape -->
+            <a class="social-link" href="https://www.instagram.com/dreamscapeofficial2026/?hl=it" target="_blank" aria-label="Instagram di Dreamscape">
             <i class="fa-brands fa-instagram social-icon" aria-hidden="true"></i>
             </a>
         </li>

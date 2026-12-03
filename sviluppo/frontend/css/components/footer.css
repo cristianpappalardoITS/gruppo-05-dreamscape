@@ -67,3 +67,23 @@
     font-size: clamp(1.125rem, 0.6rem + 1.6vw, 1.75rem);
   }
 }
+
+/* Link alle pagine informative e legali */
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm) var(--space-md);
+}
+
+.footer-links a {
+  font-size: 0.875rem;
+  color: var(--color-muted);
+  text-decoration: none;
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
+  color: var(--color-light);
+  text-decoration: underline;
+}

@@ -1,5 +1,4 @@
 const API_BASE = "/api/v1";
-const EXAMPLE_CARD_ID = "019a1f30-0000-7000-8000-000000000004";
 const DEFAULT_FRAME_URL = "/cards/frames/cornice-dreams-leggendaria-v1.webp";
 
 function formatEffectText(effect) {
@@ -34,15 +33,7 @@ function resolveFrameUrl(card) {
 }
 
 async function fetchTargetCard() {
-  // 1. Prova prima con l'ID ufficiale de "Il Sogno Lucido"
-  const byIdRes = await fetch(`${API_BASE}/cards/${EXAMPLE_CARD_ID}`, {
-    headers: { Accept: "application/json" },
-  });
-  if (byIdRes.ok) {
-    return byIdRes.json();
-  }
-
-  // 2. Fallback sul catalogo pubblico filtrato per nome
+  // L'id delle carte cambia da un database all'altro: "Il Sogno Lucido" si cerca per nome nel catalogo pubblico
   const listRes = await fetch(
     `${API_BASE}/cards?search=Sogno%20Lucido&page=0&size=10`,
     {

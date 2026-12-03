@@ -4,19 +4,19 @@
   isolation: isolate;
   overflow: hidden;
   border-radius: 5.5% / 3.67%;
-  container-type: inline-size;
   width: min(100%, 13.75rem);
   aspect-ratio: 2 / 3;
   margin-inline: auto;
+  font-size: 0.875rem;
 }
 
 /* Layers */
-.game-card-art,
-.game-card-frame {
+.game-card .game-card-art,
+.game-card .game-card-frame {
   position: absolute;
 }
 
-.game-card-art {
+.game-card .game-card-art {
   z-index: 1;
   top: 14.5%;
   left: 4.5%;
@@ -25,7 +25,7 @@
   object-fit: cover;
 }
 
-.game-card-frame {
+.game-card .game-card-frame {
   z-index: 2;
   inset: 0;
   width: 100%;
@@ -33,6 +33,7 @@
   mix-blend-mode: screen;
 }
 
+/* Divider between flavor and effect */
 .game-card::before,
 .game-card::after {
   content: "";
@@ -45,21 +46,21 @@
   top: 72.6%;
   left: 23.6%;
   width: 52.8%;
-  height: 0.4cqw;
+  height: 0.07em;
 }
 
 .game-card::after {
   top: 72.7%;
   left: 50%;
-  width: 2cqw;
-  height: 2cqw;
+  width: 0.31em;
+  height: 0.31em;
   transform: translate(-50%, -50%) rotate(45deg);
 }
 
-.game-card-name,
-.game-card-flavor,
-.game-card-effect,
-.game-card-stat {
+/* Shared by name, text box and stats */
+.game-card .game-card-name,
+.game-card .game-card-textbox,
+.game-card .game-card-stat {
   position: absolute;
   z-index: 3;
   margin: 0;
@@ -68,7 +69,8 @@
   color: var(--color-surface);
 }
 
-.game-card-name {
+/* Name */
+.game-card .game-card-name {
   top: 6.5%;
   left: 1.5%;
   width: 68.5%;
@@ -76,60 +78,78 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 5.9cqw;
+  font-size: 0.93em;
   font-weight: 700;
   line-height: 1;
-}
-
-.game-card-flavor {
-  top: 66%;
-  left: 15.5%;
-  width: 69%;
-  height: 4.7%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 4.6cqw;
-  font-style: italic;
-  line-height: 1.1;
-}
-
-/* Effect */
-.game-card-effect {
-  top: 75.2%;
-  left: 14%;
-  width: 72%;
-  font-size: 4.6cqw;
-  line-height: 1.12;
   text-wrap: balance;
 }
 
+/* Flavor and effect: they flow inside the box, so they can't overlap */
+.game-card .game-card-textbox {
+  top: 65.5%;
+  left: 13%;
+  width: 74%;
+  height: 20%;
+  display: flex;
+  flex-direction: column;
+  font-size: 0.62em; 
+  line-height: 1.1;
+}
+
+.game-card .game-card-flavor {
+  position: static;
+  flex: 0 0 35.5%; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-surface);
+  text-wrap: balance;
+}
+
+.game-card .game-card-effect {
+  position: static;
+  margin: auto 0;
+  font-family: var(--font-accent);
+  font-weight: 400;
+  color: var(--color-surface);
+  text-wrap: balance;
+}
+
+.game-card .game-card-effect strong {
+  font-weight: 700;
+}
+
 /* Attack and defense */
-.game-card-stat {
+.game-card .game-card-stat {
   top: 87.7%;
   width: 12%;
   height: 6.4%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 7.4cqw;
+  font-size: 1.16em;
   font-weight: 700;
   line-height: 1;
   font-variant-numeric: lining-nums;
   color: var(--color-light);
 }
 
-.game-card-attack {
+.game-card .game-card-attack {
   left: 16%;
 }
 
-.game-card-defense {
+.game-card .game-card-defense {
   left: 77%;
 }
 
 @media (min-width: 992px) {
   .game-card {
     width: 16.5rem;
+    font-size: 1.05rem; 
   }
 }
 

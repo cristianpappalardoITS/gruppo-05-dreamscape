@@ -667,7 +667,7 @@ Al primo accesso del giorno (ora italiana): `UPDATE users SET credits = credits 
 
 ### Utenti
 
-- **Cancellazione dell'account:** non si cancella la riga. Si anonimizza: username `deleted-` + id senza trattini (40 caratteri, per questo la colonna è `VARCHAR(40)`; alla registrazione il limite resta 30) ed email sostituita da un valore unico senza dati personali, `password_hash` non più valido, refresh token revocati, `is_enabled = FALSE`. Amicizie tolte e scambi e sfide in attesa annullati, come quando si toglie un'amicizia. Lo storico di sfide, scambi e partite resta valido.
+- **Cancellazione dell'account:** non si cancella la riga. Si anonimizza: username `deleted-` + id senza trattini (40 caratteri, per questo la colonna è `VARCHAR(40)`; alla registrazione il limite resta 30) ed email sostituita da un valore unico senza dati personali, `password_hash` non più valido, refresh token revocati, `is_enabled = FALSE`. Amicizie tolte e scambi e sfide in attesa annullati, come quando si toglie un'amicizia. Nei messaggi di Contatti (`contact_messages`) nome ed email spariscono, come chiede la legge sui dati personali. Lo storico di sfide, scambi e partite resta valido.
 - **Primo admin:** creato all'avvio da username e password letti da variabili d'ambiente.
 - **Accesso con Google** ([decisione 032](../decisioni/032-accesso-con-google.md), `V11`): `google_subject` è l'id stabile dell'account Google (claim `sub`), unico. Chi si registra con Google ha `password_hash` a `NULL` finché non sceglie una password con il recupero; `chk_users_login_method` vuole almeno uno dei due. Alla cancellazione dell'account `google_subject` torna `NULL`.
 - **Email:** il portale invia solo l'email di recupero password, se c'è tempo di farla. Se non si fa, `password_reset_tokens` si toglie con una migration.
@@ -677,6 +677,7 @@ Al primo accesso del giorno (ora italiana): `UPDATE users SET credits = credits 
 - Il form è aperto anche ai visitatori; se chi scrive ha fatto l'accesso si salva anche `user_id`.
 - Il service limita la lunghezza del messaggio (es. 2000 caratteri) e il numero di invii per indirizzo in poco tempo, per evitare lo spam.
 - Quando l'admin apre un messaggio nel backoffice, `status` diventa `READ` e si salva `read_at`.
+- Quando un giocatore cancella l'account, nei suoi messaggi `name` diventa "Account cancellato" ed `email` l'email anonima del suo account. Valgono quelli con il suo `user_id` e quelli mandati senza accesso con la sua email (senza badare a maiuscole e minuscole). Il testo resta.
 
 ---
 

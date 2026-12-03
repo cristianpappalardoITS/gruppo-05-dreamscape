@@ -111,8 +111,8 @@ public class UserService {
 
     /**
      * Rende anonimo l'account: la riga resta, così lo storico di partite e scambi degli altri
-     * giocatori resta valido. Amicizie, scambi e sfide in attesa li sistemano le altre
-     * funzionalità ascoltando {@link AccountDeletedEvent}, nella stessa transazione.
+     * giocatori resta valido. Amicizie, scambi e sfide in attesa e i messaggi di Contatti li
+     * sistemano le altre funzionalità ascoltando {@link AccountDeletedEvent}, nella stessa transazione.
      */
     @Transactional
     public void deleteAccount(UUID userId, DeleteAccountRequest request) {
@@ -123,6 +123,7 @@ public class UserService {
         if (!passwordEncoder.matches(request.password(), user.getPasswordHash())) {
             throw new WrongPasswordException("password");
         }
+        String previousEmail = user.getEmail();
         String anonymous = DELETED_PREFIX + user.getId().toString().replace("-", "");
         user.setUsername(anonymous);
         user.setEmail(anonymous + "@deleted.invalid");
@@ -131,7 +132,7 @@ public class UserService {
         user.setGoogleSubject(null);
         user.setEnabled(false);
         user.setRankedDeck(null);
-        eventPublisher.publishEvent(new AccountDeletedEvent(user.getId()));
+        eventPublisher.publishEvent(new AccountDeletedEvent(user.getId(), previousEmail, user.getEmail()));
         refreshTokenService.revokeAll(user.getId());
     }
 

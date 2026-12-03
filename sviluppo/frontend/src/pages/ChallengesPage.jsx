@@ -20,9 +20,13 @@ function errorMessage(error) {
   if (error.status === 409 && error.code === 'CHALLENGE_ALREADY_PENDING') {
     return error.message || pendingPairMessage;
   }
+  // In INVALID_DECK il messaggio è il primo dei problemi, che sono già elencati sotto
+  if (error.code === 'INVALID_DECK' && error.problems?.length > 0) return 'Il mazzo non è valido:';
   return error.message || 'Si è verificato un errore. Riprova.';
 }
 
+// Sfide tra amici: lancia una sfida (POST /challenges), sfide ricevute da accettare con un proprio
+// mazzo (POST /challenges/{id}/accept, poi /partite/{matchId}) o rifiutare, sfide inviate da annullare.
 export default function ChallengesPage() {
   const [friends, setFriends] = useState(null);
   const [decks, setDecks] = useState(null);
@@ -32,9 +36,11 @@ export default function ChallengesPage() {
   const [deckId, setDeckId] = useState('');
   const [acceptDecks, setAcceptDecks] = useState({});
   const [loading, setLoading] = useState(true);
-  const [busy, setBusy] = useState(false);
+  // Azione in corso (es. "reject-<id>"): blocca tutti i pulsanti, ma "Attendi…" compare solo su quello cliccato
+  const [pending, setPending] = useState(null);
   const [message, setMessage] = useState(null);
   const [error, setError] = useState(null);
+  const busy = pending !== null;
 
   const loadChallenges = async () => {
     const [nextReceived, nextSent] = await Promise.all([
@@ -80,8 +86,8 @@ export default function ChallengesPage() {
     }
   };
 
-  const run = async (action, successText) => {
-    setBusy(true);
+  const run = async (key, action, successText) => {
+    setPending(key);
     setMessage(null);
     setError(null);
     try {
@@ -92,20 +98,21 @@ export default function ChallengesPage() {
       setError(actionError);
       await refreshChallenges();
     } finally {
-      setBusy(false);
+      setPending(null);
     }
   };
 
   const challenge = () => {
     const friend = friends?.find((item) => item.user.id === opponentId);
     return run(
+      'challenge',
       () => api('/challenges', { method: 'POST', body: { opponentId, deckId: chosenDeckId } }),
       `Sfida lanciata a ${friend?.user.username ?? 'il tuo amico'}: ora deve accettarla.`,
     );
   };
 
   const accept = async (item) => {
-    setBusy(true);
+    setPending(`accept-${item.id}`);
     setMessage(null);
     setError(null);
     try {
@@ -120,7 +127,7 @@ export default function ChallengesPage() {
       clearMissionSnapshot();
       setError(acceptError);
       await refreshChallenges();
-      setBusy(false);
+      setPending(null);
     }
   };
 
@@ -173,7 +180,7 @@ export default function ChallengesPage() {
                     </select>
                   </label>
                   <button type="button" className="home-button home-button--filled challenge-button" onClick={challenge} disabled={!opponentId || !chosenDeckId || busy}>
-                    {busy ? 'Attendi…' : 'Lancia la sfida'}
+                    {pending === 'challenge' ? 'Attendi…' : 'Lancia la sfida'}
                   </button>
                 </div>
               )}
@@ -209,7 +216,7 @@ export default function ChallengesPage() {
                               {validDecks.map((deck) => <option key={deck.id} value={deck.id}>{deck.name}</option>)}
                             </select>
                             <button type="button" className="social-action" onClick={() => accept(item)} disabled={busy || !item.challengerDeckValid}>
-                              {busy ? 'Attendi…' : 'Accetta e gioca'}
+                              {pending === `accept-${item.id}` ? 'Attendi…' : 'Accetta e gioca'}
                             </button>
                           </>
                         ) : (
@@ -218,10 +225,10 @@ export default function ChallengesPage() {
                         <button
                           type="button"
                           className="social-action social-action--quiet"
-                          onClick={() => run(() => api(`/challenges/${item.id}/reject`, { method: 'POST' }), 'Sfida rifiutata.')}
+                          onClick={() => run(`reject-${item.id}`, () => api(`/challenges/${item.id}/reject`, { method: 'POST' }), 'Sfida rifiutata.')}
                           disabled={busy}
                         >
-                          {busy ? 'Attendi…' : 'Rifiuta'}
+                          {pending === `reject-${item.id}` ? 'Attendi…' : 'Rifiuta'}
                         </button>
                       </div>
                     </li>
@@ -252,10 +259,10 @@ export default function ChallengesPage() {
                       <button
                         type="button"
                         className="social-action social-action--quiet"
-                        onClick={() => run(() => api(`/challenges/${item.id}/cancel`, { method: 'POST' }), 'Sfida annullata.')}
+                        onClick={() => run(`cancel-${item.id}`, () => api(`/challenges/${item.id}/cancel`, { method: 'POST' }), 'Sfida annullata.')}
                         disabled={busy}
                       >
-                        {busy ? 'Attendi…' : 'Annulla'}
+                        {pending === `cancel-${item.id}` ? 'Attendi…' : 'Annulla'}
                       </button>
                     </li>
                   ))}

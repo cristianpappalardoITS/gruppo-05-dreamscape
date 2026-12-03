@@ -41,6 +41,36 @@
   background-color: rgb(201 149 93 / 0.15);
 }
 
+/* Hero */
+.hero-content .button-group {
+  margin-top: var(--space-md);
+}
+
+/* Section call to action */
+.section-cta {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--space-md);
+}
+
+/* Factions (gradient background) */
+.factions .factions-button {
+  border-color: var(--color-surface);
+  background-color: var(--color-surface);
+  color: var(--color-gold);
+}
+
+.factions .factions-button:hover,
+.factions .factions-button:focus-visible {
+  background-color: var(--color-bg);
+  border-color: var(--color-gold);
+}
+
+/* Rules */
+.rules .button {
+  align-self: stretch;
+}
+
 @media (min-width: 768px) {
   .button-group {
     flex-direction: row;
@@ -56,5 +86,26 @@
 
   .button-secondary {
     color: var(--color-gold);
+  }
+
+  .section-cta {
+    align-items: center;
+  }
+
+  .section-cta .button {
+    flex: none;
+    min-width: 17rem;
+  }
+
+  .rules .button {
+    align-self: center;
+    min-width: 17rem;
+  }
+}
+
+@media (min-width: 992px) {
+  /* Left-aligned variant (Il gioco page) */
+  .section-cta-start {
+    align-items: flex-start;
   }
 }

@@ -22,6 +22,7 @@ import ArenaPage from './pages/ArenaPage.jsx'
 import ForgotPasswordPage from './pages/ForgotPasswordPage.jsx'
 import ResetPasswordPage from './pages/ResetPasswordPage.jsx'
 import HistoryPage from './pages/HistoryPage.jsx'
+import LeaderboardPage from './pages/LeaderboardPage.jsx'
 import PackSeriesPage from './pages/PackSeriesPage.jsx'
 import AdminDashboardPage from './pages/AdminDashboardPage.jsx'
 import AdminCardsPage from './pages/AdminCardsPage.jsx'
@@ -50,6 +51,7 @@ const pages = {
   '/dashboard': { title: 'Dashboard', render: () => <DashboardPage /> },
   '/profilo': { title: 'Profilo', render: () => <ProfilePage /> },
   '/storico': { title: 'Storico', render: () => <HistoryPage /> },
+  '/classifica': { title: 'Classifica', render: () => <LeaderboardPage /> },
   '/benvenuto': { title: 'Benvenuto', render: () => <WelcomePage /> },
   '/collezione': { title: 'Collezione', render: () => <CollectionPage /> },
   '/mazzi': { title: 'Mazzi', render: () => <DecksPage /> },

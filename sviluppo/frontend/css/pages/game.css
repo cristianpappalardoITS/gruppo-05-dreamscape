@@ -5,7 +5,7 @@
   overflow: hidden;
   border-radius: 5.5% / 3.67%;
   width: min(100%, 13.75rem);
-  aspect-ratio: 2 / 3;
+  aspect-ratio: 260 / 362;
   margin-inline: auto;
   font-size: 0.875rem;
 }
@@ -30,7 +30,6 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  mix-blend-mode: screen;
 }
 
 /* Divider between flavor and effect */
@@ -92,13 +91,13 @@
   height: 20%;
   display: flex;
   flex-direction: column;
-  font-size: 0.62em; 
+  font-size: 0.62em;
   line-height: 1.1;
 }
 
 .game-card .game-card-flavor {
   position: static;
-  flex: 0 0 35.5%; 
+  flex: 0 0 35.5%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -149,7 +148,7 @@
 @media (min-width: 992px) {
   .game-card {
     width: 16.5rem;
-    font-size: 1.05rem; 
+    font-size: 1.05rem;
   }
 }
 

@@ -1,5 +1,6 @@
 const API_BASE = "/api/v1";
 const EXAMPLE_CARD_ID = "019a1f30-0000-7000-8000-000000000004";
+const DEFAULT_FRAME_URL = "/cards/frames/cornice-dreams-leggendaria-v1.webp";
 
 function formatEffectText(effect) {
   if (!effect || typeof effect !== "object") return null;
@@ -18,6 +19,18 @@ function renderCardStat(el, hiddenLabel, value) {
   sr.textContent = `${hiddenLabel} `;
 
   el.append(sr, document.createTextNode(String(value)));
+}
+
+function resolveFrameUrl(card) {
+  if (typeof card?.frameUrl === "string" && card.frameUrl) {
+    return card.frameUrl;
+  }
+  const faction = String(card?.faction ?? "").toLowerCase();
+  const rarity = String(card?.rarity ?? "").toLowerCase();
+  if (faction === "dreams" && rarity === "legendary") {
+    return DEFAULT_FRAME_URL;
+  }
+  return DEFAULT_FRAME_URL;
 }
 
 async function fetchTargetCard() {
@@ -63,6 +76,7 @@ async function loadExampleCard() {
     const attackEl = cardEl.querySelector(".game-card-attack");
     const defenseEl = cardEl.querySelector(".game-card-defense");
     const artEl = cardEl.querySelector(".game-card-art");
+    const frameEl = cardEl.querySelector(".game-card-frame");
 
     if (typeof card.name === "string" && card.name && nameEl) {
       nameEl.textContent = card.name;
@@ -100,10 +114,13 @@ async function loadExampleCard() {
     renderCardStat(attackEl, "Attacco", card.attack);
     renderCardStat(defenseEl, "Difesa", card.defense);
 
-    // Per la carta in grande si usa illustrationUrl (fallback su illustrationThumbUrl se presente)
     const imageUrl = card.illustrationUrl ?? card.illustrationThumbUrl;
     if (typeof imageUrl === "string" && imageUrl && artEl) {
       artEl.src = imageUrl;
+    }
+
+    if (frameEl) {
+      frameEl.src = resolveFrameUrl(card);
     }
   } catch {
     // Se il backend è spento, resta valido il contenuto statico presente nell'HTML

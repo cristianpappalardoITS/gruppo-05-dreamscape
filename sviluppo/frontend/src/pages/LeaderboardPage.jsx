@@ -4,7 +4,8 @@ import HomeHeader from '../components/home/HomeHeader';
 import '../styles/home.css';
 import './Leaderboard.css';
 
-const formatNumber = (value) => Number(value).toLocaleString('it-IT');
+// Punto delle migliaia anche con 4 cifre (1.532), come nella Dashboard
+const formatNumber = (value) => String(value).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 
 export default function LeaderboardPage() {
   const [leaderboard, setLeaderboard] = useState(null);
@@ -122,7 +123,7 @@ export default function LeaderboardPage() {
                   <span className="leaderboard-rating">
                     {formatNumber(entry.rating)} <small>punti</small>
                   </span>
-                  <span className="leaderboard-league">{entry.league.name}</span>
+                  <span className="leaderboard-row__league">{entry.league.name}</span>
                 </li>
               ))}
             </ol>

@@ -121,7 +121,8 @@
   font-weight: 400;
 }
 
-.leaderboard-league {
+/* La lega del giocatore nella lista; .leaderboard-league sono le schede delle leghe */
+.leaderboard-row__league {
   color: var(--text-muted);
   font-size: 14px;
   text-align: right;
@@ -188,7 +189,7 @@
     font-size: 14px;
   }
 
-  .leaderboard-league {
+  .leaderboard-row__league {
     grid-column: 2 / -1;
     text-align: left;
     font-size: 12px;

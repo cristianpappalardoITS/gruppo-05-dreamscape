@@ -17,7 +17,7 @@ import '../components/Partita/Partita.css';
 // Momenti di un round mostrato con le animazioni, in ordine, con quanto dura ognuno:
 // pescata (la carta vola dal mazzo e si gira), scontro (danni e punti vita), carta eliminata che
 // va negli scarti, fine. Un momento senza niente da mostrare si salta.
-const ROUND_STEPS = { draw: 700, combat: 900, discard: 650 };
+const ROUND_STEPS = { draw: 700, combat: 1200, discard: 650 };
 // Pausa a round finito, prima del round dopo nella riproduzione automatica
 const PLAY_PAUSE_MS = 600;
 
@@ -58,16 +58,40 @@ function discardTilt(cardId) {
   return (hash % 19) - 9;
 }
 
-// Nome e punti vita del giocatore, con la variazione del round
-function PlayerPlate({ name, life, startingLifePoints, lifeDelta, isWinner }) {
+// Numero che passa dal valore di prima a quello nuovo contando, in poco più di mezzo secondo
+// (subito con "riduci movimento")
+function useCountTo(value) {
+  const [shown, setShown] = useState(value);
+  const fromRef = useRef(value);
+  useEffect(() => {
+    const from = fromRef.current;
+    fromRef.current = value;
+    const duration = from === value || prefersReducedMotion() ? 0 : 600;
+    const start = performance.now();
+    let frame;
+    const tick = (now) => {
+      const progress = duration === 0 ? 1 : Math.min((now - start) / duration, 1);
+      setShown(Math.round(from + (value - from) * progress));
+      if (progress < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [value]);
+  return shown;
+}
+
+// Nome e punti vita del giocatore, con la variazione del round. isHit: in questo momento il
+// giocatore perde punti vita (la targhetta trema e si colora di rosso)
+function PlayerPlate({ name, life, startingLifePoints, lifeDelta, isWinner, isHit }) {
+  const shownLife = useCountTo(life);
   return (
-    <div className={`arena-player${isWinner ? ' is-winner' : ''}`}>
+    <div className={`arena-player${isWinner ? ' is-winner' : ''}${isHit ? ' is-hit' : ''}`}>
       <div className="arena-player__head">
         <span className="arena-avatar" aria-hidden="true">{name.charAt(0).toUpperCase()}</span>
         <strong>{name}</strong>
       </div>
       <div className="arena-life">
-        <strong>{life}</strong>
+        <strong>{shownLife}</strong>
         <span>PV</span>
         {lifeDelta !== 0 && (
           <em className={lifeDelta < 0 ? 'is-loss' : 'is-gain'}>{lifeDelta > 0 ? '+' : ''}{lifeDelta}</em>
@@ -85,12 +109,17 @@ function PlayerPlate({ name, life, startingLifePoints, lifeDelta, isWinner }) {
 // con l'ultima carta girata di lato. L'avversario sta in alto, chi guarda in basso, a specchio.
 // step è il momento del round (vedi ROUND_STEPS): la carta pescata vola dal mazzo al campo e si gira,
 // la carta eliminata vola sul mucchio degli scarti. A round finito la carta eliminata è negli scarti.
-function Side({ position, name, state, startingLifePoints, lifeBefore, cardId, card, snapshot, numbers, isWinner, discard, discardBefore, drew, step, onZoom }) {
+function Side({ position, name, state, startingLifePoints, lifeBefore, cardId, card, snapshot, numbers, isWinner, discard, discardBefore, drew, attacked, usedEffect, step, onZoom }) {
   const eliminated = cardId && !state.cardId;
   const revealed = step !== 'draw';
   const drawing = drew && step === 'draw';
   const dying = eliminated && step === 'discard';
   const gone = eliminated && step === 'done';
+  // Nello scontro: la carta che attacca scatta in avanti, quella colpita trema, quella con un
+  // effetto si illumina; il giocatore che perde punti vita trema
+  const fighting = step === 'combat';
+  const hit = fighting && numbers?.damageTaken > 0;
+  const playerHit = fighting && (numbers?.lifeDelta ?? 0) < 0;
   const life = Math.max(revealed ? state.lifePoints : lifeBefore, 0);
   const deckRef = useRef(null);
   const activeRef = useRef(null);
@@ -124,6 +153,7 @@ function Side({ position, name, state, startingLifePoints, lifeBefore, cardId, c
         startingLifePoints={startingLifePoints}
         lifeDelta={revealed ? numbers?.lifeDelta ?? 0 : 0}
         isWinner={isWinner}
+        isHit={playerHit}
       />
     </div>
   );
@@ -164,7 +194,15 @@ function Side({ position, name, state, startingLifePoints, lifeBefore, cardId, c
     </div>
   );
 
-  const activeClass = ['arena-active', eliminated && 'is-eliminated', drawing && 'is-drawing', dying && 'is-dying']
+  const activeClass = [
+    'arena-active',
+    eliminated && revealed && 'is-eliminated',
+    drawing && 'is-drawing',
+    dying && 'is-dying',
+    fighting && attacked && 'is-attacking',
+    hit && 'is-hit',
+    (fighting || drawing) && usedEffect && 'has-effect',
+  ]
     .filter(Boolean).join(' ');
   const active = (
     <div className="arena-slot arena-slot--active">
@@ -413,6 +451,8 @@ export default function MatchPage({ matchId }) {
       discard: toDiscard(discardIds),
       discardBefore: toDiscard(discardIdsBefore),
       drew: round.events.some((event) => event.type === 'CARD_PLAYED' && event.side === side),
+      attacked: round.events.some((event) => event.type === 'ATTACK' && event.side === side),
+      usedEffect: round.events.some((event) => event.type === 'EFFECT' && event.cardId === fighters[side]),
       step,
       onZoom: setZoom,
     };
@@ -427,7 +467,10 @@ export default function MatchPage({ matchId }) {
 
       <main className="match-stage">
         {round ? (
-          <section className="arena-table" aria-labelledby="match-title">
+          <section
+            className={`arena-table${step === 'combat' && round.events.some((event) => event.type === 'PLAYER_DAMAGE' && event.amount > 0) ? ' is-shaking' : ''}`}
+            aria-labelledby="match-title"
+          >
             <div className="arena-corner">
               <button
                 type="button"

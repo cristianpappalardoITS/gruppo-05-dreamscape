@@ -223,9 +223,30 @@
   transition: border-color .3s ease, box-shadow .3s ease;
 }
 
+/* Il vincitore a fine partita: bordo d'oro che pulsa piano */
 .arena-player.is-winner {
   border-color: var(--gold-primary);
   box-shadow: 0 0 26px rgba(201, 149, 93, .45);
+  animation: winner-glow 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes winner-glow {
+  to {
+    box-shadow: 0 0 44px rgba(227, 174, 114, .8), inset 0 0 14px rgba(227, 174, 114, .25);
+  }
+}
+
+/* Il giocatore perde punti vita: la targhetta trema e diventa rossa per un attimo */
+.arena-player.is-hit {
+  animation: plate-hit .5s ease-in-out .45s both;
+}
+
+@keyframes plate-hit {
+  0%, 100% { transform: none; }
+  20% { transform: translateX(-5px); border-color: #f0848e; box-shadow: 0 0 24px rgba(240, 132, 142, .55); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); border-color: #f0848e; }
+  80% { transform: translateX(2px); }
 }
 
 .arena-player__head {
@@ -485,6 +506,78 @@
   }
 }
 
+/* Scontro: la carta che attacca scatta verso l'avversario (in alto scende, in basso sale) e
+   torna; quella colpita, subito dopo, trema e si illumina di rosso */
+.arena-active.is-attacking {
+  animation: card-lunge .45s cubic-bezier(.3, 0, .3, 1);
+}
+
+.arena-row--top .arena-active.is-attacking {
+  --lunge: 26px;
+}
+
+.arena-row--bottom .arena-active.is-attacking {
+  --lunge: -26px;
+}
+
+@keyframes card-lunge {
+  0%, 100% { transform: none; }
+  40% { transform: translateY(var(--lunge, 0)) scale(1.06); }
+}
+
+.arena-active.is-hit {
+  animation: card-hit .45s ease-in-out .4s;
+}
+
+.arena-active.is-attacking.is-hit {
+  animation: card-lunge .45s cubic-bezier(.3, 0, .3, 1), card-hit .45s ease-in-out .4s;
+}
+
+@keyframes card-hit {
+  0%, 100% { transform: none; }
+  20% { transform: translateX(-7px) rotate(-2deg); }
+  40% { transform: translateX(6px) rotate(1.5deg); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(2px); }
+}
+
+.arena-active.is-hit .card {
+  animation: hit-flash .45s ease-out .4s;
+}
+
+@keyframes hit-flash {
+  30% { filter: brightness(1.25) drop-shadow(0 0 16px rgba(240, 90, 100, .85)); }
+}
+
+/* Effetto della carta: un alone d'oro che si accende e si spegne */
+.arena-active.has-effect::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 8% / 6%;
+  pointer-events: none;
+  box-shadow: 0 0 0 2px rgba(241, 207, 154, .9), 0 0 30px rgba(241, 207, 154, .75);
+  animation: effect-glow 1.1s ease-out both;
+}
+
+@keyframes effect-glow {
+  0% { opacity: 0; transform: scale(.96); }
+  35% { opacity: 1; transform: scale(1.02); }
+  100% { opacity: 0; transform: scale(1.06); }
+}
+
+/* Danno a un giocatore: il tavolo dà un piccolo scossone */
+.arena-table.is-shaking {
+  animation: table-shake .4s ease-in-out .5s;
+}
+
+@keyframes table-shake {
+  0%, 100% { transform: none; }
+  25% { transform: translate(-3px, 2px); }
+  50% { transform: translate(3px, -2px); }
+  75% { transform: translate(-2px, 1px); }
+}
+
 /* Il posto della carta eliminata, dopo che è andata negli scarti */
 .arena-active--gone {
   aspect-ratio: 260 / 362;
@@ -529,7 +622,8 @@
   letter-spacing: 1px;
   text-transform: uppercase;
   transform: translate(-50%, -50%) rotate(-12deg);
-  animation: stamp-in .35s cubic-bezier(.3, 1.6, .5, 1) both;
+  /* Dopo il colpo, non insieme */
+  animation: stamp-in .35s cubic-bezier(.3, 1.6, .5, 1) .8s both;
 }
 
 /* Il timbro "Eliminata" cade sulla carta */
@@ -976,6 +1070,10 @@
   .arena-active,
   .arena-active__damage,
   .arena-active__stamp,
+  .arena-active::after,
+  .arena-active .card,
+  .arena-player,
+  .arena-table,
   .arena-life em,
   .arena-center__round {
     animation: none !important;
@@ -1017,8 +1115,11 @@
     gap: 6px;
   }
 
+  /* Sul telefono in alto a destra ci sono gli scarti dell'avversario: i due pulsanti vanno
+     subito sotto (riquadro alto --pile-w + 24 px, poi il contatore), nello spazio libero tra
+     l'avversario e il centro */
   .arena-corner {
-    top: 8px;
+    top: calc(var(--pile-w) + 74px);
     right: 8px;
   }
 

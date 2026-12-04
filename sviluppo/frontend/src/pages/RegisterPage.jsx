@@ -86,8 +86,15 @@ export default function RegisterPage() {
             <PasswordInput label="Conferma password" name="confirmPassword" autoComplete="new-password" placeholder="Ripeti la password" minLength={8} required error={errors.confirmPassword} />
 
             <div className="register-consents">
-              <label className="checkbox-container"><input type="checkbox" name="terms" required /> Accetto i Termini di servizio</label>
-              <label className="checkbox-container"><input type="checkbox" name="privacy" required /> Accetto l'Informativa Privacy</label>
+              {/* I testi si aprono in un'altra scheda, così il form già compilato resta */}
+              <label className="checkbox-container">
+                <input type="checkbox" name="terms" required />
+                <span>Accetto i <a href="/termini" target="_blank" rel="noopener noreferrer">Termini di servizio</a></span>
+              </label>
+              <label className="checkbox-container">
+                <input type="checkbox" name="privacy" required />
+                <span>Accetto l'<a href="/privacy" target="_blank" rel="noopener noreferrer">Informativa Privacy</a></span>
+              </label>
             </div>
             {message && <p className="form-message" role="alert">{message}</p>}
             <LoginButton type="submit" disabled={sending}>{sending ? 'ATTENDI...' : 'REGISTRATI'}</LoginButton>

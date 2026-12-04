@@ -1,5 +1,5 @@
 /* src/components/home/Header-Footer.css */
-/* Mobile first: logo a sinistra, account e hamburger a destra, voci centrate;
+/* Mobile first: logo a sinistra, account e hamburger a destra, voci allineate a sinistra;
    da tablet in poi navbar normale con voci centrate */
 
 .home-header {
@@ -11,7 +11,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px 12px;
-  padding: 10px 16px;
+  padding-inline: var(--container-padding, 20px);
+  padding-block: 10px;
   background: var(--bg-dark, #111522);
 }
 
@@ -28,6 +29,10 @@
   display: flex;
   align-items: center;
   gap: 10px;
+}
+
+.site-header__credits {
+  white-space: nowrap;
 }
 
 .site-header__burger {
@@ -54,9 +59,9 @@
 .home-header .home-header__navigation {
   display: none;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  text-align: center;
+  text-align: left;
   gap: 12px;
   width: 100%;
   order: 4;
@@ -66,6 +71,25 @@
 
 .home-header .home-header__navigation.is-open {
   display: flex;
+}
+
+.home-header .home-header__navigation a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 0;
+  font-family: var(--font-heading, var(--font-title));
+  font-size: 1.125rem;
+  text-decoration: none;
+  color: var(--color-light, #d8d1cf);
+  white-space: nowrap;
+}
+
+.home-header .home-header__navigation a:hover,
+.home-header .home-header__navigation a:focus-visible,
+.home-header .home-header__navigation a.is-active,
+.home-header .home-header__navigation a[aria-current="page"] {
+  color: var(--gold-primary);
 }
 
 .site-header__session {
@@ -91,7 +115,8 @@
   align-items: center;
   text-align: center;
   gap: 14px;
-  padding: 32px 16px 28px;
+  padding-inline: var(--container-padding, 20px);
+  padding-block: 32px 28px;
   background: var(--bg-dark);
   color: var(--text-muted);
   font-family: var(--font-body);
@@ -178,12 +203,16 @@
   .home-header {
     flex-wrap: nowrap;
     min-height: 112px;
-    padding: 12px clamp(24px, 3.4vw, 56px);
+    padding-inline: var(--container-padding, clamp(18px, 2.6vw, 44px));
+    padding-block: 12px;
+    gap: clamp(12px, 2vw, 32px);
     background: #10131f;
   }
 
   .home-header__brand {
     order: 0;
+    width: 96px;
+    height: 60px;
     margin-right: 0;
   }
 
@@ -198,12 +227,24 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-    gap: clamp(20px, 3.5vw, 56px);
+    gap: clamp(18px, 2.8vw, 52px);
     width: auto;
     order: 0;
-    margin: 0 auto;
+    margin: 0;
     padding-top: 0;
     border-top: 0;
+  }
+
+  .home-header .home-header__navigation a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 0;
+    font-family: var(--font-heading, var(--font-title));
+    font-size: 1.125rem;
+    text-decoration: none;
+    color: var(--color-light, #d8d1cf);
+    white-space: nowrap;
   }
 
   .home-header__icons,
@@ -211,17 +252,51 @@
   .site-header__session {
     order: 0;
     margin-left: 0;
+    gap: 8px;
   }
 
   /* Le voci del backoffice sono più di quelle del giocatore: spazi più stretti */
   .home-header--admin .home-header__navigation,
   .home-header--admin .home-header__navigation.is-open {
-    gap: clamp(16px, 2.5vw, 40px);
+    gap: clamp(12px, 1.8vw, 34px);
   }
 
   .home-footer {
-    padding: 40px 24px 32px;
+    padding-inline: var(--container-padding, clamp(24px, 3.4vw, 56px));
+    padding-block: 40px 32px;
     gap: 16px;
     background: #10131f;
+  }
+}
+
+/* Tablet / schermi medio-stretti */
+@media (min-width: 768px) and (max-width: 1120px) {
+  .home-header {
+    padding-inline: clamp(10px, 1.4vw, 20px);
+    gap: 6px;
+  }
+
+  .home-header__brand {
+    width: 74px;
+    height: 46px;
+  }
+
+  .home-header .home-header__navigation,
+  .home-header .home-header__navigation.is-open {
+    gap: clamp(16px, 2.4vw, 36px);
+  }
+
+  .home-header .home-header__navigation a {
+    gap: 0.45rem;
+    padding: 0.65rem 0;
+    font-size: 0.78125rem;
+  }
+
+  .home-header__icons {
+    gap: 6px;
+  }
+
+  .site-header__credits {
+    font-size: 0.75rem;
   }
 }

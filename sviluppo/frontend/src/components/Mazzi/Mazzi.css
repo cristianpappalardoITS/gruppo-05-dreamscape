@@ -240,6 +240,17 @@ div.deck-problems ul {
   color: #f0a0a7;
 }
 
+/* Carte già nel mazzo ma nome vuoto: il campo si colora e l'avviso sta subito sotto */
+.deck-name--missing input {
+  border-color: var(--gold-primary);
+  box-shadow: 0 0 0 2px rgba(201, 149, 93, .25);
+}
+
+.deck-name__hint {
+  color: var(--gold-primary);
+  font-size: 13px;
+}
+
 .deck-limits {
   margin: 0;
   padding: 0;

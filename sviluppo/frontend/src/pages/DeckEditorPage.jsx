@@ -68,6 +68,8 @@ export default function DeckEditorPage() {
   // Un mazzo incompleto si salva (#181): blocca il salvataggio solo un problema diverso dal numero di carte
   const blockingProblems = problems.filter((problem) => !problem.startsWith('Il mazzo ha'));
   const shownProblems = incomplete ? blockingProblems : problems;
+  // Ci sono carte ma manca il nome: l'unico motivo per cui un mazzo incompleto non si salva
+  const needsName = total > 0 && !name.trim();
   const canSave =
     Boolean(name.trim())
     && !sending
@@ -149,7 +151,7 @@ export default function DeckEditorPage() {
               </div>
 
               <div className="deck-editor__bar">
-                <label className="deck-name">
+                <label className={`deck-name${needsName ? ' deck-name--missing' : ''}`}>
                   <span>Nome del mazzo</span>
                   <input
                     type="text"
@@ -159,8 +161,12 @@ export default function DeckEditorPage() {
                     spellCheck={false}
                     placeholder="Es. Incubi veloci"
                     aria-invalid={Boolean(nameError)}
+                    aria-describedby={needsName ? 'deck-name-hint' : undefined}
                   />
                   {nameError && <small className="field-error">{nameError}</small>}
+                  {needsName && !nameError && (
+                    <small className="deck-name__hint" id="deck-name-hint">Dai un nome al mazzo per salvarlo.</small>
+                  )}
                 </label>
 
                 <ul className="deck-limits" aria-label="Limiti per rarità">
@@ -200,7 +206,6 @@ export default function DeckEditorPage() {
                   {' '}lo salvi, ma non puoi giocarlo finché non è completo.
                 </p>
               )}
-              {total > 0 && blockingProblems.length === 0 && !name.trim() && <p className="deck-hint">Dai un nome al mazzo per salvarlo.</p>}
 
               {saveError && !nameError && (
                 <div className="deck-problems" role="alert">

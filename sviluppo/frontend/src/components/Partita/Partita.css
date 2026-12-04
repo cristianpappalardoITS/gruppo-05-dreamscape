@@ -415,6 +415,106 @@
   animation: none;
 }
 
+/* Pescata: la carta parte dal mazzo (--fly-x, --fly-y, --fly-s misurati dalla pagina) coperta,
+   vola al suo posto e si gira. Il retro è l'altra faccia della carta */
+.arena-slot--active {
+  perspective: 1200px;
+}
+
+.arena-active.is-drawing,
+.arena-row--top .arena-active.is-drawing {
+  transform-style: preserve-3d;
+  animation: card-draw .7s cubic-bezier(.25, .8, .3, 1) both;
+}
+
+.arena-active.is-drawing .card,
+.arena-active.is-drawing .arena-placeholder {
+  backface-visibility: hidden;
+}
+
+.arena-active__back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* Il retro è un po' più alto della carta: si taglia appena, senza deformarlo */
+  object-fit: cover;
+  border-radius: 6% / 4.3%;
+  backface-visibility: hidden;
+  transform: rotateY(180deg);
+}
+
+@keyframes card-draw {
+  0% {
+    transform: translate(var(--fly-x, 0), var(--fly-y, 0)) scale(var(--fly-s, 1)) rotateY(180deg);
+  }
+
+  45% {
+    transform: translate(calc(var(--fly-x, 0) * .35), calc(var(--fly-y, 0) * .35 - 24px)) scale(1.08) rotateY(180deg);
+  }
+
+  100% {
+    transform: none;
+  }
+}
+
+/* Carta eliminata: vola sul mucchio degli scarti, si rimpicciolisce e si gira di lato */
+.arena-active.is-dying,
+.arena-row--top .arena-active.is-dying {
+  pointer-events: none;
+  animation: card-discard .65s cubic-bezier(.5, 0, .75, .4) both;
+}
+
+.arena-active.is-dying .arena-active__stamp,
+.arena-active.is-dying .arena-active__damage {
+  opacity: 0;
+  transition: opacity .15s ease;
+}
+
+@keyframes card-discard {
+  0% {
+    transform: none;
+  }
+
+  20% {
+    transform: translateY(-10px) scale(1.04);
+  }
+
+  100% {
+    transform: translate(var(--fly-x, 0), var(--fly-y, 0)) scale(var(--fly-s, .7)) rotate(var(--fly-r, 90deg));
+  }
+}
+
+/* Il posto della carta eliminata, dopo che è andata negli scarti */
+.arena-active--gone {
+  aspect-ratio: 260 / 362;
+  display: grid;
+  place-items: center;
+  border: 1px dashed rgba(240, 132, 142, .55);
+  border-radius: 6% / 4.3%;
+  background: rgba(40, 14, 22, .25);
+  color: #f6b0b6;
+  font-family: var(--font-title);
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: default;
+  animation: fade-in .4s ease-out both;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+/* ATT e DIF si vedono quando la carta pescata è arrivata */
+.arena-numbers {
+  transition: opacity .25s ease;
+}
+
+.arena-numbers.is-waiting {
+  opacity: 0;
+}
+
 .arena-active__stamp {
   position: absolute;
   top: 42%;
@@ -429,6 +529,15 @@
   letter-spacing: 1px;
   text-transform: uppercase;
   transform: translate(-50%, -50%) rotate(-12deg);
+  animation: stamp-in .35s cubic-bezier(.3, 1.6, .5, 1) both;
+}
+
+/* Il timbro "Eliminata" cade sulla carta */
+@keyframes stamp-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-12deg) scale(1.8);
+  }
 }
 
 .arena-active__damage {
@@ -866,6 +975,7 @@
   .match-result,
   .arena-active,
   .arena-active__damage,
+  .arena-active__stamp,
   .arena-life em,
   .arena-center__round {
     animation: none !important;

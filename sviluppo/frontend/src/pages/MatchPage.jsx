@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { api } from '../api.js';
 import HomeHeader from '../components/home/HomeHeader';
 import Card from '../components/Carta/Card';
@@ -14,8 +14,15 @@ import '../components/Mazzi/Mazzi.css';
 import '../components/Dashboard/Dashboard.css';
 import '../components/Partita/Partita.css';
 
-// Secondi tra un round e l'altro nella riproduzione automatica
-const PLAY_DELAY_MS = 1600;
+// Momenti di un round mostrato con le animazioni, in ordine, con quanto dura ognuno:
+// pescata (la carta vola dal mazzo e si gira), scontro (danni e punti vita), carta eliminata che
+// va negli scarti, fine. Un momento senza niente da mostrare si salta.
+const ROUND_STEPS = { draw: 700, combat: 900, discard: 650 };
+// Pausa a round finito, prima del round dopo nella riproduzione automatica
+const PLAY_PAUSE_MS = 600;
+
+// Con "riduci movimento" nelle impostazioni del sistema i round si mostrano già finiti
+const prefersReducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
 const phaseNames = { START: 'Inizio', COMBAT: 'Combattimento', END: 'Fine' };
 
@@ -32,9 +39,9 @@ function FieldCard({ card, snapshot }) {
 
 // Mazzo coperto: il retro delle carte con le carte che restano. Sotto la carta in cima, uno o due
 // retro sfalsati fanno lo spessore del mazzo (finché ci sono abbastanza carte)
-function DeckPile({ count }) {
+function DeckPile({ count, ref }) {
   return (
-    <div className={`arena-pile${count === 0 ? ' is-empty' : ''}`}>
+    <div className={`arena-pile${count === 0 ? ' is-empty' : ''}`} ref={ref}>
       {count > 2 && <img className="arena-pile__under arena-pile__under--far" src={CARD_BACK_URL} alt="" />}
       {count > 1 && <img className="arena-pile__under" src={CARD_BACK_URL} alt="" />}
       {count > 0 ? <img className="arena-pile__top" src={CARD_BACK_URL} alt="" /> : <span className="arena-pile__empty">Mazzo finito</span>}
@@ -76,29 +83,59 @@ function PlayerPlate({ name, life, startingLifePoints, lifeDelta, isWinner }) {
 
 // Una metà del campo, come nel mockup dell'Arena: mazzo coperto, carta in gioco al centro e scarti
 // con l'ultima carta girata di lato. L'avversario sta in alto, chi guarda in basso, a specchio.
-function Side({ position, name, state, startingLifePoints, cardId, card, snapshot, numbers, isWinner, discard, onZoom }) {
+// step è il momento del round (vedi ROUND_STEPS): la carta pescata vola dal mazzo al campo e si gira,
+// la carta eliminata vola sul mucchio degli scarti. A round finito la carta eliminata è negli scarti.
+function Side({ position, name, state, startingLifePoints, lifeBefore, cardId, card, snapshot, numbers, isWinner, discard, discardBefore, drew, step, onZoom }) {
   const eliminated = cardId && !state.cardId;
-  const life = Math.max(state.lifePoints, 0);
+  const revealed = step !== 'draw';
+  const drawing = drew && step === 'draw';
+  const dying = eliminated && step === 'discard';
+  const gone = eliminated && step === 'done';
+  const life = Math.max(revealed ? state.lifePoints : lifeBefore, 0);
+  const deckRef = useRef(null);
+  const activeRef = useRef(null);
+  const discardRef = useRef(null);
+
+  // Da dove parte e dove arriva la carta che vola: si misura il mazzo, il campo e gli scarti sulla
+  // pagina e si passano le distanze all'animazione CSS (prima che la carta si veda)
+  useLayoutEffect(() => {
+    const element = activeRef.current;
+    if (!element || (!drawing && !dying)) return;
+    const from = element.getBoundingClientRect();
+    const target = (drawing ? deckRef : discardRef).current?.getBoundingClientRect();
+    if (!target) return;
+    const dx = target.left + target.width / 2 - (from.left + from.width / 2);
+    const dy = target.top + target.height / 2 - (from.top + from.height / 2);
+    // Negli scarti la carta è larga quanto il riquadro è alto, meno il margine di 24 px
+    const scale = drawing ? target.width / from.width : (target.height - 24) / from.width;
+    const turn = (position === 'top' ? 90 : -90) + (cardId ? discardTilt(cardId) : 0);
+    element.style.setProperty('--fly-x', `${dx}px`);
+    element.style.setProperty('--fly-y', `${dy}px`);
+    element.style.setProperty('--fly-s', String(scale));
+    element.style.setProperty('--fly-r', `${turn}deg`);
+  }, [drawing, dying, position, cardId]);
 
   const deck = (
     <div className="arena-slot arena-slot--deck">
-      <DeckPile count={state.cardsInDeck} />
+      <DeckPile count={state.cardsInDeck} ref={deckRef} />
       <PlayerPlate
         name={name}
         life={life}
         startingLifePoints={startingLifePoints}
-        lifeDelta={numbers?.lifeDelta ?? 0}
+        lifeDelta={revealed ? numbers?.lifeDelta ?? 0 : 0}
         isWinner={isWinner}
       />
     </div>
   );
 
-  // Scarti: le ultime carte appoggiate di lato una sull'altra; si ingrandisce quella in cima
-  const top = discard[discard.length - 1];
+  // Scarti: le ultime carte appoggiate di lato una sull'altra; si ingrandisce quella in cima.
+  // Finché la carta eliminata non è arrivata, il mucchio resta quello di prima
+  const pile = eliminated && step !== 'done' ? discardBefore : discard;
+  const top = pile[pile.length - 1];
   const discardSlot = (
     <div className="arena-slot arena-slot--discard">
-      <div className={`arena-discard${top ? '' : ' is-empty'}`}>
-        {discard.slice(0, -1).map((item, index, under) => (
+      <div className={`arena-discard${top ? '' : ' is-empty'}`} ref={discardRef}>
+        {pile.slice(0, -1).map((item, index, under) => (
           <div
             key={item.cardId}
             className="arena-discard__card arena-discard__card--under"
@@ -123,25 +160,37 @@ function Side({ position, name, state, startingLifePoints, cardId, card, snapsho
           <span className="arena-discard__empty">Scarti</span>
         )}
       </div>
-      <span className="arena-discard__count">Scarti {state.cardsInDiscard}</span>
+      <span className="arena-discard__count">Scarti {pile === discard ? state.cardsInDiscard : state.cardsInDiscard - 1}</span>
     </div>
   );
 
+  const activeClass = ['arena-active', eliminated && 'is-eliminated', drawing && 'is-drawing', dying && 'is-dying']
+    .filter(Boolean).join(' ');
   const active = (
     <div className="arena-slot arena-slot--active">
       {cardId ? (
         <>
-          <button
-            type="button"
-            className={`arena-active${eliminated ? ' is-eliminated' : ''}`}
-            onClick={() => onZoom({ cardId, from: position, label: `In campo per ${name}`, numbers })}
-            aria-label={`Carta in campo di ${name}: ${snapshot?.name ?? card?.name ?? 'carta'}${eliminated ? ', eliminata' : ''}. Ingrandisci`}
-          >
-            <FieldCard card={card} snapshot={snapshot} />
-            {eliminated && <span className="arena-active__stamp">Eliminata</span>}
-            {numbers?.damageTaken > 0 && <span className="arena-active__damage">-{numbers.damageTaken}</span>}
-          </button>
-          <div className="arena-numbers" aria-label="Attacco e difesa in questo round">
+          {gone ? (
+            // La carta eliminata è già negli scarti: resta il posto vuoto
+            <div className="arena-active arena-active--gone">
+              <span>Eliminata</span>
+            </div>
+          ) : (
+            <button
+              type="button"
+              key={cardId}
+              ref={activeRef}
+              className={activeClass}
+              onClick={() => onZoom({ cardId, from: position, label: `In campo per ${name}`, numbers })}
+              aria-label={`Carta in campo di ${name}: ${snapshot?.name ?? card?.name ?? 'carta'}${eliminated ? ', eliminata' : ''}. Ingrandisci`}
+            >
+              <FieldCard card={card} snapshot={snapshot} />
+              {drawing && <img className="arena-active__back" src={CARD_BACK_URL} alt="" />}
+              {eliminated && revealed && <span className="arena-active__stamp">Eliminata</span>}
+              {revealed && numbers?.damageTaken > 0 && <span className="arena-active__damage">-{numbers.damageTaken}</span>}
+            </button>
+          )}
+          <div className={`arena-numbers${revealed ? '' : ' is-waiting'}`} aria-label="Attacco e difesa in questo round">
             <span className="arena-number arena-number--attack"><small>ATT</small>{numbers?.attack ?? '-'}</span>
             <span className="arena-number arena-number--defense"><small>DIF</small>{numbers?.defense ?? '-'}</span>
           </div>
@@ -195,6 +244,8 @@ export default function MatchPage({ matchId }) {
   // Le carte complete (illustrazione ed effetto), da GET /cards/{cardId}
   const [cardsById, setCardsById] = useState({});
   const [roundIndex, setRoundIndex] = useState(0);
+  // Momento del round mostrato: 'draw', 'combat', 'discard' o 'done' (round finito, senza animazioni)
+  const [step, setStep] = useState(() => (prefersReducedMotion() ? 'done' : 'draw'));
   // Diventa vero quando si arriva all'ultimo round: solo da lì si vede la barra dei round.
   // Prima la barra (e il totale dei round) toglierebbe la sorpresa su quanto dura la partita
   const [seenEnd, setSeenEnd] = useState(false);
@@ -242,26 +293,45 @@ export default function MatchPage({ matchId }) {
   const discards = useMemo(() => discardPiles(rounds), [rounds]);
   const lastIndex = rounds.length - 1;
 
-  // Riproduzione automatica: un round dopo l'altro fino all'ultimo
-  useEffect(() => {
-    if (!playing) return undefined;
-    const timer = setTimeout(() => {
-      if (roundIndex < lastIndex) {
-        setRoundIndex(roundIndex + 1);
-        if (roundIndex + 1 === lastIndex) setSeenEnd(true);
-      } else setPlaying(false);
-    }, PLAY_DELAY_MS);
-    return () => clearTimeout(timer);
-  }, [playing, roundIndex, lastIndex]);
+  // Mostra un round: con animate parte dalla pescata, altrimenti (barra, primo e ultimo round)
+  // si vede subito com'è a round finito
+  const showRound = (index, animate) => {
+    const next = Math.min(Math.max(index, 0), lastIndex);
+    setRoundIndex(next);
+    setStep(animate && !prefersReducedMotion() ? 'draw' : 'done');
+    if (next >= lastIndex) setSeenEnd(true);
+  };
 
-  const goTo = (index) => {
+  // I momenti del round uno dopo l'altro; quelli senza niente da mostrare durano zero
+  useEffect(() => {
+    const round = rounds[roundIndex];
+    if (!round || step === 'done') return undefined;
+    const drew = round.events.some((event) => event.type === 'CARD_PLAYED');
+    const died = round.events.some((event) => event.type === 'CARD_DIED');
+    const next = { draw: 'combat', combat: died ? 'discard' : 'done', discard: 'done' }[step];
+    const timer = setTimeout(() => setStep(next), step === 'draw' && !drew ? 0 : ROUND_STEPS[step]);
+    return () => clearTimeout(timer);
+  }, [step, roundIndex, rounds]);
+
+  // Riproduzione automatica: a round finito, dopo una pausa, il round dopo fino all'ultimo
+  useEffect(() => {
+    if (!playing || step !== 'done') return undefined;
+    const timer = setTimeout(() => {
+      if (roundIndex < lastIndex) showRound(roundIndex + 1, true);
+      else setPlaying(false);
+    }, PLAY_PAUSE_MS);
+    return () => clearTimeout(timer);
+    // showRound cambia a ogni render ma usa solo lastIndex, già tra le dipendenze
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [playing, step, roundIndex, lastIndex]);
+
+  const goTo = (index, animate = false) => {
     setPlaying(false);
-    setRoundIndex(Math.min(Math.max(index, 0), lastIndex));
-    if (index >= lastIndex) setSeenEnd(true);
+    showRound(index, animate);
   };
 
   const togglePlay = () => {
-    if (!playing && roundIndex >= lastIndex) setRoundIndex(0);
+    if (!playing && roundIndex >= lastIndex) showRound(0, true);
     setPlaying((current) => !current);
   };
 
@@ -271,7 +341,7 @@ export default function MatchPage({ matchId }) {
     const onKey = (event) => {
       if (zoom || ['INPUT', 'BUTTON', 'SELECT', 'TEXTAREA', 'A'].includes(event.target.tagName)) return;
       if (event.key === ' ') { event.preventDefault(); togglePlay(); }
-      else if (event.key === 'ArrowRight') goTo(roundIndex + 1);
+      else if (event.key === 'ArrowRight') goTo(roundIndex + 1, true);
       else if (event.key === 'ArrowLeft') goTo(roundIndex - 1);
       else if (event.key === 'End') goTo(lastIndex);
       else if (event.key === 'Home') goTo(0);
@@ -312,8 +382,10 @@ export default function MatchPage({ matchId }) {
   }
 
   const round = rounds[roundIndex];
-  // Il risultato si scopre solo all'ultimo round, come alla fine di una partita vera
+  // Il risultato si scopre solo all'ultimo round, come alla fine di una partita vera, e solo
+  // quando le animazioni del round sono finite
   const isFinished = roundIndex === lastIndex;
+  const showResult = isFinished && step === 'done';
   const lines = round ? describeRound(round, names, fields[roundIndex]) : [];
   const fighters = round ? combatCards(round, fields[roundIndex]) : {};
   const previous = roundIndex > 0 ? rounds[roundIndex - 1].afterRound : null;
@@ -325,17 +397,23 @@ export default function MatchPage({ matchId }) {
   const sideProps = (key, position) => {
     const side = key === 'challenger' ? 'CHALLENGER' : 'OPPONENT';
     const discardIds = discards[roundIndex]?.[side] ?? [];
+    const discardIdsBefore = roundIndex > 0 ? discards[roundIndex - 1][side] : [];
+    const toDiscard = (ids) => ids.map((id) => ({ cardId: id, card: cardsById[id], snapshot: names.cardData(id) }));
     return {
       position,
       name: match[key].username,
       state: round.afterRound[key],
       startingLifePoints: match.startingLifePoints,
+      lifeBefore: previous ? previous[key].lifePoints : match.startingLifePoints,
       cardId: fighters[side],
       card: cardsById[fighters[side]],
       snapshot: names.cardData(fighters[side]),
       numbers: sideNumbers(round, side, fighters[side], previous ? previous[key].lifePoints : match.startingLifePoints, previous ? previous[key] : null),
-      isWinner: isFinished && match.winnerId === match[key].id,
-      discard: discardIds.map((id) => ({ cardId: id, card: cardsById[id], snapshot: names.cardData(id) })),
+      isWinner: showResult && match.winnerId === match[key].id,
+      discard: toDiscard(discardIds),
+      discardBefore: toDiscard(discardIdsBefore),
+      drew: round.events.some((event) => event.type === 'CARD_PLAYED' && event.side === side),
+      step,
       onZoom: setZoom,
     };
   };
@@ -367,11 +445,11 @@ export default function MatchPage({ matchId }) {
             <Side {...sideProps(topKey, 'top')} />
 
             {/* A partita finita il risultato prende il posto del titolo (che resta per i lettori di schermo) */}
-            <div className={`arena-center${isFinished ? ' is-finished' : ''}`}>
+            <div className={`arena-center${showResult ? ' is-finished' : ''}`}>
               <span className="dashboard-eyebrow">{match.matchType === 'RANKED' ? 'Partita classificata' : 'Partita rapida'}</span>
               <h1 id="match-title">{match[bottomKey].username} <span>contro</span> {match[topKey].username}</h1>
 
-              {isFinished ? (
+              {showResult ? (
                 <div className={`match-result match-result--${outcome}`} aria-live="polite">
                   <h2>{title}</h2>
                   <p>
@@ -399,7 +477,7 @@ export default function MatchPage({ matchId }) {
                   )}
                   <div className="match-result__actions">
                     <a className="match-result__primary" href="/arena">Gioca ancora</a>
-                    <button type="button" onClick={() => { setSeenEnd(true); setRoundIndex(0); setPlaying(true); }}>Rivedi</button>
+                    <button type="button" onClick={() => { showRound(0, true); setPlaying(true); }}>Rivedi</button>
                     <a href="/dashboard">Home</a>
                   </div>
                 </div>
@@ -417,7 +495,7 @@ export default function MatchPage({ matchId }) {
                 <button type="button" className="match-controls__play" onClick={togglePlay} aria-label={playing ? 'Pausa' : 'Riproduci'} title={`${playing ? 'Pausa' : 'Riproduci'} (spazio)`}>
                   <ControlIcon name={playing ? 'pause' : 'play'} />
                 </button>
-                <button type="button" onClick={() => goTo(roundIndex + 1)} disabled={isFinished} aria-label="Round successivo" title="Round successivo (freccia destra)">
+                <button type="button" onClick={() => goTo(roundIndex + 1, true)} disabled={isFinished} aria-label="Round successivo" title="Round successivo (freccia destra)">
                   <ControlIcon name="forward" />
                 </button>
                 <button type="button" onClick={() => goTo(lastIndex)} disabled={isFinished} aria-label="Vai alla fine" title="Vai alla fine">

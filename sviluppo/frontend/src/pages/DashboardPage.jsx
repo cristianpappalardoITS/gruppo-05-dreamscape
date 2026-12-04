@@ -18,6 +18,7 @@ const formatMissionReset = (iso) => new Date(iso).toLocaleString('it-IT', {
 });
 const formatDate = (iso) => new Date(iso).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' });
 const matchTypeNames = { RANKED: 'Classificata', CASUAL: 'Rapida', CHALLENGE: 'Sfida' };
+const factionNames = { DREAMS: 'Dreams', NIGHTMARES: 'Nightmares', MEMORIES: 'Memories' };
 
 // Dashboard del Dreamweaver (GET /me/summary): crediti, punteggio e lega, missioni,
 // cose in attesa, ultime partite e le carte dell'ultima apertura. Se la fazione non è ancora
@@ -25,6 +26,7 @@ const matchTypeNames = { RANKED: 'Classificata', CASUAL: 'Rapida', CHALLENGE: 'S
 export default function DashboardPage() {
   const [summary, setSummary] = useState(null);
   const [welcomeClaimed, setWelcomeClaimed] = useState(true);
+  const [faction, setFaction] = useState(null);
   const [error, setError] = useState(null);
   const [recentMatches, setRecentMatches] = useState(null);
   const [matchesError, setMatchesError] = useState(null);
@@ -33,7 +35,12 @@ export default function DashboardPage() {
 
   useEffect(() => {
     api('/me/summary').then(setSummary).catch(setError);
-    api('/me/welcome').then((welcome) => setWelcomeClaimed(welcome.starterFaction !== null)).catch(() => {});
+    api('/me/welcome')
+      .then((welcome) => {
+        setWelcomeClaimed(welcome.starterFaction !== null);
+        setFaction(welcome.starterFaction);
+      })
+      .catch(() => {});
     api('/me/matches?page=0&size=5')
       .then((data) => setRecentMatches(data.items))
       .catch(setMatchesError);
@@ -57,9 +64,10 @@ export default function DashboardPage() {
 
         {summary && (
           <>
-            <div className="dashboard-hello">
+            <div className={`dashboard-hello${faction ? ` dashboard-hello--${faction.toLowerCase()}` : ''}`}>
               <span className="dashboard-eyebrow">Bentornato, Dreamweaver</span>
               <h1>{summary.username}</h1>
+              {faction && <p className="dashboard-hello__faction">Fazione {factionNames[faction]}</p>}
             </div>
 
             {!welcomeClaimed && (

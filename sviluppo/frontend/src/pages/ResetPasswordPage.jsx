@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { api, errorsByField } from '../api.js';
 import BackToHomeLink from '../components/Login/BackToHomeLink';
 import AuthArtwork from '../components/Login/AuthArtwork';
-import PasswordField from '../components/Login/PasswordField';
+import PasswordInput from '../components/Comuni/PasswordInput';
 import LoginButton from '../components/Login/LoginButton';
 import '../components/Login/Login.css';
 
@@ -72,8 +72,8 @@ const ResetPasswordPage = () => {
             <>
               <p className="card-description">Almeno 8 caratteri. Dopo il cambio dovrai accedere di nuovo su tutti i dispositivi.</p>
               <form onSubmit={handleSubmit}>
-                <PasswordField label="Nuova password" name="newPassword" autoComplete="new-password" placeholder="Crea una password" minLength={8} maxLength={100} required error={errors.newPassword} />
-                <PasswordField label="Conferma password" name="confirmPassword" autoComplete="new-password" placeholder="Ripeti la password" minLength={8} maxLength={100} required error={errors.confirmPassword} />
+                <PasswordInput label="Nuova password" name="newPassword" autoComplete="new-password" placeholder="Crea una password" minLength={8} maxLength={100} required error={errors.newPassword} />
+                <PasswordInput label="Conferma password" name="confirmPassword" autoComplete="new-password" placeholder="Ripeti la password" minLength={8} maxLength={100} required error={errors.confirmPassword} />
                 {message && <p className="form-message" role="alert">{message}</p>}
                 <LoginButton type="submit" disabled={sending}>{sending ? 'ATTENDI...' : 'CAMBIA PASSWORD'}</LoginButton>
               </form>

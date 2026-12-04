@@ -340,6 +340,12 @@
   justify-content: flex-start;
 }
 
+.register-consents a {
+  color: var(--gold-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 @media (min-width: 900px) {
   :root {
     color-scheme: dark;

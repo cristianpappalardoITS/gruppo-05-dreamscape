@@ -4,6 +4,7 @@ import HomeHeader from '../components/home/HomeHeader';
 import CardGridItem from '../components/Collezione/CardGridItem';
 import SelectedCardDetail from '../components/Collezione/SelectedCardDetail';
 import CardZoom from '../components/Carta/CardZoom';
+import { compareCards, compareEntries } from '../components/Collezione/cardOrder.js';
 import '../styles/home.css';
 import '../components/Collezione/Collezione.css';
 
@@ -67,6 +68,10 @@ export default function CollectionPage() {
           fullArtCards.push(...data.items);
           if (fullArtPage + 1 >= data.totalPages) break;
         }
+
+        // Il backend le manda in ordine di codice: qui per fazione e rarità
+        normalCards.sort(compareCards);
+        fullArtCards.sort(compareEntries);
 
         if (!ignore) {
           // Con ?carta=CODICE nell'indirizzo si parte da quella carta, già ingrandita

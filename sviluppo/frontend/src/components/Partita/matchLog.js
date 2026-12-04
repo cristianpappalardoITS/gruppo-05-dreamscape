@@ -106,18 +106,20 @@ export function startFields(rounds) {
   return fields;
 }
 
-// Ultima carta finita negli scarti di ogni lato a fine di ogni round (null se gli scarti sono vuoti):
-// è la carta scoperta in cima al mucchio degli scarti
-export function discardTops(rounds) {
-  const tops = [];
-  let current = { CHALLENGER: null, OPPONENT: null };
+// Ultime carte finite negli scarti di ogni lato a fine di ogni round, al massimo size, dalla più
+// vecchia alla più recente (l'ultima è quella scoperta in cima al mucchio; vuoto se non ci sono scarti)
+export function discardPiles(rounds, size = 3) {
+  const piles = [];
+  let current = { CHALLENGER: [], OPPONENT: [] };
   rounds.forEach((round) => {
     round.events.forEach((event) => {
-      if (event.type === 'CARD_DIED') current = { ...current, [event.side]: event.cardId };
+      if (event.type === 'CARD_DIED') {
+        current = { ...current, [event.side]: [...current[event.side], event.cardId].slice(-size) };
+      }
     });
-    tops.push(current);
+    piles.push(current);
   });
-  return tops;
+  return piles;
 }
 
 // Numeri di un lato nel round, per il campo: ATT e DIF della carta che ha combattuto (anche se

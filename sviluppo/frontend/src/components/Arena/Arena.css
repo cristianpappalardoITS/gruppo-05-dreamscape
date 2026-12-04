@@ -35,9 +35,10 @@
 
 .arena-hero__text p {
   margin: 0;
-  color: #ddd6e2;
+  color: #e6e0ea;
   font-size: 15px;
   line-height: 1.55;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .9);
 }
 
 .arena-hero__rank {
@@ -460,25 +461,29 @@
   transition: transform .6s ease;
 }
 
+/* Velo scuro sopra l'immagine: le scritte della scheda restano leggibili anche sulle parti chiare */
 .arena-mode__art::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(29, 29, 43, 0) 30%, var(--card-bg) 100%);
+  background: linear-gradient(180deg, rgba(14, 16, 28, .2) 0%, rgba(14, 16, 28, .55) 50%, var(--card-bg) 100%);
 }
 
 .arena-mode:hover .arena-mode__art {
   transform: scale(1.06);
 }
 
+/* Le due immagini sono molto chiare: un po' più scure, come consigliato dal gruppo Web */
 .arena-mode--ranked .arena-mode__art {
   background-image: url('/artwork/arena-v1.webp');
   background-position: 55% 40%;
+  filter: brightness(.72);
 }
 
 .arena-mode--casual .arena-mode__art {
   background-image: url('/artwork/dreamscape-worlds.webp');
   background-position: 30% 45%;
+  filter: brightness(.72);
 }
 
 /* Sfida tra amici: i tre simboli delle fazioni che fluttuano */
@@ -510,7 +515,12 @@
   padding: 18px 20px 20px;
 }
 
+/* Etichetta su uno sfondo scuro: resta leggibile anche sopra l'immagine */
 .arena-mode__kicker {
+  padding: 3px 10px;
+  display: inline-block;
+  border-radius: 999px;
+  background: rgba(14, 16, 28, .75);
   color: var(--mode-color);
   font-size: 12px;
   letter-spacing: 3px;
@@ -523,13 +533,15 @@
   font-size: clamp(28px, 2.6vw, 36px);
   font-weight: 400;
   font-variant: small-caps;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .9);
 }
 
 .arena-mode p {
   margin: 0 0 12px;
-  color: #d8d2dc;
+  color: #e6e0ea;
   font-size: 15px;
   line-height: 1.5;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .9);
 }
 
 .arena-mode__tags {
@@ -545,6 +557,7 @@
   padding: 4px 10px;
   border: 1px solid color-mix(in srgb, var(--mode-color) 40%, transparent);
   border-radius: 999px;
+  background: rgba(14, 16, 28, .6);
   color: #e9e2ec;
   font-size: 12px;
 }
@@ -580,8 +593,10 @@
   transform: scale(.98);
 }
 
+/* Senza mazzo il pulsante resta spento ma la scritta si legge */
 .arena-mode__play:disabled {
-  opacity: .45;
+  opacity: .6;
+  filter: saturate(.5);
   cursor: default;
 }
 
@@ -833,7 +848,7 @@
   .arena-hero {
     grid-template-columns: 1fr;
     background:
-      linear-gradient(180deg, rgba(14, 16, 28, .7) 0%, rgba(14, 16, 28, .55) 50%, var(--bg-dark) 100%),
+      linear-gradient(180deg, rgba(14, 16, 28, .8) 0%, rgba(14, 16, 28, .7) 50%, var(--bg-dark) 100%),
       url('/artwork/arena-v1.webp') center 58% / cover;
   }
 

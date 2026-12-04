@@ -4,8 +4,33 @@
   min-height: 100vh;
 }
 
+/* In alto: saluto sopra il personaggio della fazione del giocatore (immagini di Digital);
+   senza fazione scelta, il salone dell'Arena */
 .dashboard-hello {
+  min-height: 190px;
   margin-bottom: 24px;
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  border: 1px solid rgba(201, 149, 93, .35);
+  border-radius: 20px;
+  background:
+    linear-gradient(90deg, #0e101c 0%, #0e101c 28%, rgba(14, 16, 28, .6) 50%, rgba(14, 16, 28, .1) 100%),
+    var(--hello-art, url('/artwork/sfondo-salone.webp')) right var(--hello-y, 40%) / 75% auto no-repeat,
+    #0e101c;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .3);
+}
+
+.dashboard-hello--dreams { --hello-art: url('/artwork/fazione-dreams.webp'); --hello-y: 30%; }
+.dashboard-hello--nightmares { --hello-art: url('/artwork/fazione-nightmares.webp'); --hello-y: 45%; }
+.dashboard-hello--memories { --hello-art: url('/artwork/fazione-memories.webp'); --hello-y: 35%; }
+
+.dashboard-hello__faction {
+  margin: 6px 0 0;
+  color: #e6e0ea;
+  font-size: 14px;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .9);
 }
 
 .dashboard-eyebrow {
@@ -21,6 +46,7 @@
   font-size: clamp(28px, 3vw, 42px);
   font-weight: 400;
   font-variant: small-caps;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, .8);
 }
 
 .dashboard-banner {
@@ -302,6 +328,16 @@
   .dashboard-stats,
   .dashboard-columns {
     grid-template-columns: 1fr;
+  }
+
+  /* Sul telefono l'immagine riempie il riquadro e il velo scuro sta sotto le scritte */
+  .dashboard-hello {
+    min-height: 200px;
+    padding: 22px 20px;
+    background:
+      linear-gradient(180deg, rgba(14, 16, 28, .15) 0%, rgba(14, 16, 28, .55) 50%, rgba(14, 16, 28, .92) 100%),
+      var(--hello-art, url('/artwork/sfondo-salone.webp')) center var(--hello-y, 40%) / cover no-repeat,
+      #1b1830;
   }
 
   .dashboard-banner {

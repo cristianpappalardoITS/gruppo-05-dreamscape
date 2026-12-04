@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api.js';
 import HomeHeader from '../components/home/HomeHeader';
-import { TradeCards, TradeWarnings } from '../components/Scambi/TradeParts.jsx';
+import { TradeCards, TradeSteps, TradeWarnings } from '../components/Scambi/TradeParts.jsx';
 import { hasWarnings } from '../components/Scambi/hasWarnings.js';
 import '../styles/home.css';
 import '../components/Collezione/Collezione.css';
@@ -85,12 +85,15 @@ export default function TradesPage() {
       <HomeHeader />
 
       <main className="decks-content social-content">
-        <div className="collection-title-row">
-          <h1>Scambi</h1>
-          <span className="title-actions">
-            <a className="home-button home-button--outlined decks-new" href="/amici">Amici</a>
-            <a className="home-button home-button--filled decks-new" href="/scambi/nuovo">Nuovo scambio</a>
-          </span>
+        <div className="trades-hero">
+          <div className="collection-title-row">
+            <h1>Scambi</h1>
+            <span className="title-actions">
+              <a className="home-button home-button--outlined decks-new" href="/amici">Amici</a>
+              <a className="home-button home-button--filled decks-new" href="/scambi/nuovo">Nuovo scambio</a>
+            </span>
+          </div>
+          <p className="trades-hero__text">Completa la collezione scambiando le carte doppie con i tuoi amici.</p>
         </div>
 
         <div className="trade-tabs" role="tablist">
@@ -112,11 +115,14 @@ export default function TradesPage() {
         {error && <p className="collection-message shop-error" role="alert">{error.message}</p>}
         {!trades && !error && <p className="collection-message">Caricamento...</p>}
         {trades && trades.length === 0 && (
-          <p className="collection-message">
-            {box === 'received' && 'Nessuno scambio da accettare.'}
-            {box === 'sent' && 'Nessuno scambio proposto in attesa.'}
-            {box === 'history' && 'Nessuno scambio chiuso.'}
-          </p>
+          <>
+            <p className="collection-message">
+              {box === 'received' && 'Nessuno scambio da accettare.'}
+              {box === 'sent' && 'Nessuno scambio proposto in attesa.'}
+              {box === 'history' && 'Nessuno scambio chiuso.'}
+            </p>
+            {box !== 'history' && <TradeSteps />}
+          </>
         )}
 
         {trades && trades.length > 0 && (

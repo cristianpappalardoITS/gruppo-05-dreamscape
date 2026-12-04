@@ -16,6 +16,26 @@ export function TradeCards({ entries, emptyText = 'Nessuna carta' }) {
   );
 }
 
+// Come funziona uno scambio, in tre passi: in Scambi e Nuovo scambio quando non c'è ancora niente
+export function TradeSteps() {
+  return (
+    <ol className="trade-steps">
+      <li>
+        <strong>Scegli un amico</strong>
+        <span>Si scambia solo con gli amici: li trovi e li aggiungi nella pagina Amici.</span>
+      </li>
+      <li>
+        <strong>Offri e chiedi</strong>
+        <span>Scegli le carte che dai e quelle che vuoi. Le copie che offri restano bloccate finché lo scambio è aperto.</span>
+      </li>
+      <li>
+        <strong>L'amico decide</strong>
+        <span>Se accetta, le carte passano subito nelle due collezioni; se rifiuta, le tue tornano libere.</span>
+      </li>
+    </ol>
+  );
+}
+
 // Avvisi su mazzi e ultime copie (POST /trades/preview, GET /trades/{tradeId}/deck-warnings)
 export function TradeWarnings({ warnings }) {
   const { deckWarnings, lastCopyWarnings } = warnings;

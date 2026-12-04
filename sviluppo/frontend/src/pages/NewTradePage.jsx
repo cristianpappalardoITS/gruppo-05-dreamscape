@@ -4,7 +4,7 @@ import HomeHeader from '../components/home/HomeHeader';
 import Card from '../components/Carta/Card';
 import CardGridItem from '../components/Collezione/CardGridItem';
 import { loadAllCards } from '../components/Collezione/loadAllCards.js';
-import { TradeWarnings } from '../components/Scambi/TradeParts.jsx';
+import { TradeSteps, TradeWarnings } from '../components/Scambi/TradeParts.jsx';
 import { hasWarnings } from '../components/Scambi/hasWarnings.js';
 import { compareEntries } from '../components/Collezione/cardOrder.js';
 import '../styles/home.css';
@@ -195,6 +195,9 @@ export default function NewTradePage() {
         )}
 
         {error && <p className="collection-message shop-error" role="alert">{error.message}</p>}
+
+        {/* Prima di scegliere l'amico la pagina spiega come funziona lo scambio */}
+        {friends && !friend && <TradeSteps />}
 
         {friend && (
           <>

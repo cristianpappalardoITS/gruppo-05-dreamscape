@@ -4,6 +4,7 @@ import HomeHeader from '../components/home/HomeHeader';
 import CardGridItem from '../components/Collezione/CardGridItem';
 import CardZoom from '../components/Carta/CardZoom';
 import { loadAllCards } from '../components/Collezione/loadAllCards.js';
+import { compareEntries } from '../components/Collezione/cardOrder.js';
 import { canAddCopy, deckProblems, rarityPlural } from '../components/Mazzi/deckRules.js';
 import '../styles/home.css';
 import '../components/Collezione/Collezione.css';
@@ -43,10 +44,10 @@ export default function DeckEditorPage() {
     ])
       .then(([rulesData, collectionItems, deck]) => {
         setRules(rulesData);
-        setCollection(collectionItems);
+        setCollection(collectionItems.sort(compareEntries));
         if (deck) {
           setName(deck.name);
-          setDeckEntries(deck.cards.map(({ card, quantity }) => ({ card, quantity })));
+          setDeckEntries(deck.cards.map(({ card, quantity }) => ({ card, quantity })).sort(compareEntries));
         }
       })
       .catch(setLoadError);
@@ -81,7 +82,7 @@ export default function DeckEditorPage() {
       if (existing) {
         return current.map((entry) => (entry.card.id === card.id ? { ...entry, quantity: entry.quantity + 1 } : entry));
       }
-      return [...current, { card, quantity: 1 }].sort((a, b) => a.card.code.localeCompare(b.card.code));
+      return [...current, { card, quantity: 1 }].sort(compareEntries);
     });
   };
 

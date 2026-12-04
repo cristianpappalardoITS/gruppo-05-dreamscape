@@ -4,6 +4,7 @@ import HomeHeader from '../components/home/HomeHeader';
 import Card from '../components/Carta/Card';
 import CardGridItem from '../components/Collezione/CardGridItem';
 import { loadAllCards } from '../components/Collezione/loadAllCards.js';
+import { compareEntries } from '../components/Collezione/cardOrder.js';
 import { TradeWarnings } from '../components/Scambi/TradeParts.jsx';
 import { hasWarnings } from '../components/Scambi/hasWarnings.js';
 import '../styles/home.css';
@@ -105,14 +106,14 @@ export default function NewTradePage() {
 
   useEffect(() => {
     api('/friends').then(setFriends).catch(setError);
-    loadAllCards('/me/cards').then(setMyCards).catch(setError);
+    loadAllCards('/me/cards').then((items) => setMyCards(items.sort(compareEntries))).catch(setError);
   }, []);
 
   useEffect(() => {
     if (!friendId) return undefined;
     let ignore = false;
     loadAllCards(`/users/${friendId}/cards`)
-      .then((items) => { if (!ignore) setFriendCards(items); })
+      .then((items) => { if (!ignore) setFriendCards(items.sort(compareEntries)); })
       .catch((err) => { if (!ignore) setError(err); });
     return () => {
       ignore = true;

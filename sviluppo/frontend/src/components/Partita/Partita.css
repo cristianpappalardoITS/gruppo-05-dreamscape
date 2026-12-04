@@ -142,35 +142,49 @@
   flex-direction: row-reverse;
 }
 
-/* Mazzo coperto: il retro delle carte con lo spessore del mazzo */
-/* Mazzo coperto: stessa sagoma delle carte in campo, il retro adattato a tutta la superficie.
-   Lo spessore del mazzo sono due bordi che salgono, centrati sopra la carta in cima */
+/* Mazzo coperto: il retro con le sue proporzioni (512 x 771, niente deformazione), alto come
+   un mazzo di carte del campo. Lo spessore sono uno o due retro più scuri sfalsati sotto */
 .arena-pile {
   position: relative;
-  width: var(--pile-w);
+  width: calc(var(--pile-w) * .925);
   flex: none;
-  aspect-ratio: 260 / 362;
+  aspect-ratio: 512 / 771;
 }
 
 .arena-pile img {
-  position: relative;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   display: block;
-  object-fit: fill;
-  border-radius: 6% / 4.3%;
+  border-radius: 5% / 3.3%;
+}
+
+.arena-pile__top {
   box-shadow:
-    0 -3px 0 #2c2547,
-    0 -6px 0 #1c1830,
+    0 0 0 1px rgba(195, 165, 240, .35),
+    0 0 18px rgba(150, 120, 220, .3),
     0 14px 30px rgba(0, 0, 0, .55);
 }
 
+.arena-pile__under {
+  transform: translate(3px, -3px);
+  filter: brightness(.55);
+  box-shadow: 0 0 0 1px rgba(195, 165, 240, .2);
+}
+
+.arena-pile__under--far {
+  transform: translate(6px, -6px);
+  filter: brightness(.35);
+}
+
+/* Mazzo finito: solo il contorno del posto vuoto */
 .arena-pile.is-empty {
   display: grid;
   place-items: center;
-  border: 1px dashed rgba(226, 210, 204, .4);
-  border-radius: 7% / 5%;
-  background: rgba(16, 19, 31, .6);
+  border: 1px dashed rgba(201, 149, 93, .55);
+  border-radius: 5% / 3.3%;
+  background: rgba(16, 19, 31, .25);
 }
 
 .arena-pile__empty {
@@ -288,14 +302,18 @@
   transition: width .5s ease;
 }
 
-/* Scarti: l'ultima carta girata di lato in un riquadro scuro */
+/* Scarti: le ultime carte appoggiate di lato sul tavolo, una sull'altra, ognuna un po' storta
+   (--tilt). Nessun riquadro: quando sono vuoti resta solo il contorno del posto */
 .arena-discard {
   position: relative;
   width: calc(var(--pile-w) * 1.392 + 24px);
   height: calc(var(--pile-w) + 24px);
-  border: 1px solid rgba(226, 210, 204, .2);
   border-radius: 12px;
-  background: rgba(16, 19, 31, .85);
+}
+
+.arena-discard.is-empty {
+  border: 1px dashed rgba(201, 149, 93, .55);
+  background: rgba(16, 19, 31, .25);
 }
 
 .arena-discard__card {
@@ -307,11 +325,26 @@
   border: 0;
   background: none;
   cursor: zoom-in;
-  transform: translate(-50%, -50%) rotate(90deg);
+  /* --depth: 0 per la carta in cima, 1 e 2 per quelle sotto, che spuntano un po' di lato */
+  transform:
+    translate(calc(-50% - var(--depth, 0) * 7px), calc(-50% + var(--depth, 0) * 3px))
+    rotate(calc(90deg + var(--tilt, 0deg)));
 }
 
 .arena-row--bottom .arena-discard__card {
-  transform: translate(-50%, -50%) rotate(-90deg);
+  transform:
+    translate(calc(-50% + var(--depth, 0) * 7px), calc(-50% - var(--depth, 0) * 3px))
+    rotate(calc(-90deg + var(--tilt, 0deg)));
+}
+
+/* Le carte sotto: più scure e ferme, si ingrandisce solo quella in cima */
+.arena-discard__card--under {
+  cursor: default;
+  filter: brightness(.55);
+}
+
+.arena-discard__card--under:hover .card {
+  transform: none;
 }
 
 .arena-discard__empty {
@@ -320,6 +353,8 @@
   place-items: center;
   color: var(--text-muted);
   font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
 }
 
 /* Carta in gioco: si preme per ingrandirla */

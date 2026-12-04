@@ -7,7 +7,7 @@ import { CARD_BACK_URL } from '../components/Carta/cardBack';
 import { takeMissionSnapshot } from '../components/Comuni/missionSnapshot.js';
 import FullscreenButton from '../components/SchermoIntero/FullscreenButton';
 import useFullscreen from '../components/SchermoIntero/useFullscreen';
-import { buildNames, combatCards, describeRound, discardTops, endReasonNames, sideNumbers, startFields } from '../components/Partita/matchLog.js';
+import { buildNames, combatCards, describeRound, discardPiles, endReasonNames, sideNumbers, startFields } from '../components/Partita/matchLog.js';
 import '../styles/home.css';
 import '../components/Collezione/Collezione.css';
 import '../components/Mazzi/Mazzi.css';
@@ -30,14 +30,25 @@ function FieldCard({ card, snapshot }) {
   );
 }
 
-// Mazzo coperto: il retro delle carte con le carte che restano
+// Mazzo coperto: il retro delle carte con le carte che restano. Sotto la carta in cima, uno o due
+// retro sfalsati fanno lo spessore del mazzo (finché ci sono abbastanza carte)
 function DeckPile({ count }) {
   return (
     <div className={`arena-pile${count === 0 ? ' is-empty' : ''}`}>
-      {count > 0 ? <img src={CARD_BACK_URL} alt="" /> : <span className="arena-pile__empty">Mazzo finito</span>}
+      {count > 2 && <img className="arena-pile__under arena-pile__under--far" src={CARD_BACK_URL} alt="" />}
+      {count > 1 && <img className="arena-pile__under" src={CARD_BACK_URL} alt="" />}
+      {count > 0 ? <img className="arena-pile__top" src={CARD_BACK_URL} alt="" /> : <span className="arena-pile__empty">Mazzo finito</span>}
       <span className="arena-pile__count">Mazzo {count}</span>
     </div>
   );
+}
+
+// Inclinazione fissa di una carta negli scarti, ricavata dal suo id: tra -9 e +9 gradi, sempre
+// la stessa per quella carta, così il mucchio sembra appoggiato a mano e non cambia tra un round e l'altro
+function discardTilt(cardId) {
+  let hash = 0;
+  for (const char of cardId) hash = (hash * 31 + char.charCodeAt(0)) % 997;
+  return (hash % 19) - 9;
 }
 
 // Nome e punti vita del giocatore, con la variazione del round
@@ -82,20 +93,34 @@ function Side({ position, name, state, startingLifePoints, cardId, card, snapsho
     </div>
   );
 
+  // Scarti: le ultime carte appoggiate di lato una sull'altra; si ingrandisce quella in cima
+  const top = discard[discard.length - 1];
   const discardSlot = (
     <div className="arena-slot arena-slot--discard">
-      <div className="arena-discard">
-        {discard.cardId ? (
+      <div className={`arena-discard${top ? '' : ' is-empty'}`}>
+        {discard.slice(0, -1).map((item, index, under) => (
+          <div
+            key={item.cardId}
+            className="arena-discard__card arena-discard__card--under"
+            style={{ '--tilt': `${discardTilt(item.cardId)}deg`, '--depth': under.length - index }}
+            aria-hidden="true"
+          >
+            <FieldCard card={item.card} snapshot={item.snapshot} />
+          </div>
+        ))}
+        {top ? (
           <button
             type="button"
+            key={top.cardId}
             className="arena-discard__card"
-            onClick={() => onZoom({ cardId: discard.cardId, from: position, label: `Scartata da ${name}` })}
-            aria-label={`Ultima carta negli scarti di ${name}: ${discard.snapshot?.name ?? 'carta'}. Ingrandisci`}
+            style={{ '--tilt': `${discardTilt(top.cardId)}deg` }}
+            onClick={() => onZoom({ cardId: top.cardId, from: position, label: `Scartata da ${name}` })}
+            aria-label={`Ultima carta negli scarti di ${name}: ${top.snapshot?.name ?? 'carta'}. Ingrandisci`}
           >
-            <FieldCard card={discard.card} snapshot={discard.snapshot} />
+            <FieldCard card={top.card} snapshot={top.snapshot} />
           </button>
         ) : (
-          <span className="arena-discard__empty">Nessuno scarto</span>
+          <span className="arena-discard__empty">Scarti</span>
         )}
       </div>
       <span className="arena-discard__count">Scarti {state.cardsInDiscard}</span>
@@ -214,7 +239,7 @@ export default function MatchPage({ matchId }) {
   const rounds = useMemo(() => match?.rounds ?? [], [match]);
   const names = useMemo(() => (match ? buildNames(match) : null), [match]);
   const fields = useMemo(() => startFields(rounds), [rounds]);
-  const discards = useMemo(() => discardTops(rounds), [rounds]);
+  const discards = useMemo(() => discardPiles(rounds), [rounds]);
   const lastIndex = rounds.length - 1;
 
   // Riproduzione automatica: un round dopo l'altro fino all'ultimo
@@ -299,7 +324,7 @@ export default function MatchPage({ matchId }) {
 
   const sideProps = (key, position) => {
     const side = key === 'challenger' ? 'CHALLENGER' : 'OPPONENT';
-    const discardId = discards[roundIndex]?.[side];
+    const discardIds = discards[roundIndex]?.[side] ?? [];
     return {
       position,
       name: match[key].username,
@@ -310,7 +335,7 @@ export default function MatchPage({ matchId }) {
       snapshot: names.cardData(fighters[side]),
       numbers: sideNumbers(round, side, fighters[side], previous ? previous[key].lifePoints : match.startingLifePoints, previous ? previous[key] : null),
       isWinner: isFinished && match.winnerId === match[key].id,
-      discard: { cardId: discardId, card: cardsById[discardId], snapshot: names.cardData(discardId) },
+      discard: discardIds.map((id) => ({ cardId: id, card: cardsById[id], snapshot: names.cardData(id) })),
       onZoom: setZoom,
     };
   };

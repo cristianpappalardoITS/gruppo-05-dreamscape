@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { api } from '../api.js';
 import HomeHeader from '../components/home/HomeHeader';
 import PackOpening from '../components/Benvenuto/PackOpening';
-import { isMuted, playOpen, playReveal, setMuted, unlock } from '../components/Benvenuto/slotSound.js';
+import { isMuted, playOpen, playReveal, setMuted, unlock } from '../components/Benvenuto/packSound.js';
 import { CARD_BACK_URL } from '../components/Carta/cardBack';
 import { BULK_COUNT, buyPacks, openingUrl, seriesFromLocation, seriesSummaryUrl } from '../components/Negozio/buyPacks.js';
 import FullscreenButton from '../components/SchermoIntero/FullscreenButton';

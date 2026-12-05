@@ -3,9 +3,68 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="initial-scale=1, width=device-width">
-  <!-- SEO: title e meta description ottimizzati per la home -->
+  
+  <!-- SEO: title e meta description ottimizzati -->
   <title>Dreamscape TCG: Gioco di Carte Collezionabili dei Sogni</title>
   <meta name="description" content="Scopri Dreamscape, il TCG online tra sogni, incubi e ricordi. Scegli la fazione, crea un mazzo da 20 carte e sfida altri Dreamweaver nell'arena.">
+  
+  <!-- OpenGraph e Twitter Card -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dreamscape TCG - Il gioco di carte dei sogni">
+  <meta property="og:description" content="Colleziona creature, scegli la tua fazione e sfida altri Dreamweaver nell'arena.">
+  <meta property="og:url" content="https://dreamscape-tcg.it/">
+  <meta property="og:image" content="https://dreamscape-tcg.it/assets/images/social/og-image.jpg">
+  <meta property="og:locale" content="it_IT">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dreamscape TCG">
+  <meta name="twitter:description" content="Un gioco di carte tra sogni, incubi e ricordi.">
+  <meta name="twitter:image" content="https://dreamscape-tcg.it/assets/images/social/og-image.jpg">
+  
+  <!-- Dati strutturati JSON-LD per la pagina, il sito e l'organizzazione -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://dreamscape-tcg.it/#organization",
+        "name": "Dreamscape TCG",
+        "url": "https://dreamscape-tcg.it/",
+        "logo": "https://dreamscape-tcg.it/assets/images/logo/dreamscape-logo-header.svg",
+        "email": "support@dreamscape-tcg.it",
+        "sameAs": [
+          "https://www.instagram.com/dreamscapeofficial2026/?hl=it"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://dreamscape-tcg.it/#website",
+        "name": "Dreamscape TCG",
+        "url": "https://dreamscape-tcg.it/",
+        "inLanguage": "it-IT",
+        "publisher": {
+          "@id": "https://dreamscape-tcg.it/#organization"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://dreamscape-tcg.it/#webpage",
+        "url": "https://dreamscape-tcg.it/",
+        "name": "Dreamscape TCG: Gioco di Carte Collezionabili dei Sogni",
+        "description": "Scopri Dreamscape, il TCG online tra sogni, incubi e ricordi. Scegli la fazione, crea un mazzo da 20 carte e sfida altri Dreamweaver nell'arena.",
+        "inLanguage": "it-IT",
+        "isPartOf": {
+          "@id": "https://dreamscape-tcg.it/#website"
+        }
+      }
+    ]
+  }
+  </script> 
+
+  <!-- URL canonico della home per evitare contenuti duplicati -->
+  <link rel="canonical" href="https://dreamscape-tcg.it/">
+  <!-- Favicon del sito -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/css/main.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&display=swap" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" />
@@ -19,7 +78,7 @@
 
       <!-- Logo -->
       <a class="logo-link" href="/" aria-label="Dreamscape, torna alla home">
-        <img class="logo" src="/assets/images/logo/dreamscape-logo-header.svg" alt="Logo di Dreamscape">
+        <img class="logo" src="/assets/images/logo/dreamscape-logo-header.svg" alt="Logo di Dreamscape" width="180" height="40">
       </a>
 
       <nav class="navbar" aria-label="Navigazione principale">
@@ -44,7 +103,7 @@
 
           <!-- Profile -->
           <a class="menu-link account-link" href="/login">
-            <img class="account-icon" src="/assets/images/icons/account.svg" alt="">
+            <img class="account-icon" src="/assets/images/icons/account.svg" alt="" width="20" height="20" aria-hidden="true">
             <span class="account-label">Accedi</span>
           </a>
 
@@ -56,15 +115,19 @@
   <main>
 
     <section class="hero" aria-labelledby="hero-title">
-      <!-- Alt descrittivo per accessibilità e indicizzazione immagini -->
-      <img class="hero-image" src="/assets/images/backgrounds/hero.webp" alt="Illustrazione di Dreamscape con le tre fazioni Nightmares, Memories e Dreams">
+      <img class="hero-image" 
+           src="/assets/images/backgrounds/hero.webp" 
+           alt="Illustrazione delle tre fazioni di Dreamscape: Dreams, Nightmares e Memories" 
+           width="1920" 
+           height="1080" 
+           fetchpriority="high">
 
       <div class="container hero-content">
-        <h1 id="hero-title" class="hero-title">Dreams & Nightmares</h1>
+        <h1 id="hero-title" class="hero-title">Dreamscape TCG: il gioco di carte tra sogni, incubi e ricordi</h1>
         <p class="hero-tagline">Ogni sogno nasconde qualcosa.</p>
-        <p class="body-text">Quando chiudi gli occhi, la giornata ti segue. Un desiderio prende il volo, una paura trova un volto, un ricordo apre una porta.</p>
-        <p class="body-text">Oltre quella porta c'è Dreamscape, un gioco di carte collezionabili online in cui ciò che ti porti nel sonno diventa una creatura.</p>
-        <p class="body-text">Colleziona le carte di Dreams, Nightmares e Memories. Scegline 20 per il tuo mazzo e scopri come se la cavano insieme contro un altro Dreamweaver.</p>
+        <p class="body-text">Quando chiudi gli occhi, la giornata ti segue. Un desiderio prende il volo, una paura trova un volto, un ricordo apre una porta.
+          Oltre quella porta c'è Dreamscape, un gioco di carte collezionabili online (<span lang="en">Trading Card Game</span>) in cui ciò che ti porti nel sonno diventa una creatura.
+          Colleziona le carte di <span lang="en">Dreams</span>, <span lang="en">Nightmares</span> e <span lang="en">Memories</span>. Scegline 20 per il tuo mazzo e scopri come se la cavano insieme contro un altro <span lang="en">Dreamweaver</span>.</p>
 
         <div class="button-group">
           <a class="button button-primary" href="/register">Entra nell'arena</a>
@@ -82,7 +145,7 @@
             <span class="step-number" aria-hidden="true">1</span>
             <div class="step-body">
               <h3 class="step-title">Scegli la tua prima fazione.</h3>
-              <p class="body-text">Alla registrazione ricevi 500 Dream Credits. Nella pagina Benvenuto scegli la fazione del tuo set iniziale e apri due pacchetti di benvenuto.</p>
+              <p class="body-text">Alla registrazione ricevi 500 <span lang="en">Dream Credits</span>. Nella pagina Benvenuto scegli la fazione del tuo set iniziale e apri due pacchetti di benvenuto.</p>
             </div>
           </li>
           <li class="step">
@@ -114,20 +177,20 @@
         <ul class="faction-list">
           <li class="faction faction-memories">
             <div class="faction-header">
-              <img class="faction-icon" src="/assets/images/icons/memories.svg" alt="">
-              <h3 class="faction-name">Memories</h3>
+              <img class="faction-icon" src="/assets/images/icons/memories.svg" alt="" width="32" height="32" loading="lazy" aria-hidden="true">
+              <h3 class="faction-name"><span lang="en">Memories</span></h3>
             </div>
           </li>
           <li class="faction faction-dreams">
             <div class="faction-header">
-              <img class="faction-icon" src="/assets/images/icons/dreams.svg" alt="">
-              <h3 class="faction-name">Dreams</h3>
+              <img class="faction-icon" src="/assets/images/icons/dreams.svg" alt="" width="32" height="32" loading="lazy" aria-hidden="true">
+              <h3 class="faction-name"><span lang="en">Dreams</span></h3>
             </div>
           </li>
           <li class="faction faction-nightmares">
             <div class="faction-header">
-              <img class="faction-icon" src="/assets/images/icons/nightmares.svg" alt="">
-              <h3 class="faction-name">Nightmares</h3>
+              <img class="faction-icon" src="/assets/images/icons/nightmares.svg" alt="" width="32" height="32" loading="lazy" aria-hidden="true">
+              <h3 class="faction-name"><span lang="en">Nightmares</span></h3>
             </div>
           </li>
         </ul>
@@ -144,19 +207,19 @@
 
         <ul class="rules-list">
           <li class="rule-tile">
-            <img class="rule-icon" src="/assets/images/icons/deck.svg" alt="">
+            <img class="rule-icon" src="/assets/images/icons/deck.svg" alt="" width="48" height="48" loading="lazy" aria-hidden="true">
             <strong class="rule-text">Mazzo da 20 carte</strong>
           </li>
           <li class="rule-tile">
-            <img class="rule-icon" src="/assets/images/icons/life.svg" alt="">
+            <img class="rule-icon" src="/assets/images/icons/life.svg" alt="" width="48" height="48" loading="lazy" aria-hidden="true">
             <strong class="rule-text">20 punti vita</strong>
           </li>
           <li class="rule-tile">
-            <img class="rule-icon" src="/assets/images/icons/auto-match.svg" alt="">
+            <img class="rule-icon" src="/assets/images/icons/auto-match.svg" alt="" width="48" height="48" loading="lazy" aria-hidden="true">
             <strong class="rule-text">Partita automatica</strong>
           </li>
           <li class="rule-tile">
-            <img class="rule-icon" src="/assets/images/icons/faction-bonus.svg" alt="">
+            <img class="rule-icon" src="/assets/images/icons/faction-bonus.svg" alt="" width="48" height="48" loading="lazy" aria-hidden="true">
             <strong class="rule-text">Vantaggi di fazione</strong>
           </li>
         </ul>
@@ -182,12 +245,12 @@
   <footer class="site-footer">
     <div class="container site-footer-inner">
       <a class="logo-link" href="/" aria-label="Dreamscape, torna alla home">
-        <img class="logo" src="/assets/images/logo/dreamscape-logo-footer.svg" alt="Logo di Dreamscape">
+        <img class="logo" src="/assets/images/logo/dreamscape-logo-footer.svg" alt="Logo di Dreamscape" width="160" height="36" loading="lazy">
       </a>
 
-      <p class="closing-tagline">Every dream has a dark side. Quale parte della tua mente scenderà in campo?</p>
+      <p class="closing-tagline"><span lang="en">Every dream has a dark side.</span> Quale parte della tua mente scenderà in campo?</p>
 
-      <!-- Pagine informative e legali, come nel footer del gioco -->
+      <!-- Pagine informative e legali -->
       <nav class="footer-links" aria-label="Link informativi e legali">
         <a href="/chi-siamo">Chi siamo</a>
         <a href="/faq">FAQ</a>
@@ -197,28 +260,16 @@
         <a href="/cookie">Cookie</a>
       </nav>
 
-      <ul class="social-list">
-        <li>
-            <!-- Link ufficiale Instagram di Dreamscape -->
-            <a class="social-link" href="https://www.instagram.com/dreamscapeofficial2026/?hl=it" target="_blank" rel="noreferrer" aria-label="Instagram di Dreamscape">
-            <i class="fa-brands fa-instagram social-icon" aria-hidden="true"></i>
-            </a>
-        </li>
-        <li>
-            <a class="social-link" href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook di Dreamscape">
-            <i class="fa-brands fa-facebook-f social-icon" aria-hidden="true"></i>
-            </a>
-        </li>
-        <li>
-            <a class="social-link" href="https://youtube.com" target="_blank" rel="noreferrer" aria-label="YouTube di Dreamscape">
-            <i class="fa-brands fa-youtube social-icon" aria-hidden="true"></i>
-            </a>
-        </li>
-      </ul>
-
-      <address class="contact">
-        Email: <a href="mailto:support@dreamscape-tcg.it">support@dreamscape-tcg.it</a>
-      </address>
+      <div>
+        <p class="contact"> Profilo Instagram: 
+          <a class="social-link" href="https://www.instagram.com/dreamscapeofficial2026/?hl=it" target="_blank" rel="noreferrer" aria-label="Instagram di Dreamscape (si apre in una nuova scheda)">
+            dreamscapeofficial2026
+          </a>
+        </p>
+        <address class="contact">
+          Email: <a href="mailto:support@dreamscape-tcg.it">support@dreamscape-tcg.it</a>
+        </address>
+      </div>
 
       <small class="copyright">© 2026 Dreamscape TCG. Tutti i diritti riservati.</small>
     </div>

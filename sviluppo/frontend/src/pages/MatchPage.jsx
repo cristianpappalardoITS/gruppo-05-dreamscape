@@ -5,12 +5,14 @@ import Card from '../components/Carta/Card';
 import CardZoom from '../components/Carta/CardZoom';
 import { CARD_BACK_URL } from '../components/Carta/cardBack';
 import { takeMissionSnapshot } from '../components/Comuni/missionSnapshot.js';
+import { duckMusic } from '../components/Comuni/music.js';
 import SoundIcon from '../components/Comuni/SoundIcon';
+import useMuted from '../components/Comuni/useMuted.js';
 import FullscreenButton from '../components/SchermoIntero/FullscreenButton';
 import useFullscreen from '../components/SchermoIntero/useFullscreen';
 import { buildNames, combatCards, describeRound, discardPiles, endReasonNames, sideNumbers, startFields } from '../components/Partita/matchLog.js';
 import {
-  isMuted, playAttack, playCardDraw, playDefeat, playDiscard, playEffect, playMatchStart, playPlayerDamage,
+  playAttack, playCardDraw, playDefeat, playDiscard, playEffect, playMatchStart, playPlayerDamage,
   playTie, playVictory, setMuted, unlock, unlockOnFirstGesture,
 } from '../components/Partita/matchSound.js';
 import '../styles/home.css';
@@ -299,7 +301,7 @@ export default function MatchPage({ matchId }) {
   const [error, setError] = useState(null);
   const [completedMissions, setCompletedMissions] = useState([]);
   const [missionCheckError, setMissionCheckError] = useState(null);
-  const [muted, setMutedState] = useState(isMuted);
+  const muted = useMuted();
   // Ultimo momento che ha già suonato ("round-momento"): ogni momento suona una volta sola
   const soundedRef = useRef(null);
   const fullscreen = useFullscreen();
@@ -384,7 +386,9 @@ export default function MatchPage({ matchId }) {
     } else if (step === 'discard') {
       playDiscard();
     } else if (step === 'done' && roundIndex === lastIndex && match) {
-      // Chi guarda e non ha vinto sente la sconfitta; chi non ha giocato sente la vittoria
+      // Chi guarda e non ha vinto sente la sconfitta; chi non ha giocato sente la vittoria.
+      // Sotto il tema la musica della battaglia si abbassa per qualche secondo
+      duckMusic(4);
       const playedByMe = me && (me.id === match.challenger.id || me.id === match.opponent.id);
       if (!match.winnerId) playTie();
       else if (playedByMe && match.winnerId !== me.id) playDefeat();
@@ -395,7 +399,6 @@ export default function MatchPage({ matchId }) {
   const toggleSound = () => {
     unlock();
     setMuted(!muted);
-    setMutedState(!muted);
   };
 
   // Riproduzione automatica: a round finito, dopo una pausa, il round dopo fino all'ultimo

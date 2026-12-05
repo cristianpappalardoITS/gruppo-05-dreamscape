@@ -2,11 +2,12 @@ import { useCallback, useEffect, useState } from 'react';
 import { api } from '../api.js';
 import HomeHeader from '../components/home/HomeHeader';
 import PackOpening from '../components/Benvenuto/PackOpening';
-import { isMuted, playOpen, playReveal, setMuted, unlock } from '../components/Benvenuto/packSound.js';
+import { playOpen, playReveal, setMuted, unlock } from '../components/Benvenuto/packSound.js';
 import { CARD_BACK_URL } from '../components/Carta/cardBack';
 import { BULK_COUNT, buyPacks, openingUrl, seriesFromLocation, seriesSummaryUrl } from '../components/Negozio/buyPacks.js';
 import FullscreenButton from '../components/SchermoIntero/FullscreenButton';
 import SoundIcon from '../components/Comuni/SoundIcon';
+import useMuted from '../components/Comuni/useMuted.js';
 import useFullscreen from '../components/SchermoIntero/useFullscreen';
 import '../styles/home.css';
 import '../components/Collezione/Collezione.css';
@@ -24,7 +25,7 @@ export default function PackOpeningPage({ openingId }) {
   const [pack, setPack] = useState(null);
   const [balance, setBalance] = useState(null);
   const [started, setStarted] = useState(false);
-  const [muted, setMutedState] = useState(isMuted);
+  const muted = useMuted();
   const fullscreen = useFullscreen();
 
   const series = seriesFromLocation();
@@ -79,7 +80,6 @@ export default function PackOpeningPage({ openingId }) {
   const toggleSound = () => {
     unlock();
     setMuted(!muted);
-    setMutedState(!muted);
   };
 
   let nextLabel = 'Torna al negozio';

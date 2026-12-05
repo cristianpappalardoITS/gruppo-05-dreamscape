@@ -1,10 +1,12 @@
 // Motore dei suoni del gioco, fatto con la Web Audio API (nessun file audio): un solo contesto audio,
 // un'uscita comune con un'eco morbida e i "mattoni" con cui sono fatti i suoni (campanello, accordo,
 // soffio, scintillio, colpo). Lo usano i suoni dell'apertura dei pacchetti e della partita.
-// Il muto vale per tutto il gioco e si ricorda nel browser; di base l'audio è spento.
+// Il muto vale per tutto il gioco (suoni e musiche) e si ricorda nel browser; di base l'audio è spento.
 // I browser fanno partire l'audio solo dopo un clic: per questo unlock() va chiamato da un clic.
 
 const MUTE_KEY = 'dreamscape-suono-muto';
+// Evento mandato a ogni cambio del muto: lo ascoltano i pulsanti del suono e le musiche
+const MUTE_EVENT = 'dreamscape-suono-muto';
 
 // Scala pentatonica di Do (in Hz): le note stanno sempre bene insieme
 export const NOTES = {
@@ -33,6 +35,11 @@ function audio() {
     context = new AudioContext();
   }
   return context;
+}
+
+// Contesto audio comune (lo usano anche le musiche, in Comuni/music.js)
+export function getAudioContext() {
+  return audio();
 }
 
 // Uscita comune: volume generale, un'eco morbida (riverbero) e un compressore che evita i picchi
@@ -88,6 +95,13 @@ export function setMuted(muted) {
   } catch {
     // Senza localStorage il muto vale solo per questa pagina
   }
+  window.dispatchEvent(new Event(MUTE_EVENT));
+}
+
+// Chiama onChange a ogni cambio del muto. Restituisce la funzione che toglie l'ascolto
+export function subscribeMuted(onChange) {
+  window.addEventListener(MUTE_EVENT, onChange);
+  return () => window.removeEventListener(MUTE_EVENT, onChange);
 }
 
 // Da chiamare dentro un clic: sblocca l'audio del browser

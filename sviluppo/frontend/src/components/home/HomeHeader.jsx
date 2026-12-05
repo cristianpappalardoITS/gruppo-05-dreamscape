@@ -3,6 +3,10 @@ import { api, isLoggedIn, logout } from "../../api.js";
 import { getCurrentUser, getRole } from "../../session.js";
 import AccountAvatar from "../AccountAvatar/AccountAvatar.jsx";
 import Button from "../Button/Button.jsx";
+import { startMusic } from "../Comuni/music.js";
+import { setMuted, unlock } from "../Comuni/soundEngine.js";
+import SoundIcon from "../Comuni/SoundIcon.jsx";
+import useMuted from "../Comuni/useMuted.js";
 import "../../styles/home.css";
 import "./Header-Footer.css";
 
@@ -56,6 +60,13 @@ export default function SiteHeader({ compact = false }) {
   const sessionUser = getCurrentUser();
   const [menuOpen, setMenuOpen] = useState(false);
   const [summary, setSummary] = useState(null);
+  const muted = useMuted();
+
+  // Musica del giocatore: quella della battaglia nella partita, quella del menu altrove
+  useEffect(() => {
+    if (role !== "PLAYER") return;
+    startMusic(currentPath().startsWith("/partite") ? "battaglia" : "menu");
+  }, [role]);
 
   useEffect(() => {
     let active = true;
@@ -174,6 +185,19 @@ export default function SiteHeader({ compact = false }) {
 
       {role === "PLAYER" && (
         <div className="home-header__icons">
+          <button
+            type="button"
+            className="site-header__sound"
+            aria-pressed={!muted}
+            aria-label={muted ? "Accendi musica e suoni" : "Spegni musica e suoni"}
+            title={muted ? "Accendi musica e suoni" : "Spegni musica e suoni"}
+            onClick={() => {
+              unlock();
+              setMuted(!muted);
+            }}
+          >
+            <SoundIcon muted={muted} />
+          </button>
           {displayCredits !== undefined && (
             <span
               className="site-header__credits"

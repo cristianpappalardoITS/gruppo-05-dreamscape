@@ -6,6 +6,64 @@
   <!-- SEO: title e meta description mirati a gameplay, lore e fazioni -->
   <title>Come Giocare a Dreamscape: Fazioni, Lore e Carte TCG</title>
   <meta name="description" content="Scopri come si gioca a Dreamscape, la storia oltre la Soglia e le tre fazioni Dreams, Nightmares e Memories. Costruisci il tuo mazzo e entra nell'arena.">
+
+  <!-- OpenGraph e Twitter Card -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Come Giocare a Dreamscape: Fazioni, Lore e Carte TCG">
+  <meta property="og:description" content="Scopri come si gioca a Dreamscape, la storia oltre la Soglia e le tre fazioni Dreams, Nightmares e Memories.">
+  <meta property="og:url" content="https://dreamscape-tcg.it/il-gioco">
+  <meta property="og:image" content="https://dreamscape-tcg.it/assets/images/social/og-image.jpg">
+  <meta property="og:locale" content="it_IT">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Come Giocare a Dreamscape: Fazioni, Lore e Carte TCG">
+  <meta name="twitter:description" content="Gameplay, lore oltre la Soglia e le tre fazioni di Dreamscape TCG.">
+  <meta name="twitter:image" content="https://dreamscape-tcg.it/assets/images/social/og-image.jpg">
+
+  <!-- Dati strutturati JSON-LD per la pagina, il sito e l'organizzazione -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://dreamscape-tcg.it/#organization",
+        "name": "Dreamscape TCG",
+        "url": "https://dreamscape-tcg.it/",
+        "logo": "https://dreamscape-tcg.it/assets/images/logo/dreamscape-logo-header.svg",
+        "email": "support@dreamscape-tcg.it",
+        "sameAs": [
+          "https://www.instagram.com/dreamscapeofficial2026/?hl=it"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://dreamscape-tcg.it/#website",
+        "name": "Dreamscape TCG",
+        "url": "https://dreamscape-tcg.it/",
+        "inLanguage": "it-IT",
+        "publisher": {
+          "@id": "https://dreamscape-tcg.it/#organization"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://dreamscape-tcg.it/il-gioco#webpage",
+        "url": "https://dreamscape-tcg.it/il-gioco",
+        "name": "Come Giocare a Dreamscape: Fazioni, Lore e Carte TCG",
+        "description": "Scopri come si gioca a Dreamscape, la storia oltre la Soglia e le tre fazioni Dreams, Nightmares e Memories. Costruisci il tuo mazzo e entra nell'arena.",
+        "inLanguage": "it-IT",
+        "isPartOf": {
+          "@id": "https://dreamscape-tcg.it/#website"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- URL canonico della pagina -->
+  <link rel="canonical" href="https://dreamscape-tcg.it/il-gioco">
+  <!-- Favicon del sito -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/css/main.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&display=swap" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" />
@@ -19,7 +77,7 @@
 
       <!-- Logo -->
       <a class="logo-link" href="/" aria-label="Dreamscape, torna alla home">
-        <img class="logo" src="/assets/images/logo/dreamscape-logo-header.svg" alt="Logo di Dreamscape">
+        <img class="logo" src="/assets/images/logo/dreamscape-logo-header.svg" alt="Logo di Dreamscape" width="180" height="40">
       </a>
 
       <nav class="navbar" aria-label="Navigazione principale">
@@ -44,7 +102,7 @@
 
           <!-- Profile -->
           <a class="menu-link account-link" href="/login">
-            <img class="account-icon" src="/assets/images/icons/account.svg" alt="">
+            <img class="account-icon" src="/assets/images/icons/account.svg" alt="" width="20" height="20" aria-hidden="true">
             <span class="account-label">Accedi</span>
           </a>
 
@@ -67,11 +125,11 @@
         <p class="game-text">La strategia sta nella scelta delle creature. All'inizio della partita il gioco mescola i mazzi, poi pesca e risolve gli scontri automaticamente. Puoi provare un mazzo in una partita rapida, sfidare un amico o giocare in classificata per il tuo punteggio.</p>
       </div>
 
-      <!-- Card: art and frame are images, the rest is text on top -->
+      <!-- Card -->
       <article class="game-card">
-        <!-- Layers con attributi alt descrittivi -->
-        <img class="game-card-art" src="/assets/images/characters/il-sogno-lucido.webp" alt="Illustrazione de Il Sogno Lucido, una Dreamweaver seduta tra le stelle">
-        <img class="game-card-frame" src="/cards/frames/cornice-dreams-leggendaria-v1.webp" alt="Cornice leggendaria della fazione Dreams con relativo simbolo">
+        <!-- Illustrazione principale della carta -->
+        <img class="game-card-art" src="/assets/images/characters/il-sogno-lucido.webp" alt="Illustrazione de Il Sogno Lucido, una Dreamweaver seduta tra le stelle" width="400" height="560" fetchpriority="high">
+        <img class="game-card-frame" src="/cards/frames/cornice-dreams-leggendaria-v1.webp" alt="" width="400" height="560">
 
         <!-- Name -->
         <h3 class="game-card-name">-</h3>
@@ -93,9 +151,9 @@
   <section id="soglia" class="game-threshold" aria-labelledby="threshold-title">
     <div class="container-wide">
       <h2 id="threshold-title" class="game-subtitle">Oltre la soglia</h2>
-      <p class="game-text">Ti è mai capitato di accorgerti che stavi sognando? I <strong>Dreamweaver</strong> imparano a riconoscere quell'istante. È lì che trovano la <strong>Soglia</strong>, un luogo tra veglia e sonno fatto di porte socchiuse e luce che filtra dalle finestre. Da qui partono le loro sfide.</p>
-      <p class="game-text">Nel Dreamscape restano le cose che le persone si portano a letto. Il pensiero di un messaggio rimasto senza risposta, il sollievo di tornare a casa, il ricordo di una stanza d'infanzia. Ogni traccia può depositarsi come un <strong>Frammento</strong>. Quando diventa abbastanza intenso, il Frammento prende forma e nasce una creatura.</p>
-      <p class="game-text">Le regioni del Dreamscape cambiano confini ogni notte. I Dreamweaver raccolgono le creature che vi incontrano e le legano nei loro mazzi. Ogni sfida sposta un poco la <strong>Trama</strong>, l'equilibrio fra desideri, paure e ricordi. Se la Trama cede, la paura tiene svegli, il desiderio allontana dalla realtà e il passato diventa un luogo da cui è difficile uscire.</p>
+      <p class="game-text">Ti è mai capitato di accorgerti che stavi sognando? I <strong lang="en">Dreamweaver</strong> imparano a riconoscere quell'istante. È lì che trovano la <strong>Soglia</strong>, un luogo tra veglia e sonno fatto di porte socchiuse e luce che filtra dalle finestre. Da qui partono le loro sfide.</p>
+      <p class="game-text">Nel <span lang="en">Dreamscape</span> restano le cose che le persone si portano a letto. Il pensiero di un messaggio rimasto senza risposta, il sollievo di tornare a casa, il ricordo di una stanza d'infanzia. Ogni traccia può depositarsi come un <strong>Frammento</strong>. Quando diventa abbastanza intenso, il Frammento prende forma e nasce una creatura.</p>
+      <p class="game-text">Le regioni del <span lang="en">Dreamscape</span> cambiano confini ogni notte. I <span lang="en">Dreamweaver</span> raccolgono le creature che vi incontrano e le legano nei loro mazzi. Ogni sfida sposta un poco la <strong>Trama</strong>, l'equilibrio fra desideri, paure e ricordi. Se la Trama cede, la paura tiene svegli, il desiderio allontana dalla realtà e il passato diventa un luogo da cui è difficile uscire.</p>
     </div>
   </section>
 
@@ -108,28 +166,28 @@
 
         <!-- Dreams -->
         <li class="faction-detail faction-detail-dreams">
-          <img class="faction-detail-icon" src="/assets/images/icons/dreams.svg" alt="">
+          <img class="faction-detail-icon" src="/assets/images/icons/dreams.svg" alt="" width="40" height="40" loading="lazy" aria-hidden="true">
           <div class="faction-detail-body">
-            <h3 class="faction-detail-title">Dreams · Le Alture Chiare</h3>
-            <p class="game-text">I giardini galleggiano sopra le nuvole e, tra le città sospese, i fari indicano ancora la via di casa. Qui prendono forma desideri e possibilità. A rappresentare Dreams è Il Sogno Lucido, il Lord della fazione.</p>
+            <h3 class="faction-detail-title"><span lang="en">Dreams</span> · Le Alture Chiare</h3>
+            <p class="game-text">I giardini galleggiano sopra le nuvole e, tra le città sospese, i fari indicano ancora la via di casa. Qui prendono forma desideri e possibilità. A rappresentare <span lang="en">Dreams</span> è Il Sogno Lucido, il Lord della fazione.</p>
           </div>
         </li>
 
         <!-- Nightmares -->
         <li class="faction-detail faction-detail-nightmares">
-          <img class="faction-detail-icon" src="/assets/images/icons/nightmares.svg" alt="">
+          <img class="faction-detail-icon" src="/assets/images/icons/nightmares.svg" alt="" width="40" height="40" loading="lazy" aria-hidden="true">
           <div class="faction-detail-body">
-            <h3 class="faction-detail-title">Nightmares · Il Sottosonno</h3>
-            <p class="game-text">Le stanze perdono le porte, le scale scendono nel buio e il pavimento può sparire sotto i piedi. Qui prendono corpo paure familiari, come perdere il controllo o ritrovarsi davanti a qualcosa che si teme di riconoscere. Il Lord di Nightmares è L'Uomo Senza Volto.</p>
+            <h3 class="faction-detail-title"><span lang="en">Nightmares</span> · Il Sottosonno</h3>
+            <p class="game-text">Le stanze perdono le porte, le scale scendono nel buio e il pavimento può sparire sotto i piedi. Qui prendono corpo paure familiari, come perdere il controllo o ritrovarsi davanti a qualcosa che si teme di riconoscere. Il Lord di <span lang="en">Nightmares</span> è L'Uomo Senza Volto.</p>
           </div>
         </li>
 
         <!-- Memories -->
         <li class="faction-detail faction-detail-memories">
-          <img class="faction-detail-icon" src="/assets/images/icons/memories.svg" alt="">
+          <img class="faction-detail-icon" src="/assets/images/icons/memories.svg" alt="" width="40" height="40" loading="lazy" aria-hidden="true">
           <div class="faction-detail-body">
-            <h3 class="faction-detail-title">Memories · L'Archivio Ambrato</h3>
-            <p class="game-text">Negli orologi fermi è sempre la stessa ora. Tra fotografie e aule vuote, un dettaglio basta a riportare in superficie qualcosa che sembrava perduto. A custodire questi luoghi è La Custode del Tempo Fermo, la Lord di Memories.</p>
+            <h3 class="faction-detail-title"><span lang="en">Memories</span> · L'Archivio Ambrato</h3>
+            <p class="game-text">Negli orologi fermi è sempre la stessa ora. Tra fotografie e aule vuote, un dettaglio basta a riportare in superficie qualcosa che sembrava perduto. A custodire questi luoghi è La Custode del Tempo Fermo, la Lord di <span lang="en">Memories</span>.</p>
           </div>
         </li>
 
@@ -147,12 +205,12 @@
   <footer class="site-footer">
     <div class="container site-footer-inner">
       <a class="logo-link" href="/" aria-label="Dreamscape, torna alla home">
-        <img class="logo" src="/assets/images/logo/dreamscape-logo-footer.svg" alt="Logo di Dreamscape">
+        <img class="logo" src="/assets/images/logo/dreamscape-logo-footer.svg" alt="Logo di Dreamscape" width="160" height="36" loading="lazy">
       </a>
 
-      <p class="closing-tagline">Every dream has a dark side. Quale parte della tua mente scenderà in campo?</p>
+      <p class="closing-tagline"><span lang="en">Every dream has a dark side.</span> Quale parte della tua mente scenderà in campo?</p>
 
-      <!-- Pagine informative e legali, come nel footer del gioco -->
+      <!-- Pagine informative e legali -->
       <nav class="footer-links" aria-label="Link informativi e legali">
         <a href="/chi-siamo">Chi siamo</a>
         <a href="/faq">FAQ</a>
@@ -163,29 +221,16 @@
       </nav>
 
       <!-- Social links -->
-      <ul class="social-list">
-        <li>
-            <!-- Link ufficiale Instagram di Dreamscape -->
-            <a class="social-link" href="https://www.instagram.com/dreamscapeofficial2026/?hl=it" target="_blank" rel="noreferrer" aria-label="Instagram di Dreamscape">
-            <i class="fa-brands fa-instagram social-icon" aria-hidden="true"></i>
-            </a>
-        </li>
-        <li>
-            <a class="social-link" href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook di Dreamscape">
-            <i class="fa-brands fa-facebook-f social-icon" aria-hidden="true"></i>
-            </a>
-        </li>
-        <li>
-            <a class="social-link" href="https://youtube.com" target="_blank" rel="noreferrer" aria-label="YouTube di Dreamscape">
-            <i class="fa-brands fa-youtube social-icon" aria-hidden="true"></i>
-            </a>
-        </li>
-      </ul>
-
-      <!-- Contact and copyright -->
-      <address class="contact">
-        Email: <a href="mailto:support@dreamscape-tcg.it">support@dreamscape-tcg.it</a>
-      </address>
+      <div>
+        <p class="contact"> Profilo Instagram:
+          <a class="social-link" href="https://www.instagram.com/dreamscapeofficial2026/?hl=it" target="_blank" rel="noreferrer" aria-label="Instagram di Dreamscape (si apre in una nuova scheda)">
+            dreamscapeofficial2026
+          </a>
+        </p>
+        <address class="contact">
+          Email: <a href="mailto:support@dreamscape-tcg.it">support@dreamscape-tcg.it</a>
+        </address>
+      </div>
 
       <small class="copyright">© 2026 Dreamscape TCG. Tutti i diritti riservati.</small>
     </div>

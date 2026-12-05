@@ -5,9 +5,14 @@ import Card from '../components/Carta/Card';
 import CardZoom from '../components/Carta/CardZoom';
 import { CARD_BACK_URL } from '../components/Carta/cardBack';
 import { takeMissionSnapshot } from '../components/Comuni/missionSnapshot.js';
+import SoundIcon from '../components/Comuni/SoundIcon';
 import FullscreenButton from '../components/SchermoIntero/FullscreenButton';
 import useFullscreen from '../components/SchermoIntero/useFullscreen';
 import { buildNames, combatCards, describeRound, discardPiles, endReasonNames, sideNumbers, startFields } from '../components/Partita/matchLog.js';
+import {
+  isMuted, playAttack, playCardDraw, playDefeat, playDiscard, playEffect, playMatchStart, playPlayerDamage,
+  playTie, playVictory, setMuted, unlock, unlockOnFirstGesture,
+} from '../components/Partita/matchSound.js';
 import '../styles/home.css';
 import '../components/Collezione/Collezione.css';
 import '../components/Mazzi/Mazzi.css';
@@ -294,6 +299,9 @@ export default function MatchPage({ matchId }) {
   const [error, setError] = useState(null);
   const [completedMissions, setCompletedMissions] = useState([]);
   const [missionCheckError, setMissionCheckError] = useState(null);
+  const [muted, setMutedState] = useState(isMuted);
+  // Ultimo momento che ha già suonato ("round-momento"): ogni momento suona una volta sola
+  const soundedRef = useRef(null);
   const fullscreen = useFullscreen();
 
   useEffect(() => {
@@ -350,6 +358,45 @@ export default function MatchPage({ matchId }) {
     const timer = setTimeout(() => setStep(next), step === 'draw' && !drew ? 0 : ROUND_STEPS[step]);
     return () => clearTimeout(timer);
   }, [step, roundIndex, rounds]);
+
+  // L'audio si sblocca al primo clic o tasto sulla pagina (la partita parte da sola, senza clic)
+  useEffect(() => unlockOnFirstGesture(), []);
+
+  // Suoni dei momenti del round: pescata, scontro (attacco, effetti, punti vita persi), scarti e,
+  // all'ultimo round finito, il tema della vittoria, della sconfitta o del pareggio
+  useEffect(() => {
+    const round = rounds[roundIndex];
+    const key = `${roundIndex}-${step}`;
+    if (!round || soundedRef.current === key) return;
+    soundedRef.current = key;
+    const has = (type) => round.events.some((event) => event.type === type);
+
+    if (step === 'draw') {
+      if (roundIndex === 0) playMatchStart();
+      if (has('CARD_PLAYED')) playCardDraw();
+    } else if (step === 'combat') {
+      if (has('EFFECT')) playEffect();
+      if (has('ATTACK')) playAttack();
+      const damage = round.events
+        .filter((event) => event.type === 'PLAYER_DAMAGE')
+        .reduce((total, event) => total + (event.amount ?? 0), 0);
+      if (damage > 0) playPlayerDamage(damage, 0.35);
+    } else if (step === 'discard') {
+      playDiscard();
+    } else if (step === 'done' && roundIndex === lastIndex && match) {
+      // Chi guarda e non ha vinto sente la sconfitta; chi non ha giocato sente la vittoria
+      const playedByMe = me && (me.id === match.challenger.id || me.id === match.opponent.id);
+      if (!match.winnerId) playTie();
+      else if (playedByMe && match.winnerId !== me.id) playDefeat();
+      else playVictory();
+    }
+  }, [step, roundIndex, rounds, lastIndex, match, me]);
+
+  const toggleSound = () => {
+    unlock();
+    setMuted(!muted);
+    setMutedState(!muted);
+  };
 
   // Riproduzione automatica: a round finito, dopo una pausa, il round dopo fino all'ultimo
   useEffect(() => {
@@ -472,6 +519,16 @@ export default function MatchPage({ matchId }) {
             aria-labelledby="match-title"
           >
             <div className="arena-corner">
+              <button
+                type="button"
+                className="match-sound-toggle"
+                onClick={toggleSound}
+                aria-pressed={!muted}
+                aria-label={muted ? 'Attiva il suono' : 'Togli il suono'}
+                title={muted ? 'Attiva il suono' : 'Togli il suono'}
+              >
+                <SoundIcon muted={muted} />
+              </button>
               <button
                 type="button"
                 className={`match-log-toggle${logOpen ? ' is-active' : ''}`}

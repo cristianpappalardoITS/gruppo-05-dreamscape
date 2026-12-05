@@ -6,6 +6,64 @@
   <!-- SEO: title e meta description dedicati alle domande frequenti -->
   <title>FAQ Dreamscape: Domande Frequenti su Account e Carte</title>
   <meta name="description" content="Risposte alle domande frequenti su Dreamscape: account, set iniziale da 20 carte, Dream Pack, Dream Credits, partite classificate, leghe e scambi.">
+
+  <!-- OpenGraph e Twitter Card -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FAQ Dreamscape: Domande Frequenti su Account e Carte">
+  <meta property="og:description" content="Risposte alle domande frequenti su Dreamscape: account, set iniziale da 20 carte, Dream Pack, Dream Credits, partite classificate, leghe e scambi.">
+  <meta property="og:url" content="https://dreamscape-tcg.it/faq">
+  <meta property="og:image" content="https://dreamscape-tcg.it/assets/images/social/og-image.jpg">
+  <meta property="og:locale" content="it_IT">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FAQ Dreamscape: Domande Frequenti su Account e Carte">
+  <meta name="twitter:description" content="Domande frequenti su account, set iniziale, pacchetti, crediti, partite classificate e scambi di Dreamscape TCG.">
+  <meta name="twitter:image" content="https://dreamscape-tcg.it/assets/images/social/og-image.jpg">
+
+  <!-- Dati strutturati JSON-LD per identificare l'organizzazione e il sito -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://dreamscape-tcg.it/#organization",
+        "name": "Dreamscape TCG",
+        "url": "https://dreamscape-tcg.it/",
+        "logo": "https://dreamscape-tcg.it/assets/images/logo/dreamscape-logo-header.svg",
+        "email": "support@dreamscape-tcg.it",
+        "sameAs": [
+          "https://www.instagram.com/dreamscapeofficial2026/?hl=it"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://dreamscape-tcg.it/#website",
+        "name": "Dreamscape TCG",
+        "url": "https://dreamscape-tcg.it/",
+        "inLanguage": "it-IT",
+        "publisher": {
+          "@id": "https://dreamscape-tcg.it/#organization"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://dreamscape-tcg.it/faq#webpage",
+        "url": "https://dreamscape-tcg.it/faq",
+        "name": "FAQ Dreamscape: Domande Frequenti su Account e Carte",
+        "description": "Risposte alle domande frequenti su Dreamscape: account, set iniziale da 20 carte, Dream Pack, Dream Credits, partite classificate, leghe e scambi.",
+        "inLanguage": "it-IT",
+        "isPartOf": {
+          "@id": "https://dreamscape-tcg.it/#website"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- URL canonico della pagina per evitare contenuti duplicati -->
+  <link rel="canonical" href="https://dreamscape-tcg.it/faq">
+  <!-- Favicon del sito -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/css/main.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&display=swap" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" />
@@ -19,7 +77,7 @@
 
       <!-- Logo -->
       <a class="logo-link" href="/" aria-label="Dreamscape, torna alla home">
-        <img class="logo" src="/assets/images/logo/dreamscape-logo-header.svg" alt="Logo di Dreamscape">
+        <img class="logo" src="/assets/images/logo/dreamscape-logo-header.svg" alt="Logo di Dreamscape" width="180" height="40">
       </a>
 
       <nav class="navbar" aria-label="Navigazione principale">
@@ -44,7 +102,7 @@
 
           <!-- Profile -->
           <a class="menu-link account-link" href="/login">
-            <img class="account-icon" src="/assets/images/icons/account.svg" alt="">
+            <img class="account-icon" src="/assets/images/icons/account.svg" alt="" width="20" height="20" aria-hidden="true">
             <span class="account-label">Accedi</span>
           </a>
 
@@ -72,7 +130,7 @@
             </summary>
             <div class="faq-answer">
               <p>
-                Alla registrazione ricevi 500 Dream Credits.
+                Alla registrazione ricevi 500 <span lang="en">Dream Credits</span>.
                 Nella pagina Benvenuto scegli una <a href="/il-gioco#fazione">fazione</a> e ricevi,
                 una sola volta, 20 carte di quella fazione (14 Comuni e 6 Rare) e due
                 <a href="/il-gioco#fazione">pacchetti</a> di benvenuto che possono contenere carte
@@ -120,11 +178,11 @@
           <!-- Question 1 (with table) -->
           <details class="faq-item" id="cosa-contiene-dream-pack" name="faq-carte">
             <summary class="faq-question">
-              <h3 class="faq-question-title">Cosa contiene un Dream Pack?</h3>
+              <h3 class="faq-question-title">Cosa contiene un <span lang="en">Dream Pack</span>?</h3>
             </summary>
             <div class="faq-answer">
               <p>
-                Il <a href="/glossario">Dream Pack</a> costa 500 Dream Credits e si apre
+                Il <a href="/glossario"><span lang="en">Dream Pack</span></a> costa 500 <span lang="en">Dream Credits</span> e si apre
                 subito. Contiene cinque carte. Tre sono Comuni, una è Rara e la quinta viene estratta con
                 queste probabilità.
               </p>
@@ -143,14 +201,14 @@
                     <tr><th scope="row">Rara</th><td>70%</td></tr>
                     <tr><th scope="row">Epica</th><td>25%</td></tr>
                     <tr><th scope="row">Leggendaria</th><td>4%</td></tr>
-                    <tr><th scope="row">Leggendaria full art</th><td>1%</td></tr>
+                    <tr><th scope="row">Leggendaria <span lang="en">full art</span></th><td>1%</td></tr>
                   </tbody>
                 </table>
               </div>
 
               <p class="faq-note">
-                Il Dream Pack ha una sola immagine di copertina; nel negozio sono disponibili sei pacchetti:
-                Nap, Dream, Lucid, Faceless, Still Time e REM. Consulta il <a href="/glossario">Glossario</a> per
+                Il <span lang="en">Dream Pack</span> ha una sola immagine di copertina; nel negozio sono disponibili sei pacchetti:
+                <span lang="en">Nap</span>, <span lang="en">Dream</span>, <span lang="en">Lucid</span>, <span lang="en">Faceless</span>, <span lang="en">Still Time</span> e REM. Consulta il <a href="/glossario">Glossario</a> per
                 approfondire termini e meccaniche.
               </p>
             </div>
@@ -159,11 +217,11 @@
           <!-- Question 2 -->
           <details class="faq-item" id="full-art-piu-forte" name="faq-carte">
             <summary class="faq-question">
-              <h3 class="faq-question-title">Una carta full art è più forte?</h3>
+              <h3 class="faq-question-title">Una carta <span lang="en">full art</span> è più forte?</h3>
             </summary>
             <div class="faq-answer">
               <p>
-                La <a href="/glossario#full-art">full art</a> è una variante illustrata della
+                La <a href="/glossario#full-art"><span lang="en">full art</span></a> è una variante illustrata della
                 stessa carta. Usa gli stessi valori e lo stesso effetto e conta come una copia della stessa
                 carta nel mazzo.
               </p>
@@ -173,7 +231,7 @@
           <!-- Question 3 -->
           <details class="faq-item" id="come-guadagno-dream-credits" name="faq-carte">
             <summary class="faq-question">
-              <h3 class="faq-question-title">Come guadagno Dream Credits?</h3>
+              <h3 class="faq-question-title">Come guadagno <span lang="en">Dream Credits</span>?</h3>
             </summary>
             <div class="faq-answer">
               <p>
@@ -185,7 +243,7 @@
                 <a href="/regolamento#match-types">lega</a> per la prima volta può assegnare il relativo premio.
               </p>
               <p>
-                Il giorno si rinnova a mezzanotte, ora italiana. La settimana inizia il lunedì. I Dream Credits
+                Il giorno si rinnova a mezzanotte, ora italiana. La settimana inizia il lunedì. I <span lang="en">Dream Credits</span>
                 sono crediti virtuali che guadagni nel gioco e usi per acquistare pacchetti.
               </p>
             </div>
@@ -203,13 +261,13 @@
           <!-- Question 1 -->
           <details class="faq-item" id="devo-essere-online" name="faq-partite">
             <summary class="faq-question">
-              <h3 class="faq-question-title">Devo essere online perché qualcuno giochi contro di me?</h3>
+              <h3 class="faq-question-title">Devo essere <span lang="en">online</span> perché qualcuno giochi contro di me?</h3>
             </summary>
             <div class="faq-answer">
               <p>
                 Quando il gioco ti abbina come avversario, usa il
                 <a href="/regolamento#build-deck">mazzo classificato</a> valido che hai scelto
-                in Mazzi. Puoi essere offline. Per una <a href="/regolamento#match-types">sfida diretta</a>
+                in Mazzi. Puoi essere <span lang="en">offline</span>. Per una <a href="/regolamento#match-types">sfida diretta</a>
                 tra amici, l'invito deve essere accettato.
               </p>
             </div>
@@ -224,8 +282,8 @@
               <p>
                 Sì. Una <a href="/regolamento#match-types">sfida diretta</a> tra amici segue le regole
                 della <a href="/regolamento#match-types">partita rapida</a>. Il tuo
-                <a href="/regolamento#match-types">rank</a> resta invariato e la vittoria non assegna Dream
-                Credits. Può esserci una sola sfida in attesa tra voi due.
+                <a href="/regolamento#match-types"><span lang="en">rank</span></a> resta invariato e la vittoria non assegna <span lang="en">Dream
+                Credits</span>. Può esserci una sola sfida in attesa tra voi due.
               </p>
             </div>
           </details>
@@ -268,12 +326,12 @@
   <footer class="site-footer">
     <div class="container site-footer-inner">
       <a class="logo-link" href="/" aria-label="Dreamscape, torna alla home">
-        <img class="logo" src="/assets/images/logo/dreamscape-logo-footer.svg" alt="Logo di Dreamscape">
+        <img class="logo" src="/assets/images/logo/dreamscape-logo-footer.svg" alt="Logo di Dreamscape" width="160" height="36" loading="lazy">
       </a>
 
-      <p class="closing-tagline">Every dream has a dark side. Quale parte della tua mente scenderà in campo?</p>
+      <p class="closing-tagline"><span lang="en">Every dream has a dark side.</span> Quale parte della tua mente scenderà in campo?</p>
 
-      <!-- Pagine informative e legali, come nel footer del gioco -->
+      <!-- Pagine informative e legali -->
       <nav class="footer-links" aria-label="Link informativi e legali">
         <a href="/chi-siamo">Chi siamo</a>
         <a href="/faq">FAQ</a>
@@ -283,28 +341,16 @@
         <a href="/cookie">Cookie</a>
       </nav>
 
-      <ul class="social-list">
-        <li>
-            <!-- Link ufficiale Instagram di Dreamscape -->
-            <a class="social-link" href="https://www.instagram.com/dreamscapeofficial2026/?hl=it" target="_blank" rel="noreferrer" aria-label="Instagram di Dreamscape">
-            <i class="fa-brands fa-instagram social-icon" aria-hidden="true"></i>
-            </a>
-        </li>
-        <li>
-            <a class="social-link" href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook di Dreamscape">
-            <i class="fa-brands fa-facebook-f social-icon" aria-hidden="true"></i>
-            </a>
-        </li>
-        <li>
-            <a class="social-link" href="https://youtube.com" target="_blank" rel="noreferrer" aria-label="YouTube di Dreamscape">
-            <i class="fa-brands fa-youtube social-icon" aria-hidden="true"></i>
-            </a>
-        </li>
-      </ul>
-
-      <address class="contact">
-        Email: <a href="mailto:support@dreamscape-tcg.it">support@dreamscape-tcg.it</a>
-      </address>
+      <div>
+        <p class="contact"> Profilo Instagram:
+          <a class="social-link" href="https://www.instagram.com/dreamscapeofficial2026/?hl=it" target="_blank" rel="noreferrer" aria-label="Instagram di Dreamscape (si apre in una nuova scheda)">
+            dreamscapeofficial2026
+          </a>
+        </p>
+        <address class="contact">
+          Email: <a href="mailto:support@dreamscape-tcg.it">support@dreamscape-tcg.it</a>
+        </address>
+      </div>
 
       <small class="copyright">© 2026 Dreamscape TCG. Tutti i diritti riservati.</small>
     </div>

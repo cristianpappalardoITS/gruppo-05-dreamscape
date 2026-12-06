@@ -35,6 +35,33 @@
   white-space: nowrap;
 }
 
+/* Pulsante della musica e dei suoni, accanto ai crediti */
+.site-header__sound {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--input-border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.site-header__sound svg {
+  width: 18px;
+  height: 18px;
+}
+
+.site-header__sound:hover,
+.site-header__sound:focus-visible,
+.site-header__sound[aria-pressed="true"] {
+  border-color: var(--gold-primary);
+  color: var(--gold-primary);
+}
+
 .site-header__burger {
   order: 3;
   display: inline-flex;

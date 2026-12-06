@@ -776,6 +776,32 @@
   color: var(--gold-hover);
 }
 
+/* Pulsante del suono: tondo come quello dello schermo intero */
+.match-sound-toggle {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(226, 210, 204, .35);
+  border-radius: 50%;
+  background: rgba(16, 19, 31, .78);
+  color: var(--text-light);
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+
+.match-sound-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+.match-sound-toggle:hover,
+.match-sound-toggle:focus-visible,
+.match-sound-toggle[aria-pressed="true"] {
+  border-color: var(--gold-primary);
+  color: var(--gold-hover);
+}
+
 .arena-center h1 span {
   color: var(--text-muted);
   font-family: var(--font-editorial);
@@ -1127,7 +1153,8 @@
     display: none;
   }
 
-  .match-log-toggle {
+  .match-log-toggle,
+  .match-sound-toggle {
     width: 38px;
     height: 38px;
     padding: 0;

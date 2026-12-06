@@ -6,6 +6,64 @@
   <!-- SEO: title e meta description dedicati al team e al progetto -->
   <title>Chi Siamo — Il Team Dietro Dreamscape TCG</title>
   <meta name="description" content="Conosci il team di dieci persone dietro Dreamscape: sviluppatori software, web e mobile developer e digital strategist che hanno creato il gioco.">
+
+  <!-- OpenGraph e Twitter Card -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Chi Siamo — Il Team Dietro Dreamscape TCG">
+  <meta property="og:description" content="Conosci il team di dieci persone dietro Dreamscape: sviluppatori software, web e mobile developer e digital strategist che hanno creato il gioco.">
+  <meta property="og:url" content="https://dreamscape-tcg.it/chi-siamo">
+  <meta property="og:image" content="https://dreamscape-tcg.it/assets/images/social/og-image.jpg">
+  <meta property="og:locale" content="it_IT">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Chi Siamo — Il Team Dietro Dreamscape TCG">
+  <meta name="twitter:description" content="Il team di dieci persone dietro Dreamscape TCG tra sviluppo software, web e mobile e strategia digitale.">
+  <meta name="twitter:image" content="https://dreamscape-tcg.it/assets/images/social/og-image.jpg">
+
+  <!-- Dati strutturati JSON-LD per identificare l'organizzazione e il sito -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://dreamscape-tcg.it/#organization",
+        "name": "Dreamscape TCG",
+        "url": "https://dreamscape-tcg.it/",
+        "logo": "https://dreamscape-tcg.it/assets/images/logo/dreamscape-logo-header.svg",
+        "email": "support@dreamscape-tcg.it",
+        "sameAs": [
+          "https://www.instagram.com/dreamscapeofficial2026/?hl=it"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://dreamscape-tcg.it/#website",
+        "name": "Dreamscape TCG",
+        "url": "https://dreamscape-tcg.it/",
+        "inLanguage": "it-IT",
+        "publisher": {
+          "@id": "https://dreamscape-tcg.it/#organization"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://dreamscape-tcg.it/chi-siamo#webpage",
+        "url": "https://dreamscape-tcg.it/chi-siamo",
+        "name": "Chi Siamo — Il Team Dietro Dreamscape TCG",
+        "description": "Conosci il team di dieci persone dietro Dreamscape: sviluppatori software, web e mobile developer e digital strategist che hanno creato il gioco.",
+        "inLanguage": "it-IT",
+        "isPartOf": {
+          "@id": "https://dreamscape-tcg.it/#website"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- URL canonico della pagina per evitare contenuti duplicati -->
+  <link rel="canonical" href="https://dreamscape-tcg.it/chi-siamo">
+  <!-- Favicon del sito -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/css/main.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&display=swap" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" />
@@ -19,7 +77,7 @@
 
       <!-- Logo -->
       <a class="logo-link" href="/" aria-label="Dreamscape, torna alla home">
-        <img class="logo" src="/assets/images/logo/dreamscape-logo-header.svg" alt="Logo di Dreamscape">
+        <img class="logo" src="/assets/images/logo/dreamscape-logo-header.svg" alt="Logo di Dreamscape" width="180" height="40">
       </a>
 
       <nav class="navbar" aria-label="Navigazione principale">
@@ -44,7 +102,7 @@
 
           <!-- Profile -->
           <a class="menu-link account-link" href="/login">
-            <img class="account-icon" src="/assets/images/icons/account.svg" alt="">
+            <img class="account-icon" src="/assets/images/icons/account.svg" alt="" width="20" height="20" aria-hidden="true">
             <span class="account-label">Accedi</span>
           </a>
 
@@ -65,9 +123,9 @@
       <!-- Project description -->
       <section class="about-intro" aria-labelledby="about-intro-title">
         <h2 id="about-intro-title" class="visually-hidden">Il progetto</h2>
-        <p class="about-text">Dreamscape nasce dall'idea di un team di dieci persone unite dalla passione per la creatività, l'innovazione e il mondo digitale.</p>
+        <p class="about-text"><span lang="en">Dreamscape</span> nasce dall'idea di un team di dieci persone unite dalla passione per la creatività, l'innovazione e il mondo digitale.</p>
         <p class="about-text">Siamo un gruppo con sensibilità, idee e prospettive diverse, che ha scelto di mettere in comune le proprie competenze per dare vita a un progetto originale. Crediamo nel valore della collaborazione, nella contaminazione tra creatività e tecnologia e nella capacità delle idee di trasformarsi in esperienze concrete.</p>
-        <p class="about-text">Dietro Dreamscape c'è un percorso fatto di confronto, sperimentazione e progettazione. Ogni contributo ha aggiunto un tassello alla costruzione di un'identità condivisa, dando forma a un universo in cui immaginazione e realtà si incontrano.</p>
+        <p class="about-text">Dietro <span lang="en">Dreamscape</span> c'è un percorso fatto di confronto, sperimentazione e progettazione. Ogni contributo ha aggiunto un tassello alla costruzione di un'identità condivisa, dando forma a un universo in cui immaginazione e realtà si incontrano.</p>
       </section>
 
       <!-- Team members -->
@@ -78,52 +136,52 @@
           <li class="team-card">
             <span class="team-number" aria-hidden="true">01</span>
             <h3 class="team-name">Cristian</h3>
-            <p class="team-role">SWD (Software Developer)</p>
+            <p class="team-role">SWD (<span lang="en">Software Developer</span>)</p>
           </li>
           <li class="team-card">
             <span class="team-number" aria-hidden="true">02</span>
             <h3 class="team-name">Marco</h3>
-            <p class="team-role">SWD (Software Developer)</p>
+            <p class="team-role">SWD (<span lang="en">Software Developer</span>)</p>
           </li>
           <li class="team-card">
             <span class="team-number" aria-hidden="true">03</span>
             <h3 class="team-name">Nicolas</h3>
-            <p class="team-role">SWD (Software Developer)</p>
+            <p class="team-role">SWD (<span lang="en">Software Developer</span>)</p>
           </li>
           <li class="team-card">
             <span class="team-number" aria-hidden="true">04</span>
             <h3 class="team-name">Gaia</h3>
-            <p class="team-role">WMD (Web & Mobile Developer)</p>
+            <p class="team-role">WMD (<span lang="en">Web & Mobile Developer</span>)</p>
           </li>
           <li class="team-card">
             <span class="team-number" aria-hidden="true">05</span>
             <h3 class="team-name">Daniele</h3>
-            <p class="team-role">WMD (Web & Mobile Developer)</p>
+            <p class="team-role">WMD (<span lang="en">Web & Mobile Developer</span>)</p>
           </li>
           <li class="team-card">
             <span class="team-number" aria-hidden="true">06</span>
             <h3 class="team-name">Yuri</h3>
-            <p class="team-role">WMD (Web & Mobile Developer)</p>
+            <p class="team-role">WMD (<span lang="en">Web & Mobile Developer</span>)</p>
           </li>
           <li class="team-card">
             <span class="team-number" aria-hidden="true">07</span>
             <h3 class="team-name">Alessandro</h3>
-            <p class="team-role">WMD (Web & Mobile Developer)</p>
+            <p class="team-role">WMD (<span lang="en">Web & Mobile Developer</span>)</p>
           </li>
           <li class="team-card">
             <span class="team-number" aria-hidden="true">08</span>
             <h3 class="team-name">Sara</h3>
-            <p class="team-role">DGS (Digital Strategist)</p>
+            <p class="team-role">DGS (<span lang="en">Digital Strategist</span>)</p>
           </li>
           <li class="team-card">
             <span class="team-number" aria-hidden="true">09</span>
             <h3 class="team-name">Valerio</h3>
-            <p class="team-role">DGS (Digital Strategist)</p>
+            <p class="team-role">DGS (<span lang="en">Digital Strategist</span>)</p>
           </li>
           <li class="team-card">
             <span class="team-number" aria-hidden="true">10</span>
             <h3 class="team-name">Maie</h3>
-            <p class="team-role">DGS (Digital Strategist)</p>
+            <p class="team-role">DGS (<span lang="en">Digital Strategist</span>)</p>
           </li>
         </ul>
       </section>
@@ -134,12 +192,12 @@
   <footer class="site-footer">
     <div class="container site-footer-inner">
       <a class="logo-link" href="/" aria-label="Dreamscape, torna alla home">
-        <img class="logo" src="/assets/images/logo/dreamscape-logo-footer.svg" alt="Logo di Dreamscape">
+        <img class="logo" src="/assets/images/logo/dreamscape-logo-footer.svg" alt="Logo di Dreamscape" width="160" height="36" loading="lazy">
       </a>
 
-      <p class="closing-tagline">Every dream has a dark side. Quale parte della tua mente scenderà in campo?</p>
+      <p class="closing-tagline"><span lang="en">Every dream has a dark side.</span> Quale parte della tua mente scenderà in campo?</p>
 
-      <!-- Pagine informative e legali, come nel footer del gioco -->
+      <!-- Pagine informative e legali -->
       <nav class="footer-links" aria-label="Link informativi e legali">
         <a href="/chi-siamo">Chi siamo</a>
         <a href="/faq">FAQ</a>
@@ -149,28 +207,16 @@
         <a href="/cookie">Cookie</a>
       </nav>
 
-      <ul class="social-list">
-        <li>
-            <!-- Link ufficiale Instagram di Dreamscape -->
-            <a class="social-link" href="https://www.instagram.com/dreamscapeofficial2026/?hl=it" target="_blank" rel="noreferrer" aria-label="Instagram di Dreamscape">
-            <i class="fa-brands fa-instagram social-icon" aria-hidden="true"></i>
-            </a>
-        </li>
-        <li>
-            <a class="social-link" href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook di Dreamscape">
-            <i class="fa-brands fa-facebook-f social-icon" aria-hidden="true"></i>
-            </a>
-        </li>
-        <li>
-            <a class="social-link" href="https://youtube.com" target="_blank" rel="noreferrer" aria-label="YouTube di Dreamscape">
-            <i class="fa-brands fa-youtube social-icon" aria-hidden="true"></i>
-            </a>
-        </li>
-      </ul>
-
-      <address class="contact">
-        Email: <a href="mailto:support@dreamscape-tcg.it">support@dreamscape-tcg.it</a>
-      </address>
+      <div>
+        <p class="contact"> Profilo Instagram:
+          <a class="social-link" href="https://www.instagram.com/dreamscapeofficial2026/?hl=it" target="_blank" rel="noreferrer" aria-label="Instagram di Dreamscape (si apre in una nuova scheda)">
+            dreamscapeofficial2026
+          </a>
+        </p>
+        <address class="contact">
+          Email: <a href="mailto:support@dreamscape-tcg.it">support@dreamscape-tcg.it</a>
+        </address>
+      </div>
 
       <small class="copyright">© 2026 Dreamscape TCG. Tutti i diritti riservati.</small>
     </div>

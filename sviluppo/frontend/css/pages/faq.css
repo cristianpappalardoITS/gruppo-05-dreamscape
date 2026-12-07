@@ -1,177 +1,177 @@
 /* Page */
 .faq-page {
-    padding-block: var(--space-lg, 2rem) var(--space-xl, 4rem);
+  padding-block: var(--space-lg, 2rem) var(--space-xl, 4rem);
 }
 
 .faq-title {
-    color: var(--color-gold);
-    text-align: left;
-    margin-bottom: var(--space-md, 1.5rem);
-    padding-bottom: var(--space-md, 1.5rem);
-    border-bottom: 1px solid color-mix(in srgb, var(--color-light) 15%, transparent);
+  color: var(--color-gold);
+  text-align: left;
+  margin-bottom: var(--space-md, 1.5rem);
+  padding-bottom: var(--space-md, 1.5rem);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-light) 15%, transparent);
 }
 
 /* Sections (level 1, always open) */
 .faq-section {
-    border-bottom: 1px solid color-mix(in srgb, var(--color-light) 15%, transparent);
-    /* Space for the sticky header when a link points to the section */
-    scroll-margin-top: calc(var(--header-height) + 1rem);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-light) 15%, transparent);
+  /* Space for the sticky header when a link points to the section */
+  scroll-margin-top: calc(var(--header-height) + 1rem);
 }
 
 .faq-section-title {
-    margin: 0;
-    padding-block: 1.25rem 0.5rem;
-    font-size: clamp(1.4rem, 1.1rem + 1.6vw, 2.25rem);
-    text-transform: uppercase;
-    color: var(--color-cream);
+  margin: 0;
+  padding-block: 1.25rem 0.5rem;
+  font-size: clamp(1.4rem, 1.1rem + 1.6vw, 2.25rem);
+  text-transform: uppercase;
+  color: var(--color-cream);
 }
 
 .faq-questions {
-    padding-bottom: 1rem;
+  padding-bottom: 1rem;
 }
 
 /* Questions (level 2, accordion) */
 .faq-item {
-    /* Space for the sticky header when a link points to the question */
-    scroll-margin-top: calc(var(--header-height) + 1rem);
+  /* Space for the sticky header when a link points to the question */
+  scroll-margin-top: calc(var(--header-height) + 1rem);
 }
 
 .faq-question {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding-block: 0.85rem;
-    cursor: pointer;
-    list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.85rem;
+  cursor: pointer;
+  list-style: none;
 }
 
 /* Hide the default arrow */
 .faq-question::-webkit-details-marker {
-    display: none;
+  display: none;
 }
 
 .faq-question-title {
-    margin: 0;
-    font-size: clamp(1rem, 0.9rem + 0.6vw, 1.5rem);
-    color: var(--color-light);
+  margin: 0;
+  font-size: clamp(1rem, 0.9rem + 0.6vw, 1.5rem);
+  color: var(--color-light);
 }
 
 /* Arrow icon */
 .faq-question::after {
-    content: "";
-    flex-shrink: 0;
-    width: 0.6em;
-    height: 0.6em;
-    margin-right: 1em;
-    border-right: 2px solid var(--color-gold);
-    border-bottom: 2px solid var(--color-gold);
-    transform: rotate(45deg) translateY(-0.1em);
-    transition: transform 0.25s ease;
+  content: "";
+  flex-shrink: 0;
+  width: 0.6em;
+  height: 0.6em;
+  margin-right: 1em;
+  border-right: 2px solid var(--color-gold);
+  border-bottom: 2px solid var(--color-gold);
+  transform: rotate(45deg) translateY(-0.1em);
+  transition: transform 0.25s ease;
 }
 
 /* Arrow when open */
 details[open]>.faq-question::after {
-    transform: rotate(-135deg) translateY(-0.1em);
+  transform: rotate(-135deg) translateY(-0.1em);
 }
 
 /* Keyboard focus */
 .faq-question:focus-visible {
-    outline: 2px solid var(--color-gold);
-    outline-offset: 4px;
-    border-radius: 0.25rem;
+  outline: 2px solid var(--color-gold);
+  outline-offset: 4px;
+  border-radius: 0.25rem;
 }
 
 /* Answers */
 .faq-answer {
-    padding-bottom: 1rem;
-    max-width: 70ch;
-    font-size: 0.95rem;
+  padding-bottom: 1rem;
+  max-width: 70ch;
+  font-size: 0.95rem;
 }
 
 .faq-answer p+p {
-    margin-top: 0.75rem;
+  margin-top: 0.75rem;
 }
 
 .faq-answer a {
-    color: var(--color-gold);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+  color: var(--color-gold);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .faq-note {
-    margin-top: 0.75rem;
-    font-size: 0.85rem;
-    opacity: 0.85;
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  opacity: 0.85;
 }
 
 /* Table */
 .table-wrap {
-    margin-block: 1rem;
-    overflow-x: auto;
-    max-width: 28rem;
-    border: 1px solid var(--color-gold);
-    border-radius: 0.5rem;
+  margin-block: 1rem;
+  overflow-x: auto;
+  max-width: 28rem;
+  border: 1px solid var(--color-gold);
+  border-radius: 0.5rem;
 }
 
 .faq-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.95rem;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
 }
 
 .faq-table th,
 .faq-table td {
-    padding: 0.6rem 0.9rem;
-    text-align: left;
-    font-weight: 400;
+  padding: 0.6rem 0.9rem;
+  text-align: left;
+  font-weight: 400;
 }
 
 .faq-table thead th {
-    font-weight: 700;
-    background-color: color-mix(in srgb, var(--color-blue) 70%, var(--color-bg));
-    color: var(--color-cream);
+  font-weight: 700;
+  background-color: color-mix(in srgb, var(--color-blue) 70%, var(--color-bg));
+  color: var(--color-cream);
 }
 
 .faq-table tbody tr {
-    background-color: color-mix(in srgb, var(--color-light) 6%, var(--color-bg));
+  background-color: color-mix(in srgb, var(--color-light) 6%, var(--color-bg));
 }
 
 .faq-table tbody tr+tr {
-    border-top: 1px solid color-mix(in srgb, var(--color-light) 15%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--color-light) 15%, transparent);
 }
 
 /* Open animation */
 @media (prefers-reduced-motion: no-preference) {
-    @supports (interpolate-size: allow-keywords) {
-        :root {
-            interpolate-size: allow-keywords;
-        }
-
-        .faq-item::details-content {
-            block-size: 0;
-            overflow: hidden;
-            transition:
-                block-size 0.3s ease,
-                content-visibility 0.3s ease allow-discrete;
-        }
-
-        .faq-item[open]::details-content {
-            block-size: auto;
-        }
+  @supports (interpolate-size: allow-keywords) {
+    :root {
+      interpolate-size: allow-keywords;
     }
+
+    .faq-item::details-content {
+      block-size: 0;
+      overflow: hidden;
+      transition:
+        block-size 0.3s ease,
+        content-visibility 0.3s ease allow-discrete;
+    }
+
+    .faq-item[open]::details-content {
+      block-size: auto;
+    }
+  }
 }
 
 /* No arrow animation if the user wants less motion */
 @media (prefers-reduced-motion: reduce) {
-    .faq-question::after {
-        transition: none;
-    }
+  .faq-question::after {
+    transition: none;
+  }
 }
 
 /* Tablet and desktop */
 @media (min-width: 768px) {
-    .faq-questions {
-        padding-left: 1.25rem;
-    }
+  .faq-questions {
+    padding-left: 1.25rem;
+  }
 }

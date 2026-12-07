@@ -38,7 +38,7 @@ if (index && toggle && current && links.length && sections.length) {
     setOpen(!index.classList.contains("is-open"));
   });
 
-  // Mobile: close the list first, then scroll 
+  // Mobile: close the list first, then scroll
   links.forEach((link) => {
     link.addEventListener("click", (event) => {
       if (desktop.matches) return; // desktop: normal anchor behavior

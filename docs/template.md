@@ -313,7 +313,7 @@ Breve descrizione dei package principali.
 
 ## `.editorconfig`
 
-Da salvare nella radice del repository.
+È nella radice del repository dal 7/12 (decisione [020](decisioni/020-flusso-github.md)).
 
 ```ini
 root = true
@@ -327,9 +327,12 @@ indent_style = space
 indent_size = 4
 max_line_length = 120
 
-[*.{html,css,js,json,yml,yaml}]
+[*.{html,css,js,jsx,json,yml,yaml}]
 indent_size = 2
 
 [*.md]
 trim_trailing_whitespace = false
+
+[*.bat]
+end_of_line = crlf
 ```

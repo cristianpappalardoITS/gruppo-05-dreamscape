@@ -189,7 +189,7 @@ export default function DecksPage() {
         )}
       </main>
 
-      
+
       <ConfirmDialog
         open={Boolean(deckToDelete)}
         title={deckToDelete ? `Eliminare "${deckToDelete.name}"?` : 'Eliminare il mazzo?'}

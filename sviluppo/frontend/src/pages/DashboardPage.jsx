@@ -204,7 +204,9 @@ export default function DashboardPage() {
                           </small>
                         </span>
                         {match.ratingChange !== null && (
-                          <span className="dashboard-recent__points">
+                          <span
+                            className={`dashboard-recent__points${match.ratingChange < 0 ? ' dashboard-recent__points--lost' : ''}`}
+                          >
                             {match.ratingChange > 0 ? '+' : ''}{match.ratingChange}
                           </span>
                         )}

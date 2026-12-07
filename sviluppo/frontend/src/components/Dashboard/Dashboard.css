@@ -263,6 +263,11 @@
   white-space: nowrap;
 }
 
+/* Punti persi in rosso, quelli vinti restano in oro */
+.dashboard-recent__points--lost {
+  color: var(--danger-text);
+}
+
 .dashboard-leaderboard {
   margin-bottom: 24px;
 }

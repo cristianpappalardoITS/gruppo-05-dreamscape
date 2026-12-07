@@ -40,11 +40,12 @@ I dettagli sono nella [proposta di regolamento](docs/proposte/proposta-regolamen
 
 Il pagamento con denaro reale non fa parte della fase 1: i crediti sono solo virtuali.
 
-## Stato (21/11)
+## Stato (7/12)
 
-- **Pronti nel backend:** registrazione e accesso (anche con Google), profilo e crediti, pagina Benvenuto, catalogo pubblico con le 99 carte del set base, negozio con apertura dei pacchetti, collezione, mazzi, amici e scambi, sfide tra amici con la partita giocata dal motore e il replay, matchmaking per partite classificate e rapide con lo storico, rank Elo con leghe e premi, missione giornaliera e obiettivo settimanale, backoffice per carte, immagini, pacchetti e leghe. Tutti documentati in Swagger.
-- **Pronto nel motore:** la partita completa con i 19 effetti delle carte (`engine-core`, versione 0.2.0) e il servizio HTTP che il backend chiama (`engine-service`).
-- **In lavorazione:** il resto del backoffice, pagine del frontend.
+- **Backend:** registrazione e accesso (anche con Google), recupero della password, profilo e crediti, pagina Benvenuto, catalogo pubblico con le 99 carte del set base, negozio con apertura dei pacchetti, collezione, mazzi (anche incompleti, che non si possono giocare), amici e scambi, sfide tra amici con la partita giocata dal motore e il replay, matchmaking per partite classificate e rapide con lo storico, rank Elo con leghe e premi, classifica, missione giornaliera e obiettivo settimanale, form Contatti, backoffice per statistiche, carte, immagini, pacchetti, configurazione, leghe, missioni e messaggi. Tutti documentati in Swagger; 509 test.
+- **Motore:** la partita completa con i 19 effetti delle carte (`engine-core`, versione 0.2.0), il servizio HTTP che il backend chiama (`engine-service`) e le simulazioni per il bilanciamento (`engine-simulation`); 146 test.
+- **Frontend:** sei pagine pubbliche in HTML (home, il gioco, regolamento, glossario, chi siamo, FAQ); il gioco in React con accesso e registrazione, Benvenuto, Dashboard, collezione, mazzi ed editor, negozio con l'apertura dei pacchetti, Arena e partita con animazioni, storico, classifica, amici, scambi, sfide, profilo, Contatti, pagine legali e 404; musiche e suoni, che si possono spegnere; il backoffice per gli admin. Le pagine sono descritte nel [README del frontend](sviluppo/frontend/README.md).
+- **Manca:** il pulsante dell'accesso con Google nel frontend (nel backend è pronto).
 
 L'avanzamento giorno per giorno è sulla board del progetto (GitHub Projects).
 

@@ -745,7 +745,7 @@ Campi del log e dei round:
 - `outcome`: chi è morto nel round, contando anche le morti causate dagli effetti: `NONE_DIED`, `CHALLENGER_CARD_DIED`, `OPPONENT_CARD_DIED`, `BOTH_DIED`.
 - `afterRound`: lo stato dei due lati a fine round. `cardId`, `attack` e `defense` sono `null` se il lato non ha una creatura in campo; `attack` comprende le modifiche permanenti (es. Intensificazione), non il bonus di fazione. Serve per saltare a un round senza rileggere gli eventi.
 
-Campi comuni degli eventi: `phase` (`START` = fase iniziale, `COMBAT` = combattimento, `END` = fase finale), `type` e `side`, cioè il lato a cui appartiene la carta o il giocatore dell'evento.
+Campi comuni degli eventi: `phase` (`START` = fase iniziale, `COMBAT` = combattimento, `END` = fase finale), `type` e `side`, cioè il lato a cui appartiene la carta o il giocatore dell'evento. Solo `GAME_OVER` non ha `side`: il lato che vince è in `winner`.
 
 | `type` | Quando | Altri campi |
 |--------|--------|-------------|

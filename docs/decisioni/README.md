@@ -22,7 +22,7 @@ Se una decisione cambia, non si riscrive il file vecchio: si crea un file nuovo 
 | [014](014-dotazione-iniziale.md) | Dotazione iniziale: 500 DC, set di una fazione, benvenuto | 2/11, 3/11 | Approvata |
 | [015](015-missioni.md) | Missione giornaliera e obiettivo settimanale | 2/11, 3/11 | Approvata |
 | [016](016-catalogo-fase-1.md) | Catalogo della fase 1: 99 o 102 carte | 2/11, 3/11 | Approvata |
-| [017](017-mazzi.md) | Mazzi: solo validi, mazzo classificato | 26/10–3/11 | Approvata (full art: vedi 025; carte disattivate: vedi 026) |
+| [017](017-mazzi.md) | Mazzi: validi e incompleti, mazzo classificato | 26/10–30/11 | Approvata (full art: vedi 025; carte disattivate: vedi 026) |
 | [018](018-utenti-e-privacy.md) | Utenti e privacy | 3/11 | Approvata |
 | [019](019-consegne-di-digital.md) | Consegne di Digital sul Drive | 2/11, 3/11 | Approvata |
 | [020](020-flusso-github.md) | Flusso su GitHub: `develop` ed `.editorconfig` | 2/11, 3/11 | Approvata |

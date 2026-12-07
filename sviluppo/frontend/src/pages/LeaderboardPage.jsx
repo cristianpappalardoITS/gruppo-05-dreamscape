@@ -49,7 +49,7 @@ export default function LeaderboardPage() {
 
       <main className="decks-content leaderboard-content">
         <header className="leaderboard-heading">
-          <span className="leaderboard-eyebrow">Il rank dei Dreamweaver</span>
+          <span className="leaderboard-eyebrow">Il rank dei giocatori</span>
           <h1>Classifica</h1>
           <p>Conquista punti nelle partite classificate e scala le leghe.</p>
         </header>
@@ -109,7 +109,7 @@ export default function LeaderboardPage() {
           )}
           {leaderboard && leaderboard.items.length === 0 && (
             <p className="leaderboard-message leaderboard-empty">
-              Non ci sono ancora giocatori in classifica. Quando inizieranno le partite classificate, i primi Dreamweaver compariranno qui.
+              Non ci sono ancora giocatori in classifica. Quando inizieranno le partite classificate, i primi compariranno qui.
             </p>
           )}
           {leaderboard && leaderboard.items.length > 0 && (

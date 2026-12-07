@@ -65,7 +65,7 @@ export default function DashboardPage() {
         {summary && (
           <>
             <div className={`dashboard-hello${faction ? ` dashboard-hello--${faction.toLowerCase()}` : ''}`}>
-              <span className="dashboard-eyebrow">Bentornato, Dreamweaver</span>
+              <span className="dashboard-eyebrow">Bentornato</span>
               <h1>{summary.username}</h1>
               {faction && <p className="dashboard-hello__faction">Fazione {factionNames[faction]}</p>}
             </div>
@@ -102,7 +102,7 @@ export default function DashboardPage() {
             {/* Senza mazzo classificato nessuno può sceglierti come avversario (hasRankedDeck) */}
             {welcomeClaimed && !summary.hasRankedDeck && (
               <div className="dashboard-banner">
-                <p>Scegli il tuo mazzo classificato: è quello con cui giochi quando un altro Dreamweaver ti sfida in classificata.</p>
+                <p>Scegli il tuo mazzo classificato: è quello con cui giochi quando un altro giocatore ti sfida in classificata.</p>
                 <a className="home-button home-button--filled" href="/arena">Vai all'Arena</a>
               </div>
             )}
@@ -204,7 +204,9 @@ export default function DashboardPage() {
                           </small>
                         </span>
                         {match.ratingChange !== null && (
-                          <span className="dashboard-recent__points">
+                          <span
+                            className={`dashboard-recent__points${match.ratingChange < 0 ? ' dashboard-recent__points--lost' : ''}`}
+                          >
                             {match.ratingChange > 0 ? '+' : ''}{match.ratingChange}
                           </span>
                         )}

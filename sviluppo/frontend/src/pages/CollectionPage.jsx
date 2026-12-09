@@ -28,8 +28,11 @@ const rarityOptions = [
 
 const EMPTY_FILTERS = { faction: '', rarity: '', search: '' };
 
-// Collezione dell'utente (GET /me/cards), come nel mockup: carta grande a sinistra, a destra
-// il pulsante dei filtri, quante carte del catalogo si possiedono e la griglia a pagine
+/**
+ * Collezione dell'utente (GET /me/cards), come nel mockup: carta grande a sinistra, a destra
+ * il pulsante dei filtri, quante carte del catalogo si possiedono e la griglia a pagine.
+ * @returns {JSX.Element}
+ */
 export default function CollectionPage() {
   const [filters, setFilters] = useState(EMPTY_FILTERS);
   const [filtersOpen, setFiltersOpen] = useState(false);

@@ -3,6 +3,20 @@ import { useEffect, useRef } from 'react';
 import Button from '../Button/Button';
 import './ConfirmDialog.css';
 
+/**
+ * Finestra che chiede conferma prima di un'azione.
+ * @param {object} props - le proprietà del componente
+ * @param {boolean} props.open - true se è aperta
+ * @param {string} [props.title='Conferma operazione'] - il titolo
+ * @param {React.ReactNode} [props.message] - il messaggio
+ * @param {string} [props.confirmLabel='Conferma'] - il testo del pulsante di conferma
+ * @param {boolean} [props.danger=false] - true per un'azione che elimina qualcosa
+ * @param {boolean} [props.loading=false] - true durante la richiesta
+ * @param {Function} props.onConfirm - chiamata alla conferma
+ * @param {Function} props.onCancel - chiamata all'annullamento
+ * @param {React.ReactNode} [props.children] - altro contenuto
+ * @returns {JSX.Element|null}
+ */
 export default function ConfirmDialog({
   open,
   title = 'Conferma operazione',

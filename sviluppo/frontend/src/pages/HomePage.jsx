@@ -14,6 +14,10 @@ const defaultFactions = [
 ];
 const defaultRules = { deckSize: 20, startingLifePoints: 20 };
 
+/**
+ * Home del gioco, con le fazioni e le regole principali.
+ * @returns {JSX.Element}
+ */
 export default function HomePage() {
   const [factions, setFactions] = useState(defaultFactions);
   const [rules, setRules] = useState(defaultRules);

@@ -2,6 +2,10 @@ import { isLoggedIn } from '../api.js';
 import PageLayout from '../components/Layout/PageLayout.jsx';
 import './LegalPages.css';
 
+/**
+ * Pagina mostrata quando l'indirizzo non esiste.
+ * @returns {JSX.Element}
+ */
 export default function NotFoundPage() {
   return (
     <PageLayout mainClassName="legal-layout-main">

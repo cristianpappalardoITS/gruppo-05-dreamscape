@@ -6,10 +6,19 @@ import CardZoom from '../Carta/CardZoom';
 // Distanza minima in pixel perché uno swipe verso sinistra passi alla carta successiva
 const SWIPE_DISTANCE = 50;
 
-// Apertura classica di un pacchetto: le carte escono una alla volta, nell'ordine di uscita.
-// "Mostra tutte" salta alla fine; alla fine si vedono tutte le carte del pacchetto insieme e, premendone
-// una, si ingrandisce (e si può girare). extraActions: altri pulsanti accanto a quello per andare avanti
-// (nel negozio: ricomprare lo stesso pacchetto). onReveal: chiamata a ogni carta che esce (il suono)
+/**
+ * Apertura classica di un pacchetto: le carte escono una alla volta, nell'ordine di uscita.
+ * "Mostra tutte" salta alla fine; alla fine si vedono tutte le carte del pacchetto insieme e, premendone
+ * una, si ingrandisce (e si può girare). extraActions: altri pulsanti accanto a quello per andare avanti
+ * (nel negozio: ricomprare lo stesso pacchetto). onReveal: chiamata a ogni carta che esce (il suono)
+ * @param {object} props - le proprietà del componente
+ * @param {object} props.opening - l'apertura, con le carte uscite
+ * @param {string} props.nextLabel - il testo del pulsante per andare avanti
+ * @param {Function} props.onDone - chiamata quando si va avanti
+ * @param {React.ReactNode} [props.extraActions=null] - altri pulsanti
+ * @param {Function|null} [props.onReveal=null] - chiamata a ogni carta che esce
+ * @returns {JSX.Element}
+ */
 export default function PackOpening({ opening, nextLabel, onDone, extraActions = null, onReveal = null }) {
   const [index, setIndex] = useState(0);
   // Carta ingrandita alla fine del pacchetto (premendo una delle carte)

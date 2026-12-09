@@ -28,18 +28,42 @@ const matchFilters = [
   { value: 'CASUAL', label: 'Rapide e sfide' },
 ];
 
+/**
+ * Scrive data e ora nel formato italiano.
+ * @param {string} iso - la data del backend
+ * @returns {string} il testo
+ */
 const formatDateTime = (iso) => new Date(iso).toLocaleString('it-IT', {
   day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit',
 });
-// Migliaia sempre con il punto (toLocaleString in italiano non lo mette sotto 10.000)
+/**
+ * Migliaia sempre con il punto (toLocaleString in italiano non lo mette sotto 10.000)
+ * @param {number} value - il numero
+ * @returns {string} il numero senza segno, con i punti
+ */
 const formatCredits = (value) => String(Math.abs(value)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+/**
+ * Scrive un numero con il segno davanti.
+ * @param {number} value - il numero
+ * @returns {string} il testo
+ */
 const signed = (value) => `${value > 0 ? '+' : value < 0 ? '−' : ''}${formatCredits(value)}`;
 
-// Scheda iniziale dall'indirizzo: /storico?scheda=crediti apre i Dream Credits (link dal Profilo)
+/**
+ * Scheda iniziale dall'indirizzo: /storico?scheda=crediti apre i Dream Credits (link dal Profilo)
+ * @returns {'credits'|'matches'} la scheda
+ */
 const initialTab = () => (new URLSearchParams(window.location.search).get('scheda') === 'crediti' ? 'credits' : 'matches');
 
-// Pulsanti Indietro / Avanti sotto le liste a pagine
-// (cambiando pagina si torna all'inizio della lista)
+/**
+ * Pulsanti Indietro / Avanti sotto le liste a pagine
+ * (cambiando pagina si torna all'inizio della lista)
+ * @param {object} props - le proprietà del componente
+ * @param {object|null} props.data - la pagina di dati
+ * @param {number} props.page - il numero di pagina
+ * @param {function(number): void} props.onPage - cambia pagina
+ * @returns {JSX.Element|null}
+ */
 function Pager({ data, page, onPage }) {
   if (!data || data.totalPages <= 1) return null;
   const go = (next) => {
@@ -55,7 +79,10 @@ function Pager({ data, page, onPage }) {
   );
 }
 
-// Tutte le partite (GET /me/matches, a pagine e con il filtro per tipo), con il link al replay
+/**
+ * Tutte le partite (GET /me/matches, a pagine e con il filtro per tipo), con il link al replay.
+ * @returns {JSX.Element}
+ */
 function MatchHistory() {
   const [type, setType] = useState('');
   const [page, setPage] = useState(0);
@@ -132,7 +159,10 @@ function MatchHistory() {
   );
 }
 
-// Movimenti dei Dream Credits (GET /me/credit-transactions), dal più recente, con il saldo attuale
+/**
+ * Movimenti dei Dream Credits (GET /me/credit-transactions), dal più recente, con il saldo attuale.
+ * @returns {JSX.Element}
+ */
 function CreditHistory() {
   const [page, setPage] = useState(0);
   const [data, setData] = useState(null);
@@ -183,7 +213,10 @@ function CreditHistory() {
   );
 }
 
-// Storico del Dreamweaver: due schede, le partite giocate e i movimenti dei Dream Credits
+/**
+ * Storico del Dreamweaver: due schede, le partite giocate e i movimenti dei Dream Credits.
+ * @returns {JSX.Element}
+ */
 export default function HistoryPage() {
   const [tab, setTab] = useState(initialTab);
 

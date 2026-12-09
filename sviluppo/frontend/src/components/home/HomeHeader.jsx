@@ -49,12 +49,28 @@ const linksByRole = {
   ADMIN: adminLinks,
 };
 
+/**
+ * Restituisce il percorso della pagina, senza la barra finale.
+ * @returns {string} il percorso
+ */
 const currentPath = () => window.location.pathname.replace(/\/$/, "") || "/";
+/**
+ * Dice se una voce del menu corrisponde alla pagina aperta.
+ * @param {string[]} paths - i percorsi della voce
+ * @param {boolean} [exact=false] - true se il percorso deve essere identico
+ * @returns {boolean} true se è quella aperta
+ */
 const isActive = (paths, exact = false) =>
   paths.some((path) =>
     exact ? currentPath() === path : currentPath().startsWith(path),
   );
 
+/**
+ * Intestazione del sito, con il menu adatto al ruolo di chi guarda.
+ * @param {object} props - le proprietà del componente
+ * @param {boolean} [props.compact=false] - true per la versione ridotta
+ * @returns {JSX.Element}
+ */
 export default function SiteHeader({ compact = false }) {
   const role = getRole();
   const sessionUser = getCurrentUser();

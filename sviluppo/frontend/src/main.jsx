@@ -1,3 +1,6 @@
+/**
+ * @file Avvio del gioco: sceglie la pagina dall'indirizzo, carica la sessione e mostra la pagina.
+ */
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { refresh } from './api.js'

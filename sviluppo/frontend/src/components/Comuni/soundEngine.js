@@ -28,6 +28,10 @@ export const NOTES = {
 let context = null;
 let output = null;
 
+/**
+ * Restituisce il contesto audio, creandolo la prima volta.
+ * @returns {AudioContext|null} il contesto, oppure null se il browser non lo ha
+ */
 function audio() {
   if (!context) {
     const AudioContext = window.AudioContext || window.webkitAudioContext;
@@ -37,12 +41,19 @@ function audio() {
   return context;
 }
 
-// Contesto audio comune (lo usano anche le musiche, in Comuni/music.js)
+/**
+ * Contesto audio comune (lo usano anche le musiche, in Comuni/music.js)
+ * @returns {AudioContext|null} il contesto, oppure null se il browser non lo ha
+ */
 export function getAudioContext() {
   return audio();
 }
 
-// Uscita comune: volume generale, un'eco morbida (riverbero) e un compressore che evita i picchi
+/**
+ * Uscita comune: volume generale, un'eco morbida (riverbero) e un compressore che evita i picchi.
+ * @param {AudioContext} ctx - il contesto audio
+ * @returns {AudioNode} il nodo a cui collegare i suoni
+ */
 function destination(ctx) {
   if (output) return output;
 
@@ -67,7 +78,12 @@ function destination(ctx) {
   return output;
 }
 
-// Coda del riverbero: rumore che si spegne piano, in stereo
+/**
+ * Coda del riverbero: rumore che si spegne piano, in stereo.
+ * @param {AudioContext} ctx - il contesto audio
+ * @param {number} seconds - la durata della coda
+ * @returns {AudioBuffer} il rumore da usare per il riverbero
+ */
 function reverbImpulse(ctx, seconds) {
   const length = Math.floor(ctx.sampleRate * seconds);
   const impulse = ctx.createBuffer(2, length, ctx.sampleRate);
@@ -80,6 +96,10 @@ function reverbImpulse(ctx, seconds) {
   return impulse;
 }
 
+/**
+ * Dice se l'audio del gioco è spento. Di base lo è.
+ * @returns {boolean} true se è spento
+ */
 export function isMuted() {
   try {
     const preference = window.localStorage.getItem(MUTE_KEY);
@@ -89,6 +109,11 @@ export function isMuted() {
   }
 }
 
+/**
+ * Accende o spegne l'audio del gioco e avvisa chi ascolta.
+ * @param {boolean} muted - true per spegnerlo
+ * @returns {void}
+ */
 export function setMuted(muted) {
   try {
     window.localStorage.setItem(MUTE_KEY, muted ? '1' : '0');
@@ -98,14 +123,21 @@ export function setMuted(muted) {
   window.dispatchEvent(new Event(MUTE_EVENT));
 }
 
-// Chiama onChange a ogni cambio del muto. Restituisce la funzione che toglie l'ascolto
+/**
+ * Chiama onChange a ogni cambio del muto. Restituisce la funzione che toglie l'ascolto.
+ * @param {Function} onChange - la funzione da chiamare
+ * @returns {Function} la funzione che toglie l'ascolto
+ */
 export function subscribeMuted(onChange) {
   window.addEventListener(MUTE_EVENT, onChange);
   return () => window.removeEventListener(MUTE_EVENT, onChange);
 }
 
-// Da chiamare dentro un clic: sblocca l'audio del browser
-// (Safari vuole anche un suono partito dentro il clic: si suona un campione muto)
+/**
+ * Da chiamare dentro un clic: sblocca l'audio del browser
+ * (Safari vuole anche un suono partito dentro il clic: si suona un campione muto)
+ * @returns {void}
+ */
 export function unlock() {
   const ctx = audio();
   if (!ctx) return;
@@ -116,8 +148,11 @@ export function unlock() {
   silence.start();
 }
 
-// Con l'audio acceso, sblocca l'audio al primo clic o tasto sulla pagina (per le pagine che
-// suonano da sole, come la partita). Restituisce la funzione che toglie l'ascolto
+/**
+ * Con l'audio acceso, sblocca l'audio al primo clic o tasto sulla pagina (per le pagine che
+ * suonano da sole, come la partita). Restituisce la funzione che toglie l'ascolto.
+ * @returns {Function} la funzione che toglie l'ascolto
+ */
 export function unlockOnFirstGesture() {
   const onGesture = () => {
     if (!isMuted()) unlock();
@@ -132,10 +167,16 @@ export function unlockOnFirstGesture() {
   };
 }
 
-// Suona solo con l'audio acceso. Se l'audio non è ancora pronto (il browser lo sta riprendendo o
-// aspetta un clic): con waitForUnlock il suono parte appena è pronto (come nell'apertura dei
-// pacchetti), altrimenti solo se è pronto entro un attimo (nella partita un suono in ritardo
-// cadrebbe su un altro momento)
+/**
+ * Suona solo con l'audio acceso. Se l'audio non è ancora pronto (il browser lo sta riprendendo o
+ * aspetta un clic): con waitForUnlock il suono parte appena è pronto (come nell'apertura dei
+ * pacchetti), altrimenti solo se è pronto entro un attimo (nella partita un suono in ritardo
+ * cadrebbe su un altro momento)
+ * @param {function(AudioContext): void} play - la funzione che suona
+ * @param {object} [options] - le opzioni
+ * @param {boolean} [options.waitForUnlock=true] - true per aspettare che l'audio sia pronto
+ * @returns {void}
+ */
 export function withAudio(play, { waitForUnlock = true } = {}) {
   if (isMuted()) return;
   const ctx = audio();
@@ -152,7 +193,15 @@ export function withAudio(play, { waitForUnlock = true } = {}) {
     .catch(() => {});
 }
 
-// Campanello: una nota con le armoniche "di metallo" (come una celesta), che si spegne piano
+/**
+ * Campanello: una nota con le armoniche "di metallo" (come una celesta), che si spegne piano.
+ * @param {AudioContext} ctx - il contesto audio
+ * @param {number} frequency - la frequenza in Hz
+ * @param {number} start - tra quanti secondi parte
+ * @param {number} [duration=1.2] - la durata in secondi
+ * @param {number} [volume=0.12] - il volume
+ * @returns {void}
+ */
 export function bell(ctx, frequency, start, duration = 1.2, volume = 0.12) {
   const at = ctx.currentTime + start;
   const partials = [
@@ -175,7 +224,15 @@ export function bell(ctx, frequency, start, duration = 1.2, volume = 0.12) {
   });
 }
 
-// Accordo tenuto e morbido (come un coro lontano): entra piano e sfuma
+/**
+ * Accordo tenuto e morbido (come un coro lontano): entra piano e sfuma.
+ * @param {AudioContext} ctx - il contesto audio
+ * @param {number[]} frequencies - le frequenze dell'accordo in Hz
+ * @param {number} start - tra quanti secondi parte
+ * @param {number} duration - la durata in secondi
+ * @param {number} [volume=0.05] - il volume
+ * @returns {void}
+ */
 export function pad(ctx, frequencies, start, duration, volume = 0.05) {
   const at = ctx.currentTime + start;
   frequencies.forEach((frequency) => {
@@ -198,7 +255,16 @@ export function pad(ctx, frequencies, start, duration, volume = 0.05) {
   });
 }
 
-// Soffio d'aria: rumore filtrato che si sposta da una frequenza all'altra (verso l'alto o il basso)
+/**
+ * Soffio d'aria: rumore filtrato che si sposta da una frequenza all'altra (verso l'alto o il basso)
+ * @param {AudioContext} ctx - il contesto audio
+ * @param {number} start - tra quanti secondi parte
+ * @param {number} duration - la durata in secondi
+ * @param {number} from - la frequenza di partenza in Hz
+ * @param {number} to - la frequenza di arrivo in Hz
+ * @param {number} [volume=0.12] - il volume
+ * @returns {void}
+ */
 export function whoosh(ctx, start, duration, from, to, volume = 0.12) {
   const at = ctx.currentTime + start;
   const length = Math.floor(ctx.sampleRate * duration);
@@ -222,7 +288,14 @@ export function whoosh(ctx, start, duration, from, to, volume = 0.12) {
   noise.stop(at + duration + 0.05);
 }
 
-// Scintillio: note acute e leggere a caso, come polvere di stelle
+/**
+ * Scintillio: note acute e leggere a caso, come polvere di stelle.
+ * @param {AudioContext} ctx - il contesto audio
+ * @param {number} start - tra quanti secondi parte
+ * @param {number} count - quante note
+ * @param {number} [volume=0.04] - il volume
+ * @returns {void}
+ */
 export function sparkle(ctx, start, count, volume = 0.04) {
   const notes = [NOTES.C6, NOTES.D6, NOTES.E6, NOTES.G6, NOTES.C7];
   for (let i = 0; i < count; i += 1) {
@@ -231,7 +304,15 @@ export function sparkle(ctx, start, count, volume = 0.04) {
   }
 }
 
-// Colpo sordo e morbido (come un tamburo lontano): una nota grave che scende subito
+/**
+ * Colpo sordo e morbido (come un tamburo lontano): una nota grave che scende subito.
+ * @param {AudioContext} ctx - il contesto audio
+ * @param {number} start - tra quanti secondi parte
+ * @param {number} [frequency=110] - la frequenza di partenza in Hz
+ * @param {number} [volume=0.3] - il volume
+ * @param {number} [duration=0.35] - la durata in secondi
+ * @returns {void}
+ */
 export function thump(ctx, start, frequency = 110, volume = 0.3, duration = 0.35) {
   const at = ctx.currentTime + start;
   const oscillator = ctx.createOscillator();

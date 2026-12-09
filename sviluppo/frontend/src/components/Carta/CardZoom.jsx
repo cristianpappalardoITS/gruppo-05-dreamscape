@@ -3,11 +3,21 @@ import Card from './Card';
 import { CARD_BACK_URL } from './cardBack';
 import './CardZoom.css';
 
-// Carta ingrandita sopra la pagina (dialog). Premendo la carta, o "Gira", si vede il retro; di nuovo
-// per tornare al fronte. Si chiude con Esc, con "Chiudi" o con un clic fuori dalla carta.
-// - card: la carta completa; se manca si mostra fallback (es. un segnaposto con il nome)
-// - from: da dove arriva ('top' = dal lato dell'avversario, con mezzo giro; altrimenti dal basso)
-// - label: la riga sopra la carta (es. "In campo per anna"); note: la riga sotto (es. ATT e DIF del round)
+/**
+ * Carta ingrandita sopra la pagina (dialog). Premendo la carta, o "Gira", si vede il retro; di nuovo
+ * per tornare al fronte. Si chiude con Esc, con "Chiudi" o con un clic fuori dalla carta.
+ * - card: la carta completa; se manca si mostra fallback (es. un segnaposto con il nome)
+ * - from: da dove arriva ('top' = dal lato dell'avversario, con mezzo giro; altrimenti dal basso)
+ * - label: la riga sopra la carta (es. "In campo per anna"); note: la riga sotto (es. ATT e DIF del round)
+ * @param {object} props - le proprietà del componente
+ * @param {object} [props.card] - la carta
+ * @param {React.ReactNode} [props.fallback=null] - il contenuto se manca la carta
+ * @param {string} [props.from='bottom'] - il lato da cui arriva
+ * @param {string} [props.label] - la riga sopra la carta
+ * @param {string} [props.note] - la riga sotto la carta
+ * @param {Function} props.onClose - chiude la finestra
+ * @returns {JSX.Element}
+ */
 export default function CardZoom({ card, fallback = null, from = 'bottom', label, note, onClose }) {
   const dialogRef = useRef(null);
   const [flipped, setFlipped] = useState(false);

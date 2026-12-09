@@ -16,7 +16,11 @@ export const endReasonNames = {
   ROUND_LIMIT: 'limite di round',
 };
 
-// Nomi di carte ed effetti dalle copie dei due mazzi
+/**
+ * Raccoglie i nomi di carte, effetti e giocatori dalle copie dei due mazzi.
+ * @param {object} match - la partita di GET /matches/{matchId}
+ * @returns {{card: Function, cardData: Function, effect: Function, player: Function}} le funzioni che danno i nomi
+ */
 export function buildNames(match) {
   const cards = {};
   const effects = {};
@@ -34,7 +38,13 @@ export function buildNames(match) {
   };
 }
 
-// La frase di un evento. field: { CHALLENGER: cardId, OPPONENT: cardId } carte in campo prima dell'evento
+/**
+ * La frase di un evento. field: { CHALLENGER: cardId, OPPONENT: cardId } carte in campo prima dell'evento.
+ * @param {object} event - l'evento del log
+ * @param {object} names - i nomi di buildNames
+ * @param {{CHALLENGER: string|null, OPPONENT: string|null}} field - le carte in campo
+ * @returns {string} la frase
+ */
 export function describeEvent(event, names, field) {
   const other = event.side === 'CHALLENGER' ? 'OPPONENT' : 'CHALLENGER';
   switch (event.type) {
@@ -75,7 +85,13 @@ export function describeEvent(event, names, field) {
   }
 }
 
-// Le frasi di un round, tenendo conto delle carte in campo. startField: carte in campo a inizio round
+/**
+ * Le frasi di un round, tenendo conto delle carte in campo. startField: carte in campo a inizio round.
+ * @param {object} round - il round del log
+ * @param {object} names - i nomi di buildNames
+ * @param {{CHALLENGER: string|null, OPPONENT: string|null}} startField - le carte in campo a inizio round
+ * @returns {Array<{phase: string, type: string, text: string}>} una frase per ogni evento
+ */
 export function describeRound(round, names, startField) {
   const field = { ...startField };
   return round.events.map((event) => {
@@ -86,7 +102,12 @@ export function describeRound(round, names, startField) {
   });
 }
 
-// Le due carte che combattono nel round: quelle in campo a inizio round più quelle giocate nel round
+/**
+ * Le due carte che combattono nel round: quelle in campo a inizio round più quelle giocate nel round.
+ * @param {object} round - il round del log
+ * @param {{CHALLENGER: string|null, OPPONENT: string|null}} startField - le carte in campo a inizio round
+ * @returns {{CHALLENGER: string|null, OPPONENT: string|null}} gli id delle due carte
+ */
 export function combatCards(round, startField) {
   const field = { ...startField };
   round.events.forEach((event) => {
@@ -95,7 +116,11 @@ export function combatCards(round, startField) {
   return field;
 }
 
-// Carte in campo a inizio di ogni round (dallo stato a fine del round prima)
+/**
+ * Carte in campo a inizio di ogni round (dallo stato a fine del round prima)
+ * @param {object[]} rounds - i round del log
+ * @returns {Array<{CHALLENGER: string|null, OPPONENT: string|null}>} le carte in campo, una voce per round
+ */
 export function startFields(rounds) {
   const fields = [];
   let current = { CHALLENGER: null, OPPONENT: null };
@@ -106,8 +131,13 @@ export function startFields(rounds) {
   return fields;
 }
 
-// Ultime carte finite negli scarti di ogni lato a fine di ogni round, al massimo size, dalla più
-// vecchia alla più recente (l'ultima è quella scoperta in cima al mucchio; vuoto se non ci sono scarti)
+/**
+ * Ultime carte finite negli scarti di ogni lato a fine di ogni round, al massimo size, dalla più
+ * vecchia alla più recente (l'ultima è quella scoperta in cima al mucchio; vuoto se non ci sono scarti)
+ * @param {object[]} rounds - i round del log
+ * @param {number} [size=3] - quante carte al massimo per lato
+ * @returns {Array<{CHALLENGER: string[], OPPONENT: string[]}>} gli scarti, una voce per round
+ */
 export function discardPiles(rounds, size = 3) {
   const piles = [];
   let current = { CHALLENGER: [], OPPONENT: [] };
@@ -122,10 +152,18 @@ export function discardPiles(rounds, size = 3) {
   return piles;
 }
 
-// Numeri di un lato nel round, per il campo: ATT e DIF della carta che ha combattuto (anche se
-// è morta), danno subito dalla carta e variazione dei punti vita del giocatore.
-// side: 'CHALLENGER' o 'OPPONENT'; lifeBefore: punti vita a inizio round;
-// previous: lo stato del lato a fine del round prima (null nel primo round)
+/**
+ * Numeri di un lato nel round, per il campo: ATT e DIF della carta che ha combattuto (anche se
+ * è morta), danno subito dalla carta e variazione dei punti vita del giocatore.
+ * side: 'CHALLENGER' o 'OPPONENT'; lifeBefore: punti vita a inizio round;
+ * previous: lo stato del lato a fine del round prima (null nel primo round)
+ * @param {object} round - il round del log
+ * @param {'CHALLENGER'|'OPPONENT'} side - il lato
+ * @param {string|null} cardId - l'id della carta che ha combattuto
+ * @param {number} lifeBefore - i punti vita a inizio round
+ * @param {object|null} previous - lo stato del lato a fine del round prima
+ * @returns {{attack: number|null, defense: number|null, damageTaken: number, lifeDelta: number}} i numeri del lato
+ */
 export function sideNumbers(round, side, cardId, lifeBefore, previous) {
   const key = side === 'CHALLENGER' ? 'challenger' : 'opponent';
   const after = round.afterRound[key];

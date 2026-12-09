@@ -12,6 +12,11 @@ import '../components/Partita/Partita.css';
 const pendingPairMessage = 'Esiste già una sfida in attesa tra voi due.';
 const engineUnavailableMessage = 'Partita non disponibile, riprova tra poco';
 
+/**
+ * Sceglie il messaggio da mostrare per un errore delle sfide.
+ * @param {ApiError} error - l'errore delle API
+ * @returns {string} il messaggio
+ */
 function errorMessage(error) {
   if (error.code === 'ENGINE_UNAVAILABLE') return engineUnavailableMessage;
   if (error.code === 'CHALLENGER_DECK_INVALID') {
@@ -25,8 +30,11 @@ function errorMessage(error) {
   return error.message || 'Si è verificato un errore. Riprova.';
 }
 
-// Sfide tra amici: lancia una sfida (POST /challenges), sfide ricevute da accettare con un proprio
-// mazzo (POST /challenges/{id}/accept, poi /partite/{matchId}) o rifiutare, sfide inviate da annullare.
+/**
+ * Sfide tra amici: lancia una sfida (POST /challenges), sfide ricevute da accettare con un proprio
+ * mazzo (POST /challenges/{id}/accept, poi /partite/{matchId}) o rifiutare, sfide inviate da annullare.
+ * @returns {JSX.Element}
+ */
 export default function ChallengesPage() {
   const [friends, setFriends] = useState(null);
   const [decks, setDecks] = useState(null);

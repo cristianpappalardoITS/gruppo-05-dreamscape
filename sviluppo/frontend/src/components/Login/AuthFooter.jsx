@@ -1,4 +1,8 @@
 
+/**
+ * Invito a registrarsi sotto il form di accesso.
+ * @returns {JSX.Element}
+ */
 const AuthFooter = () => {
   return (
     <div className="auth-footer">

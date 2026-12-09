@@ -13,7 +13,13 @@ import '../components/Mazzi/Mazzi.css';
 import '../components/Dashboard/Dashboard.css';
 import '../components/Scambi/Scambi.css';
 
-// Una carta nella lista dello scambio: aggiunge una copia, senza superare le copie disponibili
+/**
+ * Una carta nella lista dello scambio: aggiunge una copia, senza superare le copie disponibili.
+ * @param {Array<{card: object, quantity: number}>} entries - le carte dello scambio
+ * @param {object} card - la carta da aggiungere
+ * @param {number} available - le copie disponibili
+ * @returns {Array<{card: object, quantity: number}>} la lista aggiornata
+ */
 function addCopy(entries, card, available) {
   const existing = entries.find((entry) => entry.card.id === card.id);
   if ((existing?.quantity ?? 0) >= available) return entries;
@@ -21,16 +27,41 @@ function addCopy(entries, card, available) {
   return [...entries, { card, quantity: 1 }];
 }
 
+/**
+ * Toglie una copia di una carta dallo scambio.
+ * @param {Array<{card: object, quantity: number}>} entries - le carte dello scambio
+ * @param {object} card - la carta da togliere
+ * @returns {Array<{card: object, quantity: number}>} la lista aggiornata
+ */
 function removeCopy(entries, card) {
   return entries
     .map((entry) => (entry.card.id === card.id ? { ...entry, quantity: entry.quantity - 1 } : entry))
     .filter((entry) => entry.quantity > 0);
 }
 
+/**
+ * Conta le carte di una lista, comprese le copie.
+ * @param {Array<{quantity: number}>} entries - le carte
+ * @returns {number} il totale
+ */
 const countCards = (entries) => entries.reduce((sum, entry) => sum + entry.quantity, 0);
+/**
+ * Scrive il numero di carte al singolare o al plurale.
+ * @param {number} count - quante carte
+ * @returns {string} il testo
+ */
 const cardsLabel = (count) => (count === 1 ? '1 carta' : `${count} carte`);
 
-// Un lato dello scambio, come nel mockup: titolo, numero di carte e carte con la × per toglierle
+/**
+ * Un lato dello scambio, come nel mockup: titolo, numero di carte e carte con la × per toglierle.
+ * @param {object} props - le proprietà del componente
+ * @param {string} props.title - il titolo
+ * @param {Array<{card: object, quantity: number}>} props.entries - le carte
+ * @param {Function} props.onRemove - toglie una carta
+ * @param {string} props.emptyText - il testo se non ci sono carte
+ * @param {React.ReactNode} [props.note] - una nota sotto le carte
+ * @returns {JSX.Element}
+ */
 function TradeSide({ title, entries, onRemove, emptyText, note }) {
   return (
     <section className="trade-side" aria-label={title}>
@@ -56,8 +87,17 @@ function TradeSide({ title, entries, onRemove, emptyText, note }) {
   );
 }
 
-// Carte da cui scegliere (le tue o quelle dell'amico): solo quelle con copie disponibili
-// (availableForTrade), con il pulsante "+" o "In offerta" sotto ogni carta
+/**
+ * Carte da cui scegliere (le tue o quelle dell'amico): solo quelle con copie disponibili
+ * (availableForTrade), con il pulsante "+" o "In offerta" sotto ogni carta.
+ * @param {object} props - le proprietà del componente
+ * @param {object[]} props.items - le carte tra cui scegliere
+ * @param {Array<{card: object, quantity: number}>} props.chosen - le carte già scelte
+ * @param {function(object): void} props.onAdd - aggiunge una carta
+ * @param {string} props.search - il testo cercato
+ * @param {string} props.chosenText - l'etichetta delle carte scelte
+ * @returns {JSX.Element}
+ */
 function TradePool({ items, chosen, onAdd, search, chosenText }) {
   const text = search.trim().toLowerCase();
   const visible = items.filter((entry) => entry.availableForTrade > 0 && (!text || entry.card.name.toLowerCase().includes(text)));
@@ -86,10 +126,13 @@ function TradePool({ items, chosen, onAdd, search, chosenText }) {
   );
 }
 
-// Nuovo scambio come nel mockup: /scambi/nuovo (anche ?amico={userId}). In alto le due offerte,
-// in basso le carte da cui scegliere: le tue (GET /me/cards) e quelle dell'amico
-// (GET /users/{userId}/cards). Prima di proporre si leggono gli avvisi (POST /trades/preview)
-// e, se ce ne sono, si chiede conferma; poi POST /trades.
+/**
+ * Nuovo scambio come nel mockup: /scambi/nuovo (anche ?amico={userId}). In alto le due offerte,
+ * in basso le carte da cui scegliere: le tue (GET /me/cards) e quelle dell'amico
+ * (GET /users/{userId}/cards). Prima di proporre si leggono gli avvisi (POST /trades/preview)
+ * e, se ce ne sono, si chiede conferma; poi POST /trades.
+ * @returns {JSX.Element}
+ */
 export default function NewTradePage() {
   const [friends, setFriends] = useState(null);
   const [friendId, setFriendId] = useState(new URLSearchParams(window.location.search).get('amico') ?? '');

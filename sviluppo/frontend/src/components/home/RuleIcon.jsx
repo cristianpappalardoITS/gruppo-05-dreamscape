@@ -34,6 +34,12 @@ const icons = {
   ),
 };
 
+/**
+ * Icona di una regola del gioco.
+ * @param {object} props - le proprietà del componente
+ * @param {string} props.type - il nome dell'icona
+ * @returns {JSX.Element}
+ */
 export default function RuleIcon({ type }) {
   return (
     <svg

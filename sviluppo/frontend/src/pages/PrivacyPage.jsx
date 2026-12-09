@@ -1,6 +1,10 @@
 import PageLayout from '../components/Layout/PageLayout.jsx';
 import './LegalPages.css';
 
+/**
+ * Pagina con l'informativa sulla privacy.
+ * @returns {JSX.Element}
+ */
 export default function PrivacyPage() {
   return (
     <PageLayout mainClassName="legal-layout-main">

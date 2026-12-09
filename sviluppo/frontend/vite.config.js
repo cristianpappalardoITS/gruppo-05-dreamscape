@@ -8,7 +8,10 @@ import { defineConfig, loadEnv } from 'vite'
 const ROOT = import.meta.dirname
 const htmlPages = readdirSync(ROOT).filter((file) => file.endsWith('.html')).map((file) => resolve(ROOT, file))
 
-// In sviluppo fa come nginx nei container: se per un indirizzo non c'è una pagina HTML, si apre il gioco
+/**
+ * In sviluppo fa come nginx nei container: se per un indirizzo non c'è una pagina HTML, si apre il gioco.
+ * @returns {object} il plugin di Vite
+ */
 const pageRouting = () => ({
   name: 'page-routing',
   configureServer(server) {

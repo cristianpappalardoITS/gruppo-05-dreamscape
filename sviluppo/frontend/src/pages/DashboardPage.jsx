@@ -8,21 +8,38 @@ import '../styles/home.css';
 import '../components/Collezione/Collezione.css';
 import '../components/Dashboard/Dashboard.css';
 
-// Migliaia sempre con il punto
+/**
+ * Migliaia sempre con il punto.
+ * @param {number} value - il numero
+ * @returns {string} il numero con i punti
+ */
 const formatNumber = (value) => String(value).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+/**
+ * Scrive quando si azzera una missione, in ora italiana.
+ * @param {string} iso - la data del backend
+ * @returns {string} il testo
+ */
 const formatMissionReset = (iso) => new Date(iso).toLocaleString('it-IT', {
   timeZone: 'Europe/Rome',
   weekday: 'long',
   hour: '2-digit',
   minute: '2-digit',
 });
+/**
+ * Scrive giorno e mese nel formato italiano.
+ * @param {string} iso - la data del backend
+ * @returns {string} il testo
+ */
 const formatDate = (iso) => new Date(iso).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' });
 const matchTypeNames = { RANKED: 'Classificata', CASUAL: 'Rapida', CHALLENGE: 'Sfida' };
 const factionNames = { DREAMS: 'Dreams', NIGHTMARES: 'Nightmares', MEMORIES: 'Memories' };
 
-// Dashboard del Dreamweaver (GET /me/summary): crediti, punteggio e lega, missioni,
-// cose in attesa, ultime partite e le carte dell'ultima apertura. Se la fazione non è ancora
-// scelta (GET /me/welcome) invita ad andare al Benvenuto.
+/**
+ * Dashboard del Dreamweaver (GET /me/summary): crediti, punteggio e lega, missioni,
+ * cose in attesa, ultime partite e le carte dell'ultima apertura. Se la fazione non è ancora
+ * scelta (GET /me/welcome) invita ad andare al Benvenuto.
+ * @returns {JSX.Element}
+ */
 export default function DashboardPage() {
   const [summary, setSummary] = useState(null);
   const [welcomeClaimed, setWelcomeClaimed] = useState(true);

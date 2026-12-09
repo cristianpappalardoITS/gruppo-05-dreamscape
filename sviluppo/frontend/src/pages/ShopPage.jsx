@@ -14,11 +14,24 @@ const rarityNames = {
   LEGENDARY: ['Leggendaria', 'Leggendarie'],
 };
 
+/**
+ * Scrive una percentuale nel formato italiano.
+ * @param {number} value - il valore
+ * @returns {string} il testo
+ */
 const percent = (value) => `${value.toLocaleString('it-IT', { maximumFractionDigits: 1 })}%`;
-// Migliaia sempre con il punto (toLocaleString in italiano non lo mette sotto 10.000)
+/**
+ * Scrive un numero di Dream Credits, con il punto delle migliaia.
+ * @param {number} value - i crediti
+ * @returns {string} il testo
+ */
 const credits = (value) => `${String(value).replace(/\B(?=(\d{3})+(?!\d))/g, '.')} DC`;
 
-// Contenuto del pacchetto dagli slot di GET /packs, es. "3 Comuni · 1 Rara · 1 carta speciale: ..."
+/**
+ * Contenuto del pacchetto dagli slot di GET /packs, es. "3 Comuni · 1 Rara · 1 carta speciale: ...".
+ * @param {object} pack - il pacchetto
+ * @returns {string[]} una descrizione per ogni slot
+ */
 function slotDescriptions(pack) {
   return pack.slots.map((slot) => {
     const [only] = slot.rarities;
@@ -34,8 +47,11 @@ function slotDescriptions(pack) {
   });
 }
 
-// Negozio come nel mockup (GET /packs): il saldo (GET /me/summary), i pacchetti in vendita e
-// l'acquisto con conferma (POST /packs/{packId}/open), poi l'apertura su /negozio/apertura/{openingId}
+/**
+ * Negozio come nel mockup (GET /packs): il saldo (GET /me/summary), i pacchetti in vendita e
+ * l'acquisto con conferma (POST /packs/{packId}/open), poi l'apertura su /negozio/apertura/{openingId}.
+ * @returns {JSX.Element}
+ */
 export default function ShopPage() {
   const [packs, setPacks] = useState(null);
   const [balance, setBalance] = useState(null);

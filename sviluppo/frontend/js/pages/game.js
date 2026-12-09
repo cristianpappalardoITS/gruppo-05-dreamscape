@@ -1,6 +1,11 @@
 const API_BASE = "/api/v1";
 const DEFAULT_FRAME_URL = "/cards/frames/cornice-dreams-leggendaria-v1.webp";
 
+/**
+ * Prepara il testo dell'effetto di una carta.
+ * @param {object} effect - l'effetto della carta, con name e text
+ * @returns {{name: string, text: string}|null} nome e testo senza spazi in più, oppure null se l'effetto è vuoto
+ */
 function formatEffectText(effect) {
   if (!effect || typeof effect !== "object") return null;
   const name = typeof effect.name === "string" ? effect.name.trim() : "";
@@ -9,6 +14,13 @@ function formatEffectText(effect) {
   return { name, text };
 }
 
+/**
+ * Scrive un valore della carta, con un'etichetta per i lettori di schermo.
+ * @param {Element|null} el - l'elemento in cui scrivere
+ * @param {string} hiddenLabel - l'etichetta letta dai lettori di schermo
+ * @param {number} value - il valore da mostrare
+ * @returns {void}
+ */
 function renderCardStat(el, hiddenLabel, value) {
   if (!el || typeof value !== "number") return;
   el.textContent = "";
@@ -20,6 +32,11 @@ function renderCardStat(el, hiddenLabel, value) {
   el.append(sr, document.createTextNode(String(value)));
 }
 
+/**
+ * Restituisce l'indirizzo della cornice della carta, oppure quella di riserva.
+ * @param {object} card - la carta
+ * @returns {string} l'indirizzo dell'immagine
+ */
 function resolveFrameUrl(card) {
   if (typeof card?.frameUrl === "string" && card.frameUrl) {
     return card.frameUrl;
@@ -32,6 +49,10 @@ function resolveFrameUrl(card) {
   return DEFAULT_FRAME_URL;
 }
 
+/**
+ * Cerca nel catalogo pubblico la carta d'esempio "Il Sogno Lucido".
+ * @returns {Promise<object|null>} la carta, oppure null se non si trova
+ */
 async function fetchTargetCard() {
   // L'id delle carte cambia da un database all'altro: "Il Sogno Lucido" si cerca per nome nel catalogo pubblico
   const listRes = await fetch(
@@ -53,6 +74,10 @@ async function fetchTargetCard() {
   );
 }
 
+/**
+ * Riempie la carta d'esempio della pagina con i dati del backend.
+ * @returns {Promise<void>}
+ */
 async function loadExampleCard() {
   const cardEl = document.querySelector(".game-card");
   if (!cardEl) return;

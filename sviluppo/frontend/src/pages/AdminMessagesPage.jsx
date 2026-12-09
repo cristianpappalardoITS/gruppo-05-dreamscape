@@ -11,15 +11,29 @@ const filters = [
   { status: '', label: 'Tutti' },
 ];
 
+/**
+ * Scrive data e ora nel formato italiano.
+ * @param {string} iso - la data del backend
+ * @returns {string} il testo
+ */
 const formatDate = (iso) => new Date(iso).toLocaleString('it-IT', { timeZone: 'Europe/Rome', dateStyle: 'short', timeStyle: 'short' });
 
+/**
+ * Prepara l'indirizzo dei messaggi con il filtro scelto.
+ * @param {string} status - lo stato dei messaggi, vuoto per tutti
+ * @param {number} page - il numero di pagina
+ * @returns {string} l'indirizzo
+ */
 function messagesPath(status, page) {
   const params = new URLSearchParams({ page, size: PAGE_SIZE });
   if (status) params.set('status', status);
   return `/admin/contact-messages?${params}`;
 }
 
-// Messaggi del form Contatti (GET e PUT /admin/contact-messages): si leggono e si archiviano, non si cancellano
+/**
+ * Messaggi del form Contatti (GET e PUT /admin/contact-messages): si leggono e si archiviano, non si cancellano.
+ * @returns {JSX.Element}
+ */
 export default function AdminMessagesPage() {
   // Filtro e pagina insieme: cambiando filtro si torna sempre alla prima pagina
   const [view, setView] = useState({ status: 'NEW', page: 0 });

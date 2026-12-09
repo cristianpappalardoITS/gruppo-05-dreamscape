@@ -2,8 +2,20 @@ import { useEffect, useState } from 'react';
 import { api } from '../../api.js';
 import './LeagueProgress.css';
 
+/**
+ * Scrive il punteggio nel formato italiano.
+ * @param {number} rating - il punteggio
+ * @returns {string} il testo
+ */
 const formatRating = (rating) => rating.toLocaleString('it-IT');
 
+/**
+ * Mostra quanto manca alla lega successiva (GET /leagues).
+ * @param {object} props - le proprietà del componente
+ * @param {number} props.rating - il punteggio del giocatore
+ * @param {object} props.league - la lega del giocatore
+ * @returns {JSX.Element|null}
+ */
 export default function LeagueProgress({ rating, league }) {
   const [leagues, setLeagues] = useState(null);
   const [error, setError] = useState(null);

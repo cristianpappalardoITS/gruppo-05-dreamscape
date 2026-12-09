@@ -1,4 +1,8 @@
 
+/**
+ * Parte illustrata delle pagine di accesso e registrazione.
+ * @returns {JSX.Element}
+ */
 const AuthArtwork = () => (
   <aside className="auth-artwork" aria-label="Dreamscape, il confine tra sogno e realtà">
     <div className="artwork-brand">

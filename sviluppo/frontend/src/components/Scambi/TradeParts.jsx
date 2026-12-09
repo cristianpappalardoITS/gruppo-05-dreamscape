@@ -1,7 +1,13 @@
 // Pezzi in comune tra la pagina Scambi e il Nuovo scambio
 import Card from '../Carta/Card';
 
-// Carte di un lato dello scambio: [{ card, quantity }], come piccole carte con le copie
+/**
+ * Carte di un lato dello scambio: [{ card, quantity }], come piccole carte con le copie.
+ * @param {object} props - le proprietà del componente
+ * @param {Array<{card: object, quantity: number}>} props.entries - le carte
+ * @param {string} [props.emptyText='Nessuna carta'] - il testo se non ci sono carte
+ * @returns {JSX.Element}
+ */
 export function TradeCards({ entries, emptyText = 'Nessuna carta' }) {
   if (entries.length === 0) return <p className="collection-message">{emptyText}</p>;
   return (
@@ -16,7 +22,10 @@ export function TradeCards({ entries, emptyText = 'Nessuna carta' }) {
   );
 }
 
-// Come funziona uno scambio, in tre passi: in Scambi e Nuovo scambio quando non c'è ancora niente
+/**
+ * Come funziona uno scambio, in tre passi: in Scambi e Nuovo scambio quando non c'è ancora niente.
+ * @returns {JSX.Element}
+ */
 export function TradeSteps() {
   return (
     <ol className="trade-steps">
@@ -36,7 +45,12 @@ export function TradeSteps() {
   );
 }
 
-// Avvisi su mazzi e ultime copie (POST /trades/preview, GET /trades/{tradeId}/deck-warnings)
+/**
+ * Avvisi su mazzi e ultime copie (POST /trades/preview, GET /trades/{tradeId}/deck-warnings)
+ * @param {object} props - le proprietà del componente
+ * @param {{deckWarnings: Array, lastCopyWarnings: Array}} props.warnings - gli avvisi
+ * @returns {JSX.Element|null}
+ */
 export function TradeWarnings({ warnings }) {
   const { deckWarnings, lastCopyWarnings } = warnings;
   if (deckWarnings.length === 0 && lastCopyWarnings.length === 0) return null;

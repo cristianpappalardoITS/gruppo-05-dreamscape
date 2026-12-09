@@ -6,7 +6,10 @@ import ConfirmDialog from '../components/Comuni/ConfirmDialog';
 import '../styles/home.css';
 import '../components/Mazzi/Mazzi.css';
 
-// Elenco dei mazzi (GET /decks): validità, problemi, modifica ed eliminazione
+/**
+ * Elenco dei mazzi (GET /decks): validità, problemi, modifica ed eliminazione.
+ * @returns {JSX.Element}
+ */
 export default function DecksPage() {
   const [decks, setDecks] = useState(null);
   const [error, setError] = useState(null);

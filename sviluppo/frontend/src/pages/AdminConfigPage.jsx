@@ -3,9 +3,12 @@ import { api, errorsByField } from '../api.js';
 import AdminLayout from '../components/Admin/AdminLayout';
 import AdminField from '../components/Admin/AdminField';
 
-// Configurazione del gioco: fazioni e vantaggi, limiti delle rarità, punti vita e round della modalità,
-// soglie e premi delle leghe, premi delle missioni. Codici, ordine e carta Lord non cambiano; i cambi valgono da subito
-// (anche nelle pagine pubbliche: GET /factions, GET /rules).
+/**
+ * Configurazione del gioco: fazioni e vantaggi, limiti delle rarità, punti vita e round della modalità,
+ * soglie e premi delle leghe, premi delle missioni. Codici, ordine e carta Lord non cambiano; i cambi valgono da subito
+ * (anche nelle pagine pubbliche: GET /factions, GET /rules).
+ * @returns {JSX.Element}
+ */
 export default function AdminConfigPage() {
   const [config, setConfig] = useState(null);
   const [error, setError] = useState(null);
@@ -55,14 +58,26 @@ export default function AdminConfigPage() {
   );
 }
 
-// Esito di un salvataggio sotto il suo form
+/**
+ * Esito di un salvataggio sotto il suo form.
+ * @param {object} props - le proprietà del componente
+ * @param {Error|null} props.error - l'errore del salvataggio
+ * @param {boolean} props.saved - true se è salvato
+ * @returns {JSX.Element|null}
+ */
 function SaveResult({ error, saved }) {
   if (error) return <p className="admin-message admin-message--error" role="alert">{error.message}</p>;
   if (saved) return <p className="admin-message admin-message--ok" role="status">Salvato.</p>;
   return null;
 }
 
-// Una fazione: PUT /admin/factions/{code}. I vantaggi mandati sostituiscono quelli di prima
+/**
+ * Una fazione: PUT /admin/factions/{code}. I vantaggi mandati sostituiscono quelli di prima.
+ * @param {object} props - le proprietà del componente
+ * @param {object} props.faction - la fazione
+ * @param {object[]} props.factions - tutte le fazioni
+ * @returns {JSX.Element}
+ */
 function FactionForm({ faction, factions }) {
   const [values, setValues] = useState({
     name: faction.name,
@@ -159,7 +174,13 @@ function FactionForm({ faction, factions }) {
   );
 }
 
-// Limiti delle rarità nei mazzi: PUT /admin/rarities/{code}, una riga alla volta
+/**
+ * Limiti delle rarità nei mazzi: PUT /admin/rarities/{code}, una riga alla volta.
+ * @param {object} props - le proprietà del componente
+ * @param {object[]} props.rarities - le rarità
+ * @param {number} props.deckSize - le carte di un mazzo
+ * @returns {JSX.Element}
+ */
 function RaritiesForm({ rarities, deckSize }) {
   const [rows, setRows] = useState(() => rarities.map((rarity) => ({ ...rarity, maxPerDeck: rarity.maxPerDeck ?? '' })));
   // I valori salvati, per capire se un limite si sta abbassando
@@ -235,7 +256,12 @@ function RaritiesForm({ rarities, deckSize }) {
   );
 }
 
-// Una modalità: PUT /admin/game-modes/{code}
+/**
+ * Una modalità: PUT /admin/game-modes/{code}.
+ * @param {object} props - le proprietà del componente
+ * @param {object} props.mode - la modalità
+ * @returns {JSX.Element}
+ */
 function GameModeForm({ mode }) {
   const [values, setValues] = useState({
     name: mode.name,
@@ -298,7 +324,12 @@ function GameModeForm({ mode }) {
   );
 }
 
-// Soglie e premi delle leghe: PUT /admin/leagues con tutte le leghe insieme
+/**
+ * Soglie e premi delle leghe: PUT /admin/leagues con tutte le leghe insieme.
+ * @param {object} props - le proprietà del componente
+ * @param {object[]} props.leagues - le leghe
+ * @returns {JSX.Element}
+ */
 function LeaguesForm({ leagues }) {
   const [rows, setRows] = useState(() => leagues.map((league) => ({ ...league })));
   const [saving, setSaving] = useState(false);
@@ -371,7 +402,12 @@ function LeaguesForm({ leagues }) {
 const missionPeriods = { DAILY: 'Ogni giorno', WEEKLY: 'Ogni settimana' };
 const missionMatches = { RANKED: 'Solo classificate', CASUAL: 'Solo rapide' };
 
-// Premi delle missioni: PUT /admin/missions con tutte le missioni insieme
+/**
+ * Premi delle missioni: PUT /admin/missions con tutte le missioni insieme.
+ * @param {object} props - le proprietà del componente
+ * @param {object[]} props.missions - le missioni
+ * @returns {JSX.Element}
+ */
 function MissionsForm({ missions }) {
   const [rows, setRows] = useState(() => missions.map((mission) => ({ ...mission })));
   const [saving, setSaving] = useState(false);

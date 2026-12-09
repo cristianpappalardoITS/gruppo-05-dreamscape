@@ -1,6 +1,10 @@
 import PageLayout from '../components/Layout/PageLayout.jsx';
 import './LegalPages.css';
 
+/**
+ * Pagina con i termini di servizio.
+ * @returns {JSX.Element}
+ */
 export default function TermsPage() {
   return (
     <PageLayout mainClassName="legal-layout-main">

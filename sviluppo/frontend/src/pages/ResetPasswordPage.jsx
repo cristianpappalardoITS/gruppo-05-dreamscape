@@ -6,8 +6,11 @@ import PasswordInput from '../components/Comuni/PasswordInput';
 import LoginButton from '../components/Login/LoginButton';
 import '../components/Login/Login.css';
 
-// Nuova password dal link dell'email (POST /auth/password-resets): il token arriva nell'indirizzo
-// (?token=...). Dopo il cambio tutti i dispositivi vengono scollegati, quindi si torna all'accesso.
+/**
+ * Nuova password dal link dell'email (POST /auth/password-resets): il token arriva nell'indirizzo
+ * (?token=...). Dopo il cambio tutti i dispositivi vengono scollegati, quindi si torna all'accesso.
+ * @returns {JSX.Element}
+ */
 const ResetPasswordPage = () => {
   const token = new URLSearchParams(window.location.search).get('token');
   // 'form' finché si sceglie la password, 'done' dopo il cambio, 'invalid' se il link non vale

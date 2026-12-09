@@ -1,7 +1,13 @@
 import './FullscreenButton.css';
 
-// Pulsante dello schermo intero (stato da useFullscreen): quattro angoli verso l'esterno per entrare,
-// verso l'interno per uscire. Dove il browser non lo permette (iPhone) non si mostra.
+/**
+ * Pulsante dello schermo intero (stato da useFullscreen): quattro angoli verso l'esterno per entrare,
+ * verso l'interno per uscire. Dove il browser non lo permette (iPhone) non si mostra.
+ * @param {object} props - le proprietà del componente
+ * @param {object} props.fullscreen - lo stato di useFullscreen
+ * @param {string} [props.className=''] - altre classi CSS
+ * @returns {JSX.Element|null}
+ */
 export default function FullscreenButton({ fullscreen, className = '' }) {
   if (!fullscreen.supported) return null;
   const label = fullscreen.isFullscreen ? 'Esci dallo schermo intero' : 'Schermo intero';

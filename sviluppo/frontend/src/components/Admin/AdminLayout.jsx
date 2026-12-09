@@ -13,12 +13,28 @@ const adminLinks = [
   { label: 'Messaggi', href: '/admin/messaggi' },
 ];
 
+/**
+ * Restituisce il percorso della pagina, senza la barra finale.
+ * @returns {string} il percorso
+ */
 const currentPath = () => window.location.pathname.replace(/\/$/, '') || '/';
+/**
+ * Dice se una voce del menu è quella della pagina aperta.
+ * @param {{href: string, exact: boolean}} link - la voce del menu
+ * @returns {boolean} true se è quella aperta
+ */
 const isActive = ({ href, exact }) => (exact ? currentPath() === href : currentPath().startsWith(href));
 
-// Cornice di tutte le pagine del backoffice: intestazione con il menu dell'admin e controllo dell'accesso.
-// Chi non è collegato va all'accesso (lo fa api.js), chi è un giocatore torna alla sua Dashboard.
-// Il contenuto si mostra solo dopo il controllo: le API /admin rispondono comunque 403 ai giocatori.
+/**
+ * Cornice di tutte le pagine del backoffice: intestazione con il menu dell'admin e controllo dell'accesso.
+ * Chi non è collegato va all'accesso (lo fa api.js), chi è un giocatore torna alla sua Dashboard.
+ * Il contenuto si mostra solo dopo il controllo: le API /admin rispondono comunque 403 ai giocatori.
+ * @param {object} props - le proprietà del componente
+ * @param {string} props.title - il titolo della pagina
+ * @param {React.ReactNode} [props.actions] - i pulsanti accanto al titolo
+ * @param {React.ReactNode} props.children - il contenuto
+ * @returns {JSX.Element|null}
+ */
 export default function AdminLayout({ title, actions, children }) {
   const [admin, setAdmin] = useState(null);
   const [error, setError] = useState(null);

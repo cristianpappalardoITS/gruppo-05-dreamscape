@@ -1,3 +1,6 @@
+/**
+ * @file Pagina Regolamento: indice delle sezioni, con quella corrente in evidenza.
+ */
 const index = document.querySelector(".rules-index");
 const toggle = document.querySelector(".rules-index-toggle");
 const current = document.querySelector(".rules-index-current");
@@ -6,7 +9,11 @@ const sections = [...document.querySelectorAll(".rules-section")];
 const desktop = window.matchMedia("(min-width: 992px)");
 
 if (index && toggle && current && links.length && sections.length) {
-  // Opens or closes the dropdown (mobile only)
+  /**
+   * Apre o chiude l'indice a comparsa (solo da telefono).
+   * @param {boolean} isOpen - true per aprirlo
+   * @returns {void}
+   */
   const setOpen = (isOpen) => {
     index.classList.toggle("is-open", isOpen);
     toggle.setAttribute("aria-expanded", String(isOpen));
@@ -16,11 +23,19 @@ if (index && toggle && current && links.length && sections.length) {
     );
   };
 
-  // Text shown in the collapsed bar
+  /**
+   * Restituisce il testo da mostrare nella barra chiusa.
+   * @param {Element} link - il link dell'indice
+   * @returns {string} numero e nome della sezione
+   */
   const getLabel = (link) =>
     `${link.querySelector(".rules-index-number").textContent} · ${link.querySelector(".rules-index-label").textContent}`;
 
-  // Marks the link of the given section as current and updates the bar
+  /**
+   * Segna come corrente il link della sezione e aggiorna la barra.
+   * @param {string} id - l'id della sezione
+   * @returns {void}
+   */
   const setActive = (id) => {
     links.forEach((link) => {
       const isCurrent = link.getAttribute("href") === `#${id}`;

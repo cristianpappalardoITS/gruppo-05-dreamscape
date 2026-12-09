@@ -6,7 +6,12 @@ import { factionNames } from './adminFormat';
 
 const DEFAULT_FOCUS_Y = 0.4;
 
-// I valori del form partendo da una carta del backoffice (GET /admin/cards); per una carta nuova vuoti
+/**
+ * I valori del form partendo da una carta del backoffice (GET /admin/cards); per una carta nuova vuoti.
+ * @param {object|null} card - la carta da modificare
+ * @param {boolean} fullArt - true per una full art
+ * @returns {object} i valori del form
+ */
 function initialValues(card, fullArt) {
   return {
     code: card?.code ?? '',
@@ -27,11 +32,27 @@ function initialValues(card, fullArt) {
   };
 }
 
+/**
+ * Trasforma un testo vuoto in null.
+ * @param {*} value - il valore del campo
+ * @returns {*} il valore, oppure null se è vuoto
+ */
 const orNull = (value) => (value === '' || value === undefined ? null : value);
+/**
+ * Trasforma il valore di un campo in un numero.
+ * @param {string|number|null} value - il valore del campo
+ * @returns {number|null} il numero, oppure null se è vuoto
+ */
 const numberOrNull = (value) => (value === '' || value === null ? null : Number(value));
 
-// Il corpo di POST e PUT /admin/cards. Con PUT si mandano tutti i dati: quelli che mancano si svuotano.
-// La full art manda solo codice, carta base, illustrazione e stato: il resto lo prende dalla carta base.
+/**
+ * Il corpo di POST e PUT /admin/cards. Con PUT si mandano tutti i dati: quelli che mancano si svuotano.
+ * La full art manda solo codice, carta base, illustrazione e stato: il resto lo prende dalla carta base.
+ * @param {object} values - i valori del form
+ * @param {boolean} fullArt - true per una full art
+ * @param {object} [effect] - l'effetto scelto
+ * @returns {object} il corpo della richiesta
+ */
 function requestBody(values, fullArt, effect) {
   const artwork = {
     illustrationUrl: values.illustrationUrl,
@@ -57,9 +78,18 @@ function requestBody(values, fullArt, effect) {
   };
 }
 
-// Scheda di una carta del backoffice: nuova carta, nuova full art o modifica (POST/PUT /admin/cards).
-// card: la carta da modificare, oppure null per una nuova; fullArt: per una full art nuova.
-// options: { factions, rarities, effects, cardSets, legendaries } per le scelte del form.
+/**
+ * Scheda di una carta del backoffice: nuova carta, nuova full art o modifica (POST/PUT /admin/cards).
+ * card: la carta da modificare, oppure null per una nuova; fullArt: per una full art nuova.
+ * options: { factions, rarities, effects, cardSets, legendaries } per le scelte del form.
+ * @param {object} props - le proprietà del componente
+ * @param {object|null} props.card - la carta da modificare
+ * @param {boolean} [props.fullArt=false] - true per una full art nuova
+ * @param {object} props.options - le scelte del form
+ * @param {function(object, string): void} props.onSaved - riceve la carta salvata e il messaggio
+ * @param {Function} props.onClose - chiude la scheda
+ * @returns {JSX.Element}
+ */
 export default function CardEditor({ card, fullArt: newFullArt = false, options, onSaved, onClose }) {
   const isNew = !card;
   const fullArt = isNew ? newFullArt : card.variantType === 'FULL_ART';

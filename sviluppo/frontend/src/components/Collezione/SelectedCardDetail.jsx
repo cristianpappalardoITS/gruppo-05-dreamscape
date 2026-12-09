@@ -2,8 +2,13 @@ import { useState } from 'react';
 import Card from '../Carta/Card';
 import CardZoom from '../Carta/CardZoom';
 
-// Mostra la carta grande e le sue informazioni principali.
-// Premendo la carta si può ingrandire e girare per vedere il retro.
+/**
+ * Mostra la carta grande e le sue informazioni principali.
+ * Premendo la carta si può ingrandire e girare per vedere il retro.
+ * @param {object} props - le proprietà del componente
+ * @param {{card: object, quantity: number}|null} props.entry - la carta scelta
+ * @returns {JSX.Element}
+ */
 export default function SelectedCardDetail({ entry }) {
   const [zoomed, setZoomed] = useState(false);
 

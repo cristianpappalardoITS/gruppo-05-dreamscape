@@ -6,9 +6,12 @@ import InputField from '../components/Login/InputField';
 import LoginButton from '../components/Login/LoginButton';
 import '../components/Login/Login.css';
 
-// Password dimenticata (POST /auth/password-reset-requests): si chiede l'email e il backend manda un
-// link per scegliere la password nuova. La risposta è sempre 202, anche se l'email non è registrata,
-// quindi la pagina mostra sempre lo stesso messaggio (così nessuno scopre chi è iscritto).
+/**
+ * Password dimenticata (POST /auth/password-reset-requests): si chiede l'email e il backend manda un
+ * link per scegliere la password nuova. La risposta è sempre 202, anche se l'email non è registrata,
+ * quindi la pagina mostra sempre lo stesso messaggio (così nessuno scopre chi è iscritto).
+ * @returns {JSX.Element}
+ */
 const ForgotPasswordPage = () => {
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);

@@ -1,5 +1,10 @@
 const DESKTOP_QUERY = "(min-width: 992px)";
 
+/**
+ * Attiva il menu a comparsa delle pagine pubbliche: si apre con il pulsante e si chiude con un
+ * link, con Esc o passando al layout da computer.
+ * @returns {void}
+ */
 export function initNavbar() {
   const toggle = document.querySelector(".hamburger-menu");
   const menu = document.querySelector("#main-menu");

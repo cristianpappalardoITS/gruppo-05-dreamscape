@@ -1,0 +1,24 @@
+# I motori di ricerca leggono le pagine pubbliche. Restano fuori le pagine che chiedono l'accesso,
+# il backoffice e le API.
+User-agent: *
+Disallow: /admin
+Disallow: /amici
+Disallow: /arena
+Disallow: /benvenuto
+Disallow: /classifica
+Disallow: /collezione
+Disallow: /dashboard
+Disallow: /mazzi
+Disallow: /negozio
+Disallow: /nuova-password
+Disallow: /partite
+Disallow: /password-dimenticata
+Disallow: /profilo
+Disallow: /scambi
+Disallow: /sfide
+Disallow: /storico
+Disallow: /api/
+Disallow: /swagger-ui
+Disallow: /v3/api-docs
+
+Sitemap: https://dreamscape-tcg.it/sitemap.xml

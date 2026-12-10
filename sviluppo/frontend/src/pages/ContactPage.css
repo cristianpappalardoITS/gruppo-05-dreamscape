@@ -1,0 +1,126 @@
+.contact-layout-main {
+  padding: clamp(24px, 5vw, 56px) 16px 64px;
+}
+
+.contact-page {
+  width: min(100%, 720px);
+  margin: 0 auto;
+  padding: clamp(20px, 5vw, 40px);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-lg);
+  background: var(--card-bg);
+  color: var(--text-light);
+}
+
+.contact-page__header {
+  margin-bottom: 28px;
+}
+
+.contact-page__eyebrow {
+  margin: 0 0 8px;
+  color: var(--gold-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.contact-page__header h1 {
+  margin: 0;
+  color: var(--gold-hover);
+  font-family: var(--font-title);
+  font-size: clamp(1.8rem, 7vw, 2.6rem);
+  line-height: 1.2;
+}
+
+.contact-page__header > p:last-child {
+  margin: 12px 0 0;
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.contact-form {
+  display: grid;
+  gap: 20px;
+}
+
+.contact-form__field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.contact-form__field label {
+  color: var(--text-light);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.contact-form__field input,
+.contact-form__field textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-sm);
+  background: var(--input-bg);
+  color: var(--text-light);
+  font: inherit;
+  line-height: 1.5;
+}
+
+.contact-form__field textarea {
+  min-height: 160px;
+  resize: vertical;
+}
+
+.contact-form__field input:focus-visible,
+.contact-form__field textarea:focus-visible {
+  border-color: var(--gold-primary);
+  outline: 2px solid var(--gold-primary);
+  outline-offset: 2px;
+}
+
+.contact-form__field [aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.contact-form__error {
+  color: var(--danger-text);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.contact-form__count {
+  justify-self: end;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.contact-form__feedback {
+  margin: 0;
+  color: var(--danger-text);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.contact-form__feedback--success {
+  color: var(--gold-hover);
+}
+
+.contact-form__submit {
+  width: 100%;
+}
+
+@media (max-width: 420px) {
+  .contact-layout-main {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .contact-page {
+    padding: 20px 16px;
+    border-radius: var(--radius-md);
+  }
+}

@@ -4,21 +4,29 @@ Regole valide per tutto il codice del progetto. Per i nomi vedi [naming.md](nami
 
 ## Organizzazione dei package del backend
 
-Il package base è `it.gruppo5.tcg`. Il nome è neutro (come `Card`, `Faction`, `Deck`) e non va cambiato se cambia il tema del gioco.
+Il package base del backend è `it.somnia.dreamscape.api`; quello del motore di gioco è `it.somnia.dreamscape.engine`.
 
-I package del backend sono divisi **per funzionalità** (`deck/`, `trade/`...), non per tipo (`controllers/`, `services/`...). Dentro ogni package ci sono controller, service, repository, entità e DTO di quella funzionalità.
+I package del backend sono divisi **per funzionalità** (`deck/`, `trade/`...), non per tipo. Dentro ogni funzionalità ci sono le stesse sottocartelle: `controller/`, `service/`, `repository/`, `model/` (entità JPA) e `dto/` con `request/` e `response/`. Le cartelle vuote hanno un file `.gitkeep`, da togliere quando arriva la prima classe.
 
 ```
 deck/
-├── DeckController.java
-├── DeckService.java
-├── DeckRepository.java
-├── Deck.java                # entità JPA
-├── DeckCard.java            # entità JPA (tabella di relazione)
+├── controller/
+│   └── DeckController.java
+├── service/
+│   └── DeckService.java
+├── repository/
+│   └── DeckRepository.java
+├── model/
+│   ├── Deck.java            # entità JPA
+│   └── DeckCard.java        # entità JPA (tabella di relazione)
 └── dto/
-    ├── DeckRequest.java
-    └── DeckResponse.java
+    ├── request/
+    │   └── DeckRequest.java
+    └── response/
+        └── DeckResponse.java
 ```
+
+`admin/` non ha `model/` né `repository/`: usa quelli delle altre funzionalità. `common/` ha `config/`, `security/`, `exception/`, `storage/` e `dto/response/` (la lista paginata `PageResponse`). Le eccezioni di una funzionalità stanno nel suo `service/`.
 
 ## Lingua
 
@@ -59,10 +67,11 @@ if (deck.isEmpty()) return BattleResult.draw();
 
 Il file `.editorconfig` (vedi [template.md](template.md#editorconfig)) applica queste regole in automatico in IntelliJ, Eclipse e VS Code.
 
-## Motore di gioco (`engine/`)
+## Motore di gioco (`sviluppo/engine/`)
 
-- È **Java puro**: nessuna dipendenza da Spring, JPA, PostgreSQL o HTTP. Il backend lo usa, non il contrario.
-- Riceve dati in ingresso (mazzi, carte, configurazione) e restituisce un risultato (vincitore, turni). Non legge né scrive sul database.
+- È un **microservizio** con due parti ([decisione 029](decisioni/029-motore-di-gioco.md)): `engine-core` con le regole ed `engine-service` che le espone via HTTP al solo backend.
+- `engine-core` è **Java puro**: nessuna dipendenza da Spring, JPA, PostgreSQL o HTTP. `engine-service` non contiene logica di gioco.
+- Riceve dati in ingresso (mazzi, carte, configurazione) e restituisce un risultato (vincitore, round e log della partita). Non legge né scrive sul database.
 - **Deterministico e testabile:** il mescolamento usa un `Random` passato dall'esterno, così nei test si usa un seed fisso e il risultato è sempre lo stesso.
 - I valori di gioco (punti vita, carte per mazzo, copie massime, bonus di fazione) stanno in **una sola classe di configurazione**, non sparsi nel codice. Sono ancora in discussione e cambieranno.
 - Ogni regola del regolamento ha almeno un test JUnit.
@@ -91,7 +100,7 @@ if (deck.size() != 20) { ... }
 life -= damage + 1;
 ```
 
-## Backend (`backend/`)
+## Backend (`sviluppo/backend/`)
 
 - Struttura a livelli: **Controller → Service → Repository**.
   - Il **controller** riceve la richiesta, valida l'input, chiama il service, restituisce la risposta. Niente logica di business.
@@ -99,6 +108,12 @@ life -= damage + 1;
   - Il **repository** accede al database e basta.
 - Le **entità JPA non escono mai dalle API**: si usano DTO (`DeckRequest`, `DeckResponse`).
 - Dependency injection **tramite costruttore**, mai `@Autowired` sui campi.
+- **Lombok** si usa solo con queste annotazioni:
+  - `@RequiredArgsConstructor` per l'iniezione tramite costruttore (campi `private final`), al posto del costruttore scritto a mano;
+  - `@Getter`, `@Setter` e `@NoArgsConstructor(access = AccessLevel.PROTECTED)` sulle entità JPA;
+  - `@Slf4j` per i log.
+
+  Mai `@Data`, `@EqualsAndHashCode` o `@ToString` sulle entità JPA: caricano le relazioni lazy e confrontano male le righe ancora senza id. I DTO sono `record` Java, senza Lombok.
 - Validazione dell'input con `@Valid` e annotazioni (`@NotBlank`, `@Size`...).
 - Gli errori si lanciano come eccezioni specifiche (`DeckNotFoundException`) e si gestiscono in un unico `@RestControllerAdvice`.
 - Il **mescolamento dei mazzi e la simulazione avvengono solo lato server**. Il client non decide mai l'esito di una partita né il contenuto di un pacchetto.
@@ -139,16 +154,16 @@ public class DeckController {
 
 ## Database
 
-- **PostgreSQL 18** e **Flyway**. Le modifiche allo schema si fanno solo con migration versionate in `backend/src/main/resources/db/migration/`, mai a mano sul proprio PC. Una migration già eseguita non si modifica: se serve una correzione, si scrive una migration nuova.
+- **PostgreSQL 18** e **Flyway**. Le modifiche allo schema si fanno solo con migration versionate in `sviluppo/backend/src/main/resources/db/migration/`, mai a mano sul proprio PC. Una migration già eseguita non si modifica: se serve una correzione, si scrive una migration nuova.
 - Ogni tabella ha una chiave primaria `id` di tipo `UUID` v7. In Java il campo è `java.util.UUID`, generato da Hibernate con `@UuidGenerator(style = UuidGenerator.Style.VERSION_7)`. Il `DEFAULT uuidv7()` del database serve alle migration con i dati.
 - Le relazioni hanno sempre la foreign key dichiarata. PostgreSQL non indicizza da solo le colonne delle foreign key: se si cercano righe per quella colonna, serve un indice.
 - `spring.jpa.hibernate.ddl-auto=validate`: Hibernate controlla le tabelle ma non le crea né le modifica.
-- I dati finti per sviluppo e test stanno in `backend/src/main/resources/db/testdata/`, attivi solo nel profilo `dev` e nei test. Il catalogo vero sta nelle migration `V100` e successive.
+- I dati finti per sviluppo e test stanno in `sviluppo/backend/src/main/resources/db/testdata/`, attivi solo nel profilo `dev` e nei test. Il catalogo vero sta nelle migration `V100` e successive.
 - Schema completo e spiegazione delle scelte: [docs/database/schema.md](database/schema.md).
 
 ## Frontend
 
-**Tecnologie scelte:** pagine **HTML, CSS e JavaScript**; i **componenti** (es. la carta) si scrivono in **React**. Decisione del 2/11: cambia quella del 26/10 "HTML, CSS e JavaScript, senza framework" solo per i componenti. Le pagine non diventano un'applicazione React. I dati arrivano dalle API del backend: vedi la [guida ai dati per il frontend](api/guida-frontend.md).
+**Tecnologie scelte:** pagine **HTML, CSS e JavaScript**; i **componenti** (es. la carta) si scrivono in **React**. Decisione del 2/11: cambia quella del 26/10 "HTML, CSS e JavaScript, senza framework" solo per i componenti. Le pagine non diventano un'applicazione React. I dati arrivano dalle API del backend, descritte in Swagger.
 
 **Proposta di strumenti, da confermare da Gaia nella #72:** Vite, che gestisce più pagine HTML e i componenti React, in JavaScript (non TypeScript). Il container del frontend serve le pagine e manda `/api` al backend, così sito e API hanno lo stesso indirizzo (decisione 7 del 2/11).
 

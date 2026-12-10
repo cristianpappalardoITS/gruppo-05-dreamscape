@@ -80,7 +80,7 @@ Closes #numero
 ## Checklist
 - [ ] Il codice segue le linee guida in `docs/` (naming, commenti, formattazione)
 - [ ] I test passano e ho aggiunto test per le parti nuove
-- [ ] Ho aggiornato la documentazione (Javadoc, docs/api, docs/decisioni)
+- [ ] Ho aggiornato la documentazione (Javadoc, Swagger, docs/decisioni)
 - [ ] Nessuna credenziale o file generato nel commit
 
 ## Screenshot (se ci sono modifiche grafiche)
@@ -105,7 +105,7 @@ di COM-04 senza toccare il motore.
 ## Template: Classe del motore di gioco
 
 ```java
-package it.gruppo5.tcg.engine;
+package it.somnia.dreamscape.engine;
 
 import java.util.Objects;
 
@@ -145,10 +145,10 @@ public class DamageCalculator {
 ## Template: Service Spring
 
 ```java
-package it.gruppo5.tcg.deck;
+package it.somnia.dreamscape.api.deck;
 
-import it.gruppo5.tcg.deck.dto.DeckRequest;
-import it.gruppo5.tcg.deck.dto.DeckResponse;
+import it.somnia.dreamscape.api.deck.dto.DeckRequest;
+import it.somnia.dreamscape.api.deck.dto.DeckResponse;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -181,7 +181,7 @@ public class DeckService {
 ## Template: Test JUnit
 
 ```java
-package it.gruppo5.tcg.engine;
+package it.somnia.dreamscape.engine;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -280,7 +280,7 @@ Cosa cambia per SWD, WMD, DGS. Cosa resta aperto.
 - ...
 ```
 
-## Template: README di modulo (`engine/README.md`, `backend/README.md`...)
+## Template: README di modulo (`sviluppo/engine/README.md`, `sviluppo/backend/README.md`...)
 
 ````markdown
 # Nome modulo
@@ -288,17 +288,18 @@ Cosa cambia per SWD, WMD, DGS. Cosa resta aperto.
 Cosa fa il modulo, in una o due frasi.
 
 ## Requisiti
-- Java 17+
-- Maven 3.9+
+- Java 25
+- Docker (PostgreSQL e test con Testcontainers)
+- Gradle: non serve installarlo, c'è il wrapper `./gradlew`
 
 ## Avvio
 ```bash
-mvn spring-boot:run
+./gradlew bootRun
 ```
 
 ## Test
 ```bash
-mvn test
+./gradlew test
 ```
 
 ## Configurazione
@@ -312,7 +313,7 @@ Breve descrizione dei package principali.
 
 ## `.editorconfig`
 
-Da salvare nella radice del repository.
+È nella radice del repository dal 7/12 (decisione [020](decisioni/020-flusso-github.md)).
 
 ```ini
 root = true
@@ -326,9 +327,12 @@ indent_style = space
 indent_size = 4
 max_line_length = 120
 
-[*.{html,css,js,json,yml,yaml}]
+[*.{html,css,js,jsx,json,yml,yaml}]
 indent_size = 2
 
 [*.md]
 trim_trailing_whitespace = false
+
+[*.bat]
+end_of_line = crlf
 ```

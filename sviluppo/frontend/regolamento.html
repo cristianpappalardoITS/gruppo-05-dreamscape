@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="initial-scale=1, width=device-width">
+  <!-- SEO: title e meta description dedicati alle regole di gioco -->
+  <title>Regolamento Dreamscape: Mazzi, Round, Fazioni e Vittoria</title>
+  <meta name="description" content="Leggi il regolamento ufficiale di Dreamscape: mazzi da 20 carte, limiti per rarità, 20 punti vita, bonus +1 ATT di fazione, limite di 60 round e modalità.">
+
+  <!-- OpenGraph e Twitter Card -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Regolamento Dreamscape: Mazzi, Round, Fazioni e Vittoria">
+  <meta property="og:description" content="Leggi il regolamento ufficiale di Dreamscape: mazzi da 20 carte, limiti per rarità, 20 punti vita, bonus +1 ATT di fazione, limite di 60 round e modalità.">
+  <meta property="og:url" content="https://dreamscape-tcg.it/regolamento">
+  <meta property="og:image" content="https://dreamscape-tcg.it/assets/images/social/og-image.jpg">
+  <meta property="og:locale" content="it_IT">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Regolamento Dreamscape: Mazzi, Round, Fazioni e Vittoria">
+  <meta name="twitter:description" content="Regole complete di Dreamscape TCG: mazzi da 20 carte, fazioni, round, condizioni di fine partita e modalità.">
+  <meta name="twitter:image" content="https://dreamscape-tcg.it/assets/images/social/og-image.jpg">
+
+  <!-- Dati strutturati JSON-LD per identificare l'organizzazione e il sito -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://dreamscape-tcg.it/#organization",
+        "name": "Dreamscape TCG",
+        "url": "https://dreamscape-tcg.it/",
+        "logo": "https://dreamscape-tcg.it/assets/images/logo/dreamscape-logo-header.svg",
+        "email": "support@dreamscape-tcg.it",
+        "sameAs": [
+          "https://www.instagram.com/dreamscapeofficial2026/?hl=it"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://dreamscape-tcg.it/#website",
+        "name": "Dreamscape TCG",
+        "url": "https://dreamscape-tcg.it/",
+        "inLanguage": "it-IT",
+        "publisher": {
+          "@id": "https://dreamscape-tcg.it/#organization"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://dreamscape-tcg.it/regolamento#webpage",
+        "url": "https://dreamscape-tcg.it/regolamento",
+        "name": "Regolamento Dreamscape: Mazzi, Round, Fazioni e Vittoria",
+        "description": "Leggi il regolamento ufficiale di Dreamscape: mazzi da 20 carte, limiti per rarità, 20 punti vita, bonus +1 ATT di fazione, limite di 60 round e modalità.",
+        "inLanguage": "it-IT",
+        "isPartOf": {
+          "@id": "https://dreamscape-tcg.it/#website"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- URL canonico della pagina per evitare contenuti duplicati -->
+  <link rel="canonical" href="https://dreamscape-tcg.it/regolamento">
+  <!-- Favicon del sito -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,700;1,400&display=swap" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container site-header-inner">
+
+      <!-- Logo -->
+      <a class="logo-link" href="/" aria-label="Dreamscape, torna alla home">
+        <img class="logo" src="/assets/images/logo/dreamscape-logo-header.svg" alt="Logo di Dreamscape" width="180" height="40">
+      </a>
+
+      <nav class="navbar" aria-label="Navigazione principale">
+        <button class="hamburger-menu" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="main-menu">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+
+        <!-- Dropdown on mobile, part of the grid on desktop -->
+        <div id="main-menu" class="menu-list">
+
+          <!-- Page links -->
+          <ul class="menu-links">
+            <li><a class="menu-link" href="/">Home</a></li>
+            <li><a class="menu-link" href="/il-gioco">Gioco</a></li>
+            <li><a class="menu-link" href="/regolamento" aria-current="page">Regolamento</a></li>
+            <li><a class="menu-link" href="/glossario">Glossario</a></li>
+            <li><a class="menu-link" href="/chi-siamo">Chi siamo</a></li>
+            <li><a class="menu-link" href="/faq">FAQ</a></li>
+          </ul>
+
+          <!-- Profile -->
+          <a class="menu-link account-link" href="/login">
+            <img class="account-icon" src="/assets/images/icons/account.svg" alt="" width="20" height="20" aria-hidden="true">
+            <span class="account-label">Accedi</span>
+          </a>
+
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-glow">
+    <div class="container-wide">
+
+      <header class="rules-hero">
+        <h1 class="rules-title">Regolamento</h1>
+        <p class="rules-subtitle">Tutto quello che devi sapere per giocare</p>
+      </header>
+
+      <div class="rules-layout">
+
+        <!-- Index -->
+        <nav class="rules-index" aria-labelledby="rules-index-title">
+          <div class="rules-index-header">
+            <h2 id="rules-index-title" class="rules-index-title">Indice</h2>
+            <button class="rules-index-toggle" type="button" aria-expanded="false" aria-controls="rules-index-list" aria-label="Apri l'indice">
+              <span class="rules-index-current" aria-hidden="true">01 · Costruisci un mazzo valido</span>
+              <i class="fa-solid fa-chevron-down rules-index-chevron" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <ol id="rules-index-list" class="rules-index-list">
+            <li>
+              <a class="rules-index-link" href="#build-deck" aria-current="true">
+                <span class="rules-index-number">01</span>
+                <span class="rules-index-label">Costruisci un mazzo valido</span>
+              </a>
+            </li>
+            <li>
+              <a class="rules-index-link" href="#faction-advantages">
+                <span class="rules-index-number">02</span>
+                <span class="rules-index-label">Carte e vantaggi di fazione</span>
+              </a>
+            </li>
+            <li>
+              <a class="rules-index-link" href="#round">
+                <span class="rules-index-number">03</span>
+                <span class="rules-index-label">Segui un round</span>
+              </a>
+            </li>
+            <li>
+              <a class="rules-index-link" href="#end-of-game">
+                <span class="rules-index-number">04</span>
+                <span class="rules-index-label">Fine della partita</span>
+              </a>
+            </li>
+            <li>
+              <a class="rules-index-link" href="#match-types">
+                <span class="rules-index-number">05</span>
+                <span class="rules-index-label">Tipi di partita</span>
+              </a>
+            </li>
+          </ol>
+        </nav>
+
+        <!-- Rules -->
+        <div class="rules-content">
+
+          <!-- 01 build deck -->
+          <section id="build-deck" class="rules-section" aria-labelledby="build-deck-title">
+            <h2 id="build-deck-title" class="rules-heading"><span class="rules-heading-number">01.</span> Costruisci un mazzo valido</h2>
+            <p class="rules-text">Scegli esattamente 20 carte dalla tua collezione.</p>
+
+            <div class="rules-table-wrap">
+              <table class="rules-table rules-table-rarity">
+                <caption class="visually-hidden">Limiti del mazzo per rarità</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Rarità</th>
+                    <th scope="col">Limite nel mazzo</th>
+                    <th scope="col">Copie della stessa carta</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Comune</th><td>Fino a 20</td><td>2</td></tr>
+                  <tr><th scope="row">Rara</th><td>8</td><td>2</td></tr>
+                  <tr><th scope="row">Epica</th><td>4</td><td>2</td></tr>
+                  <tr><th scope="row">Leggendaria</th><td>2</td><td>1</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="rules-note">
+              <i class="fa-solid fa-circle-info rules-note-icon" aria-hidden="true"></i>
+              <span>Una variante <span lang="en">full art</span> conta come la stessa carta per i limiti del mazzo.</span>
+            </p>
+
+            <div class="section-cta">
+              <a class="button button-secondary" href="/mazzi">Crea il tuo mazzo</a>
+            </div>
+          </section>
+
+          <!-- 02 faction advantages-->
+          <section id="faction-advantages" class="rules-section rules-section-factions" aria-labelledby="faction-advantages-title">
+            <h2 id="faction-advantages-title" class="rules-heading"><span class="rules-heading-number">02.</span> Carte e vantaggi di fazione</h2>
+            <p class="rules-text">ATT è l'attacco della creatura. DIF è la sua difesa. Ogni carta può avere al massimo un effetto.</p>
+
+            <div class="faction-tags">
+              <ul class="faction-tags-list">
+                <li class="faction-tag faction-tag-dreams"><span lang="en">Dreams</span></li>
+                <li class="faction-tag faction-tag-memories"><span lang="en">Memories</span></li>
+                <li class="faction-tag faction-tag-nightmares"><span lang="en">Nightmares</span></li>
+              </ul>
+              <p class="faction-tags-caption">La fazione in vantaggio ottiene +1 ATT</p>
+            </div>
+          </section>
+
+          <!-- 03 round -->
+          <section id="round" class="rules-section" aria-labelledby="round-title">
+            <h2 id="round-title" class="rules-heading"><span class="rules-heading-number">03.</span> Segui un round</h2>
+
+            <ol class="rules-steps">
+              <li class="rules-step">
+                <span class="rules-step-number" aria-hidden="true">1</span>
+                <div>
+                  <h3 class="rules-step-title">Partenza</h3>
+                  <p class="rules-step-text">Ciascun <span lang="en">Dreamweaver</span> inizia con 20 punti vita.</p>
+                </div>
+              </li>
+              <li class="rules-step">
+                <span class="rules-step-number" aria-hidden="true">2</span>
+                <div>
+                  <h3 class="rules-step-title">Scontro</h3>
+                  <p class="rules-step-text">Le due creature si colpiscono contemporaneamente.</p>
+                </div>
+              </li>
+              <li class="rules-step">
+                <span class="rules-step-number" aria-hidden="true">3</span>
+                <div>
+                  <h3 class="rules-step-title">Esito</h3>
+                  <p class="rules-step-text">Una creatura viene sconfitta quando la sua difesa arriva a zero.</p>
+                </div>
+              </li>
+              <li class="rules-step">
+                <span class="rules-step-number" aria-hidden="true">4</span>
+                <div>
+                  <h3 class="rules-step-title">Danno e nuova pesca</h3>
+                  <p class="rules-step-text">Se una sola creatura viene sconfitta, infligge danni al tuo avversario.</p>
+                </div>
+              </li>
+            </ol>
+
+            <!-- Example -->
+            <div class="rules-example">
+              <h3 class="rules-example-title">Esempio di combattimento</h3>
+              <p class="rules-example-text">Una creatura <span lang="en">Dreams</span> con 3 ATT e bonus +1 affronta una creatura <span lang="en">Memories</span> a cui restano 2 DIF.</p>
+              <p class="rules-example-result">Risultato: 2 danni.</p>
+            </div>
+          </section>
+
+          <!-- 04 end of game -->
+          <section id="end-of-game" class="rules-section" aria-labelledby="end-of-game-title">
+            <h2 id="end-of-game-title" class="rules-heading"><span class="rules-heading-number">04.</span> Quando finisce la partita</h2>
+
+            <ul class="end-conditions">
+              <li class="end-condition">
+                <i class="fa-regular fa-heart end-condition-icon" aria-hidden="true"></i>
+                <div>
+                  <h3 class="end-condition-title">Punti vita a zero</h3>
+                  <p class="end-condition-text">Se i tuoi punti vita scendono a zero, vince l'avversario.</p>
+                </div>
+              </li>
+              <li class="end-condition">
+                <i class="fa-regular fa-clone end-condition-icon" aria-hidden="true"></i>
+                <div>
+                  <h3 class="end-condition-title">Mazzo esaurito</h3>
+                  <p class="end-condition-text">Se non hai più carte da pescare, perdi.</p>
+                </div>
+              </li>
+              <li class="end-condition">
+                <i class="fa-solid fa-stopwatch end-condition-icon" aria-hidden="true"></i>
+                <div>
+                  <h3 class="end-condition-title">Limite di 60 round</h3>
+                  <p class="end-condition-text">Dopo 60 round, la partita finisce in pareggio.</p>
+                </div>
+              </li>
+            </ul>
+          </section>
+
+          <!-- 05 match types -->
+          <section id="match-types" class="rules-section" aria-labelledby="match-types-title">
+            <h2 id="match-types-title" class="rules-heading"><span class="rules-heading-number">05.</span> Scegli il tipo di partita</h2>
+
+            <div class="rules-table-wrap rules-table-wrap-modes">
+              <table class="rules-table rules-table-modes">
+                <caption class="visually-hidden">Tipi di partita</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Tipo</th>
+                    <th scope="col">Come trovi l'avversario</th>
+                    <th scope="col">Punteggio e premi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Classificata</th>
+                    <td data-label="Come trovi l'avversario">Il gioco cerca un avversario con un punteggio simile al tuo.</td>
+                    <td data-label="Punteggio e premi">Incide sul rank. Le vittorie idonee valgono 30 <span lang="en">Dream Credits</span>.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Rapida</th>
+                    <td data-label="Come trovi l'avversario">Il gioco sceglie un avversario a caso.</td>
+                    <td data-label="Punteggio e premi">Il <span lang="en">rank</span> resta invariato.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Sfida a un amico</th>
+                    <td data-label="Come trovi l'avversario">Inviti un amico e la partita parte quando accetta.</td>
+                    <td data-label="Punteggio e premi">Vale come partita rapida.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="section-cta">
+              <a class="button button-primary" href="/arena">Entra nell'arena</a>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <a class="logo-link" href="/" aria-label="Dreamscape, torna alla home">
+        <img class="logo" src="/assets/images/logo/dreamscape-logo-footer.svg" alt="Logo di Dreamscape" width="160" height="36" loading="lazy">
+      </a>
+
+      <p class="closing-tagline"><span lang="en">Every dream has a dark side.</span> Quale parte della tua mente scenderà in campo?</p>
+
+      <!-- Pagine informative e legali -->
+      <nav class="footer-links" aria-label="Link informativi e legali">
+        <a href="/chi-siamo">Chi siamo</a>
+        <a href="/faq">FAQ</a>
+        <a href="/contatti">Contatti</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/termini">Termini</a>
+        <a href="/cookie">Cookie</a>
+      </nav>
+
+      <!-- Social -->
+      <ul class="social-list" aria-label="Social di Dreamscape">
+        <li>
+          <a class="social-link" href="https://www.instagram.com/dreamscapeofficial2026/?hl=it" target="_blank" rel="noreferrer" aria-label="Instagram (si apre in una nuova scheda)">
+            <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a class="social-link" href="https://www.tiktok.com" target="_blank" rel="noreferrer" aria-label="TikTok (si apre in una nuova scheda)">
+            <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" />
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a class="social-link" href="https://www.youtube.com" target="_blank" rel="noreferrer" aria-label="YouTube (si apre in una nuova scheda)">
+            <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-1.96C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 1.96A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-1.96 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.37z" />
+              <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="var(--color-bg)" />
+            </svg>
+          </a>
+        </li>
+      </ul>
+
+      <address class="contact">
+        Email: <a href="mailto:support@dreamscape-tcg.it">support@dreamscape-tcg.it</a>
+      </address>
+
+      <small class="copyright">© 2026 Dreamscape TCG. Tutti i diritti riservati.</small>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/main.js"></script>
+  <script type="module" src="/js/pages/rules.js"></script>
+</body>
+</html>

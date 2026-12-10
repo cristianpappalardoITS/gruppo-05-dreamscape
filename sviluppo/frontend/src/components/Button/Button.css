@@ -1,0 +1,94 @@
+/* Pulsante: palette e caratteri di design-tokens.css, stessi colori di home-button e admin-button */
+.btn {
+  min-height: 44px;
+  padding: 8px 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 2px solid var(--gold-primary);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--gold-hover);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--gold-hover);
+  outline-offset: 2px;
+}
+
+/* Azione principale */
+.btn--filled {
+  background: var(--gold-filled);
+  border-color: var(--gold-filled);
+  color: #17151c;
+  font-weight: 600;
+}
+
+.btn--filled:hover:not(:disabled):not([aria-disabled]),
+.btn--filled:focus-visible {
+  background: var(--gold-filled-hover);
+  border-color: var(--gold-filled-hover);
+}
+
+/* Solo bordo */
+.btn--outlined:hover:not(:disabled):not([aria-disabled]),
+.btn--outlined:focus-visible {
+  background: rgba(201, 149, 93, .14);
+}
+
+/* Azioni che cancellano o annullano qualcosa di importante */
+.btn--danger {
+  border-color: var(--danger);
+  color: var(--danger-text);
+}
+
+.btn--danger:hover:not(:disabled):not([aria-disabled]),
+.btn--danger:focus-visible {
+  background: rgba(181, 84, 92, .16);
+}
+
+/* Azione secondaria, senza bordo */
+.btn--quiet {
+  border-color: transparent;
+  color: var(--text-muted);
+}
+
+.btn--quiet:hover:not(:disabled):not([aria-disabled]),
+.btn--quiet:focus-visible {
+  background: rgba(255, 255, 255, .06);
+  color: var(--text-light);
+}
+
+.btn--small {
+  min-height: 32px;
+  padding: 4px 12px;
+  border-width: 1px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+/* Come i pulsanti grandi della home */
+.btn--large {
+  min-height: 64px;
+  padding: 12px 26px;
+  font-size: clamp(13px, 1.1vw, 17px);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: .45;
+  cursor: default;
+  pointer-events: none;
+}
+
+.btn.is-loading {
+  cursor: progress;
+}

@@ -25,19 +25,69 @@ Le decisioni finali dei task comuni (COM-xx) vanno comunicate a **Marco** o **Cr
 - Fazioni con vantaggi reciproci, scontro contemporaneo, partita simulata dal server.
 - **Lista amici**: si scambia solo con i propri amici, in quantità e rarità libere (es. 1 Epica per 5 Comuni), sempre solo se l'altro accetta.
 
-I dettagli sono nella [proposta di regolamento](docs/proposte/proposta-regolamento-dreamscape.pdf).
+Il regolamento completo si legge nel sito, alla pagina `/regolamento`; le scelte sono spiegate nelle [decisioni del gruppo](docs/decisioni/README.md).
 
 ## Stack
 
 | Livello | Tecnologia |
 |---------|------------|
-| Motore di gioco | Java, modulo isolato, test **JUnit** |
-| Backend / portale | Java + **Spring Boot 4**, Spring Data **JPA** (Hibernate 7), accesso con token **JWT** |
+| Motore di gioco | **Java 25** puro, modulo isolato, test **JUnit** |
+| Backend / portale | **Java 25** + **Spring Boot 4**, Spring Data **JPA** (Hibernate 7), accesso con token **JWT** e con **Google**, documentazione delle API con **Swagger** (springdoc) |
 | Database | **PostgreSQL 18**, chiavi **UUID v7**, migration con **Flyway**, test con **Testcontainers** |
-| Frontend | Pagine **HTML, CSS e JavaScript**, con i componenti in **React** (es. la carta), decisione del 2/11. Strumenti: li sceglie Gaia nella #72 |
+| Immagini | Copie **WebP** create dal backend al caricamento, servite su `/images/...` con cache lunga |
+| Frontend | Pagine pubbliche in **HTML, CSS e JavaScript**, gioco e backoffice in **React 19**, tutto con **Vite** (decisione [005](docs/decisioni/005-frontend-componenti-react.md)) |
 | Gestione progetto | **GitHub Projects** |
 
 Il pagamento con denaro reale non fa parte della fase 1: i crediti sono solo virtuali.
+
+## Stato (7/12)
+
+- **Backend:** registrazione e accesso (anche con Google), recupero della password, profilo e crediti, pagina Benvenuto, catalogo pubblico con le 99 carte del set base, negozio con apertura dei pacchetti, collezione, mazzi (anche incompleti, che non si possono giocare), amici e scambi, sfide tra amici con la partita giocata dal motore e il replay, matchmaking per partite classificate e rapide con lo storico, rank Elo con leghe e premi, classifica, missione giornaliera e obiettivo settimanale, form Contatti, backoffice per statistiche, carte, immagini, pacchetti, configurazione, leghe, missioni e messaggi. Tutti documentati in Swagger; 509 test.
+- **Motore:** la partita completa con i 19 effetti delle carte (`engine-core`, versione 0.2.0), il servizio HTTP che il backend chiama (`engine-service`) e le simulazioni per il bilanciamento (`engine-simulation`); 146 test.
+- **Frontend:** sei pagine pubbliche in HTML (home, il gioco, regolamento, glossario, chi siamo, FAQ); il gioco in React con accesso e registrazione, Benvenuto, Dashboard, collezione, mazzi ed editor, negozio con l'apertura dei pacchetti, Arena e partita con animazioni, storico, classifica, amici, scambi, sfide, profilo, Contatti, pagine legali e 404; musiche e suoni, che si possono spegnere; il backoffice per gli admin. Le pagine sono descritte nel [README del frontend](sviluppo/frontend/README.md).
+- **Manca:** il pulsante dell'accesso con Google nel frontend (nel backend è pronto).
+
+L'avanzamento giorno per giorno è sulla board del progetto (GitHub Projects).
+
+## Avvio rapido
+
+### Tutto nei container, con un solo comando
+
+Serve solo Docker Desktop (acceso).
+
+```bash
+cd sviluppo
+docker compose up --build
+```
+Database, motore, backend e frontend partono insieme. Il gioco è su `http://localhost:8000` (utenti di prova come sotto, es. `anna_test`), le email del recupero password su `http://localhost:8025`, le API su `http://localhost:8000/swagger-ui.html`. Si ferma con `docker compose down`; i dati restano in un volume (`docker compose down -v` li cancella). Le porte si cambiano con `FRONTEND_PORT` e `MAILPIT_PORT`.
+
+### Per sviluppare
+
+Servono questi programmi:
+
+| Programma | A cosa serve | Download |
+|-----------|--------------|----------|
+| **Docker Desktop** (acceso) | Database, motore ed email di prova, test del backend. Su Windows usa WSL 2 (`wsl --install`) | [docker.com](https://docs.docker.com/desktop/setup/install/windows-install/) |
+| **Java 25** (Eclipse Temurin) | Backend e motore. Nell'installazione su Windows vanno attivate le voci *Add to PATH* e *Set JAVA_HOME variable* | [adoptium.net](https://adoptium.net/temurin/releases/?version=25) |
+| **Node.js 22** | Frontend | [nodejs.org](https://nodejs.org/) |
+
+Gradle non va installato: lo scarica da solo il wrapper (`gradlew`) al primo avvio.
+
+```bash
+cd sviluppo/backend
+cp .env.example .env
+./gradlew bootRun
+```
+Il backend parte su `http://localhost:8080` con un database di sviluppo e utenti di prova (`anna_test`, password `prova-dreamscape`). Le API si provano su `http://localhost:8080/swagger-ui.html`.
+
+```bash
+cd sviluppo/frontend
+npm install
+npm run dev
+```
+Il frontend parte su `http://localhost:5173`.
+
+Dettagli: [README del backend](sviluppo/backend/README.md), [README del motore](sviluppo/engine/README.md), [README del frontend](sviluppo/frontend/README.md).
 
 ## Scadenze
 
@@ -53,16 +103,17 @@ Il pagamento con denaro reale non fa parte della fase 1: i crediti sono solo vir
 
 ```
 gruppo-05-dreamscape/
-├── engine/      # Motore di gioco Java + test JUnit
-├── backend/     # Applicazione Spring Boot (portale + API REST)
-├── frontend/    # Pagine HTML, CSS e JavaScript, componenti React
-├── database/    # Script SQL, migrazioni, dati di prova
-├── carte/       # Set di carte di prova: cornici, illustrazioni, carte finite, script, effetti
+├── sviluppo/
+│   ├── engine/    # Motore di gioco: microservizio (nucleo Java puro + servizio)
+│   ├── backend/   # Applicazione Spring Boot (portale + API REST); migration e dati di prova in src/main/resources/db
+│   └── frontend/  # Frontend con Vite: pagine pubbliche in HTML, gioco e backoffice in React
 ├── docs/        # Documentazione e linee guida
 └── .github/     # Template di issue e pull request
 ```
 
 ## Documentazione
+
+La [relazione finale](docs/relazione-finale/relazione-finale.md) ([PDF](docs/relazione-finale/relazione-finale.pdf)) spiega tutto il progetto.
 
 Le linee guida del progetto sono in [`docs/`](docs/README.md):
 
@@ -74,8 +125,6 @@ Le linee guida del progetto sono in [`docs/`](docs/README.md):
 - [Template](docs/template.md)
 - [Checklist prima di aprire una pull request](docs/checklist-pr.md)
 - [Decisioni del gruppo](docs/decisioni/README.md): cosa si è deciso e perché
-- [Proposta di schema del database](docs/database/schema.md) (da verificare)
-- [Proposta di regolamento](docs/proposte/proposta-regolamento-dreamscape.pdf) (da discutere)
-- [Guida ai dati per il frontend](docs/api/guida-frontend.md): quali dati arrivano dal backend, pagina per pagina
-
-Set di carte di prova: [carte/](carte/README.md), con la [presentazione per il team](carte/presentazione-set-carte.pdf) e la [lista degli effetti proposta da Nicolas](carte/effetti/Effetti%20Keyword%20Descrizioni.txt).
+- [Schema del database](docs/database/schema.md): tabelle, diagrammi e scelte
+- [Simulazioni delle partite](docs/proposte/simulazioni-partite.md): perché 20 punti vita e 60 round
+- Documentazione delle API: Swagger, con il backend avviato (`http://localhost:8080/swagger-ui.html`)

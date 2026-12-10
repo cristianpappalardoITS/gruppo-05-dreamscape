@@ -6,7 +6,7 @@ import org.springframework.http.HttpStatus;
 
 /**
  * Errore previsto dalle regole del gioco o delle API. Ogni caso ha la sua sottoclasse
- * (es. {@code UsernameTakenException}) con lo stato HTTP e il codice della guida per il frontend.
+ * (es. {@code UsernameTakenException}) con lo stato HTTP e il codice per il frontend.
  */
 public abstract class ApiException extends RuntimeException {
 

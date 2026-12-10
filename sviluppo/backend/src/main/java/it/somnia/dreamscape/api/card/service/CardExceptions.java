@@ -4,7 +4,7 @@ import org.springframework.http.HttpStatus;
 
 import it.somnia.dreamscape.api.common.exception.ApiException;
 
-// Errori previsti del catalogo, con lo stato HTTP e il codice della guida per il frontend
+// Errori previsti del catalogo, con lo stato HTTP e il codice per il frontend
 public final class CardExceptions {
 
     private CardExceptions() {

@@ -47,7 +47,7 @@ function useFitText(ref, text, { minFit, direction }) {
 }
 
 /**
- * La carta montata dal frontend con i dati del backend (guida per il frontend, capitolo 12):
+ * La carta montata dal frontend con i dati del backend:
  * illustrazione ritagliata, cornice della fazione e della rarità sopra, testi nelle loro zone.
  * size "thumb" usa la miniatura dell'illustrazione, "large" l'immagine grande.
  * Effetto e descrizione (flavour text) ci sono sempre: se non entrano, il testo si rimpicciolisce.

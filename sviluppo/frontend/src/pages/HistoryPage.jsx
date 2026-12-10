@@ -10,7 +10,7 @@ const PAGE_SIZE = 20;
 
 const typeNames = { RANKED: 'Classificata', CASUAL: 'Rapida' };
 
-// Nomi dei movimenti dei Dream Credits (guida per il frontend, "Crediti")
+// Nomi dei movimenti dei Dream Credits
 const creditNames = {
   SIGNUP_BONUS: 'Regalo di benvenuto',
   DAILY_REWARD: 'Ricompensa giornaliera',

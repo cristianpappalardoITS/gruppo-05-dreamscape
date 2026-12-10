@@ -8,7 +8,7 @@ import it.somnia.dreamscape.api.common.exception.ApiException;
 import it.somnia.dreamscape.api.common.exception.FieldErrorResponse;
 
 /**
- * Errori della lista amici, con i codici della guida per il frontend. Quelli della richiesta di amicizia
+ * Errori della lista amici, con i codici per il frontend. Quelli della richiesta di amicizia
  * hanno anche l'errore sul campo {@code username}, da mostrare accanto alla casella di ricerca.
  */
 public final class FriendExceptions {

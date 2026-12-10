@@ -163,7 +163,7 @@ public class DeckController {
 
 ## Frontend
 
-**Tecnologie scelte:** pagine **HTML, CSS e JavaScript**; i **componenti** (es. la carta) si scrivono in **React**. Decisione del 2/11: cambia quella del 26/10 "HTML, CSS e JavaScript, senza framework" solo per i componenti. Le pagine non diventano un'applicazione React. I dati arrivano dalle API del backend: vedi la [guida ai dati per il frontend](api/guida-frontend.md).
+**Tecnologie scelte:** pagine **HTML, CSS e JavaScript**; i **componenti** (es. la carta) si scrivono in **React**. Decisione del 2/11: cambia quella del 26/10 "HTML, CSS e JavaScript, senza framework" solo per i componenti. Le pagine non diventano un'applicazione React. I dati arrivano dalle API del backend, descritte in Swagger.
 
 **Proposta di strumenti, da confermare da Gaia nella #72:** Vite, che gestisce più pagine HTML e i componenti React, in JavaScript (non TypeScript). Il container del frontend serve le pagine e manda `/api` al backend, così sito e API hanno lo stesso indirizzo (decisione 7 del 2/11).
 

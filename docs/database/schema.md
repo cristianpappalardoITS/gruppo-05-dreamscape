@@ -1,6 +1,6 @@
-# Proposta di schema del database · Dreamscape
+# Schema del database · Dreamscape
 
-> 🚧 **Proposta da verificare, non ancora approvata.** Lo schema segue il [brief](#requisiti-del-brief-coperti), la [proposta di regolamento](../proposte/proposta-regolamento-dreamscape.pdf) e le convenzioni di [naming.md](../naming.md). Diventa definitivo solo dopo la revisione del team SWD: fino ad allora tabelle, colonne e nomi possono cambiare.
+> Lo schema segue il [brief](#requisiti-del-brief-coperti), il regolamento del gioco e le convenzioni di [naming.md](../naming.md). Il database lo creano le migration Flyway in `sviluppo/backend/src/main/resources/db/migration/`.
 
 - **DBMS:** PostgreSQL 18 o successivo
 - **Chiavi:** UUID v7 su tutte le tabelle, generati dal database con `uuidv7()`
@@ -847,7 +847,7 @@ Versioni: **Spring Boot 4** (con Hibernate 7, che genera gli UUID v7) e **Postgr
 | **Dati di prova**: utenti finti, collezioni e mazzi di esempio | Migration in una cartella separata (`db/testdata`), caricata **solo in sviluppo** con un profilo Spring | Non devono finire nel database di consegna |
 | **Primo admin** | Creato all'avvio da variabili d'ambiente | Nessuna password nel repository |
 
-Non serve nessuno script esterno per avviare il progetto: Flyway carica tutto da solo. Uno script può servire solo a chi sviluppa, per trasformare il foglio delle carte (oggi `carte/compositore/carte.csv`) nel file SQL della migration. Si lancia una volta e si committa l'SQL generato.
+Non serve nessuno script esterno per avviare il progetto: Flyway carica tutto da solo.
 
 ### Il database non si svuota
 
@@ -866,7 +866,7 @@ Flyway esegue le migration in ordine di numero. Una migration già eseguita **no
 ### Convenzioni del catalogo
 
 - **Codice carta:** `<codice espansione>-<numero a 3 cifre>`, es. `BASE-001`, `EXP1-012`. La full art aggiunge `-FA`: `BASE-004-FA`.
-- **Illustrazioni:** l'originale ha il nome del codice in minuscolo, es. `base-004.png`, e la full art `base-004-fullart.png`, come nella cartella `carte/illustrazioni`. Resta PNG, con i suoi metadati. Le copie servite al browser aggiungono la versione e, per la miniatura, `-thumb`:
+- **Illustrazioni:** l'originale ha il nome del codice in minuscolo, es. `base-004.png`, e la full art `base-004-fullart.png`. Resta PNG, con i suoi metadati. Le copie servite al browser aggiungono la versione e, per la miniatura, `-thumb`:
 
   | File | Esempio | Uso |
   |------|---------|-----|
@@ -875,7 +875,7 @@ Flyway esegue le migration in ordine di numero. Una migration già eseguita **no
   | Miniatura | `/images/cards/base-004-v1-thumb.webp` | `illustration_thumb_url` |
   | Full art grande e miniatura (carta `BASE-004-FA`) | `/images/cards/base-004-fullart-v1.webp`, `…-v1-thumb.webp` | `illustration_url`, `illustration_thumb_url` della full art |
 
-  Quelle del catalogo ufficiale le crea `carte/compositore/crea_webp.py` e stanno nel backend (`sviluppo/backend/src/main/resources/images/cards/`, dentro il jar); quelle caricate dal backoffice nella cartella `IMAGES_DIR`. Il backend cerca prima in `IMAGES_DIR` e poi nel jar.
+  Quelle del catalogo ufficiale stanno nel backend (`sviluppo/backend/src/main/resources/images/cards/`, dentro il jar); quelle caricate dal backoffice nella cartella `IMAGES_DIR`. Il backend cerca prima in `IMAGES_DIR` e poi nel jar.
 - **Cornici e simboli:** file statici del frontend, uno per fazione e rarità, con la finestra trasparente e le coordinate delle zone (nome, simbolo, testi, ATT, DIF).
 - **Riferimenti tra tabelle nelle migration:** sempre tramite `code` (fazione, rarità, espansione, carta), mai tramite `id` scritti a mano.
 - **Il catalogo ufficiale cambia solo con le migration.** Se si crea dal backoffice una carta che poi viene inserita anche da una migration, Flyway fallisce sul codice duplicato.
@@ -994,7 +994,7 @@ Quello che resta da decidere prima delle migration. Le decisioni già prese, con
 
 ## Pagine del portale e tabelle
 
-Collegamento tra la sitemap del portale proposta da WMD (25 ottobre 2026), aggiornata con le decisioni del 3 novembre, e le tabelle di questo schema. Gli URL nuovi (`/gioca`, `/partite/{id}`, `/classifica`) sono una proposta: li conferma Alessandro nel SiteMap. Il feedback di SWD sulla sitemap è in `docs/riunioni/feedback-sitemap-portale.pdf`; la [guida ai dati per il frontend](../api/guida-frontend.md) spiega le stesse pagine dal punto di vista di chi sviluppa il frontend. Gli URL sono quelli della sitemap; le API seguono [naming.md](../naming.md) (`/api/v1/`, risorse in inglese al plurale) e l'elenco definitivo sarà in Swagger.
+Collegamento tra la sitemap del portale proposta da WMD (25 ottobre 2026), aggiornata con le decisioni del 3 novembre, e le tabelle di questo schema. Gli URL nuovi (`/gioca`, `/partite/{id}`, `/classifica`) sono una proposta: li conferma Alessandro nel SiteMap. Gli URL sono quelli della sitemap; le API seguono [naming.md](../naming.md) (`/api/v1/`, risorse in inglese al plurale) e l'elenco definitivo è in Swagger.
 
 | Pagina | URL | Tabelle |
 |--------|-----|---------|
@@ -1151,7 +1151,7 @@ Nessuna migration: cambiano solo le regole del service.
 | Effetti | `ON_ENTER`, `BEFORE_COMBAT`, `ON_DEATH`, `END_OF_ROUND` | `ON_PLAY`, `WHILE_IN_PLAY`, `END_OF_ROUND`, `ON_DEATH`, `ON_KILL`, dalla lista di Nicolas |
 | Amici | Non previsti | `friendships` (migration `V5`): richiesta da accettare; scambi solo tra amici, senza limiti di valore |
 | Accesso | Sessioni o JWT da decidere | JWT deciso: `refresh_tokens` necessaria |
-| Frontend | Da scegliere | HTML, CSS e JavaScript; guida ai dati in `docs/api/guida-frontend.md` |
+| Frontend | Da scegliere | HTML, CSS e JavaScript |
 
 ### 25 ottobre 2026: regolamento e set di carte di prova
 

@@ -7,7 +7,7 @@ import org.springframework.http.HttpStatus;
 import it.somnia.dreamscape.api.common.exception.ApiException;
 import it.somnia.dreamscape.api.common.exception.FieldErrorResponse;
 
-// Errori previsti di collezione e mazzi, con lo stato HTTP e il codice della guida per il frontend
+// Errori previsti di collezione e mazzi, con lo stato HTTP e il codice per il frontend
 public final class DeckExceptions {
 
     private DeckExceptions() {

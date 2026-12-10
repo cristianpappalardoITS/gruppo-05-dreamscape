@@ -26,6 +26,6 @@ Con un id per ogni versione, scambi e collezione non hanno casi speciali, e le s
 
 ## Conseguenze
 - Database: `cards.base_card_id` e `variant_type`; tolte `full_art_illustration_url`, `full_art_thumb_url`, `full_art_focus_y`, `user_cards.full_art_quantity` e le colonne `is_full_art` di `deck_cards`, `pack_opening_cards` e `trade_items` ([schema.md](../database/schema.md)).
-- API: l'oggetto carta ha `baseCardId` e `variantType`; spariscono `isFullArt`, `fullArtQuantity` e i campi `fullArt*`; l'avviso sui mazzi ha `outcome` (`INVALID` o `NORMAL_VERSION`) ([guida ai dati](../api/guida-frontend.md)).
+- API: l'oggetto carta ha `baseCardId` e `variantType`; spariscono `isFullArt`, `fullArtQuantity` e i campi `fullArt*`; l'avviso sui mazzi ha `outcome` (`INVALID` o `NORMAL_VERSION`) (guida ai dati).
 - Web: il componente `Card` (#81) monta la full art quando `variantType` è `FULL_ART`; nell'editor dei mazzi (#89) la full art è una voce della collezione, non un interruttore.
 - Da aggiornare le issue toccate: #77, #78, #80, #81, #83, #89, #93, #95, #96, #101.

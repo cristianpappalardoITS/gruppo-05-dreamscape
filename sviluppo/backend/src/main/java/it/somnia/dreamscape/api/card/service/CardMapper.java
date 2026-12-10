@@ -15,7 +15,7 @@ import it.somnia.dreamscape.api.card.repository.CardEffectRepository;
 import lombok.RequiredArgsConstructor;
 
 /**
- * Trasforma le carte del database negli oggetti "Carta" della guida per il frontend, con i loro effetti.
+ * Trasforma le carte del database negli oggetti "Carta" per il frontend, con i loro effetti.
  */
 @Component
 @RequiredArgsConstructor

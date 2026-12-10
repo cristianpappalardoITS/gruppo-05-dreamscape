@@ -21,5 +21,5 @@ La domanda 20 chiedeva come disegnare la carta: canvas oppure livelli HTML e CSS
 Un solo componente per la carta evita copie diverse nelle pagine. Le pagine HTML separate restano semplici, come deciso il 26/10.
 
 ## Conseguenze
-- Aggiornati [regole-codice.md](../regole-codice.md#frontend), [naming.md](../naming.md#frontend), la [guida ai dati](../api/guida-frontend.md) e la [guida di Web](../guide/web-development.md).
+- Aggiornati [regole-codice.md](../regole-codice.md#frontend), [naming.md](../naming.md#frontend), la guida ai dati e la guida di Web.
 - Le sezioni "Frontend" di naming e regole le completa Gaia dopo la #72.

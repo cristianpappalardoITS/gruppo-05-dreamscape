@@ -1,5 +1,5 @@
 # Immagine del frontend (#100): Vite prepara i file, nginx li serve e passa al backend tutto
-# quello che inizia con /api e /images (come fa Vite in sviluppo, guida per il frontend).
+# quello che inizia con /api e /images (come fa Vite in sviluppo).
 # Così frontend e backend sono sullo stesso indirizzo, come alla consegna.
 #   docker build -t dreamscape-frontend sviluppo/frontend
 # Di solito la costruisce Docker Compose (sviluppo/compose.yaml) insieme al resto.

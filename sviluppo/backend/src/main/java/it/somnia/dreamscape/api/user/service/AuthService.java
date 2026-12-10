@@ -28,7 +28,7 @@ import it.somnia.dreamscape.api.user.service.UserExceptions.UsernameTakenExcepti
 import lombok.RequiredArgsConstructor;
 
 /**
- * Registrazione, accesso, rinnovo del token di accesso e uscita (guida per il frontend, capitolo 3).
+ * Registrazione, accesso, rinnovo del token di accesso e uscita.
  */
 @Service
 @RequiredArgsConstructor

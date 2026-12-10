@@ -7,7 +7,7 @@ import org.springframework.data.domain.Page;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 
-// Lista paginata: { items, page, size, totalItems, totalPages } (guida per il frontend, capitolo 2)
+// Lista paginata: { items, page, size, totalItems, totalPages }
 public record PageResponse<T>(
         @Schema(description = "Gli elementi della pagina") List<T> items,
         @Schema(description = "Numero della pagina, da 0", example = "0") int page,

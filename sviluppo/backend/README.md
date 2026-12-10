@@ -47,7 +47,7 @@ Per provare un endpoint con il lucchetto:
 2. Copia `accessToken` dalla risposta, premi **Authorize** in alto a destra e incollalo (senza la parola Bearer).
 3. Ora rispondono anche gli endpoint con il lucchetto. Il token dura 15 minuti: poi si rifà l'accesso. Swagger lo ricorda anche se ricarichi la pagina.
 
-Per il backoffice si fa l'accesso con l'admin (vedi sopra). Le pagine del frontend, con gli esempi in JavaScript, sono spiegate nella [guida per il frontend](../../docs/api/guida-frontend.md).
+Per il backoffice si fa l'accesso con l'admin (vedi sopra).
 
 Gli endpoint nuovi vanno documentati nel controller, come gli altri: `@Tag` sulla classe (uno dei gruppi esistenti o uno nuovo, in italiano), `@Operation` con `summary` su ogni metodo e un `@ApiResponse` per ogni risposta, con i codici di errore. Gli endpoint pubblici hanno anche `@SecurityRequirements` (senza lucchetto). Il `401`, il `403` del backoffice e il formato degli errori li aggiunge da solo `OpenApiConfig`. Se manca il titolo o il gruppo, `OpenApiDocsTest` fallisce.
 
@@ -82,7 +82,7 @@ Il backend serve le immagini su `/images/...`, senza accesso e con la cache per 
 | Cartella `IMAGES_DIR` | Immagini caricate dal backoffice | `./data/images` (fuori da git, si crea da sola) | Una cartella sul server che non si cancella agli aggiornamenti, indicata con `IMAGES_DIR` |
 | `src/main/resources/images/` | Copie WebP del catalogo ufficiale (`cards/base-004-v1.webp`, `cards/base-004-v1-thumb.webp`...) | Nel repository | Dentro il jar: non si copia niente a mano |
 
-Le copie del catalogo le crea `carte/compositore/crea_webp.py` dai PNG di `carte/illustrazioni/` ([README del compositore](../../carte/compositore/README.md#copie-webp-per-il-backend)). Un'illustrazione cambiata si salva con una versione nuova nel nome (`-v2`) e una migration nuova aggiorna gli URL della carta.
+Un'illustrazione cambiata si salva con una versione nuova nel nome (`-v2`) e una migration nuova aggiorna gli URL della carta.
 
 ## Struttura
 - `src/main/java/it/somnia/dreamscape/api/`: il codice, diviso per funzionalità ([regole-codice.md](../../docs/regole-codice.md)). Oggi hanno le API `user` (accesso, profilo, crediti), `card` (catalogo), `deck` (collezione e mazzi), `pack` (benvenuto, negozio, aperture), `friend` (amici), `trade` (scambi), `challenge` (sfide tra amici), `match` (partite: matchmaking, chiamata al motore, salvataggio, replay e storico), `league` (rank Elo, leghe e premi), `mission` (missione giornaliera e obiettivo settimanale, nel riepilogo della Dashboard), `contact` (messaggi del form Contatti) e `admin` (backoffice). In `common/` ci sono configurazione (anche `OpenApiConfig` per Swagger), errori, sicurezza e salvataggio dei file.

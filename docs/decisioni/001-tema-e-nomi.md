@@ -23,5 +23,5 @@ Il 26/10 si sceglieva il tema tra le due proposte, Divine e Dreams & Nightmares,
 Il tema dei sogni aveva già carte, cornici e regolamento. I nomi inglesi delle fazioni sono già in presentazione, mockup e carte: cambiarli costava lavoro senza un guadagno.
 
 ## Conseguenze
-- Glossario fisso nella [guida di Digital](../guide/digital-strategy.md#2-glossario-parole-fisse).
+- Glossario fisso nella guida di Digital.
 - Nessuna traduzione delle fazioni nei testi del sito.

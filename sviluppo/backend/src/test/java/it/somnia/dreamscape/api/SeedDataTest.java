@@ -66,7 +66,7 @@ class SeedDataTest {
 
     @Test
     void baseSet_eachFactionHas33CardsSplitByRarity() {
-        // Given: il catalogo di carte/compositore/carte.csv, 15 Comuni, 8 Rare, 6 Epiche e 4 Leggendarie per fazione
+        // Given: il catalogo del set base, 15 Comuni, 8 Rare, 6 Epiche e 4 Leggendarie per fazione
 
         // When
         List<String> counts = jdbcTemplate.queryForList(
@@ -138,7 +138,7 @@ class SeedDataTest {
 
     @Test
     void baseSet_everyImageUrlHasItsWebpFile() {
-        // Given: gli URL /images/cards/... del set base, con le copie create da carte/compositore/crea_webp.py
+        // Given: gli URL /images/cards/... del set base
 
         // When
         List<String> urls = jdbcTemplate.queryForList(

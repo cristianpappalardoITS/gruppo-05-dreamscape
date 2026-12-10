@@ -21,7 +21,7 @@ import io.swagger.v3.oas.models.responses.ApiResponses;
 import it.somnia.dreamscape.api.common.exception.ErrorResponse;
 
 /**
- * La descrizione OpenAPI letta da Swagger ({@code /swagger-ui.html}): l'elenco definitivo delle API (guida SWD).
+ * La descrizione OpenAPI letta da Swagger ({@code /swagger-ui.html}): l'elenco definitivo delle API.
  *
  * <p>Dichiara il token di accesso JWT nell'intestazione {@code Authorization}, così compare il pulsante
  * <b>Authorize</b>; le API pubbliche lo tolgono con {@code @SecurityRequirements}. Ogni risposta di errore usa lo
@@ -56,9 +56,7 @@ public class OpenApiConfig {
 
             **Regole comuni:** JSON con nomi in camelCase, id UUID, date ISO 8601 in UTC, liste lunghe a pagine \
             (`page` da 0 e `size`). Ogni errore ha la forma `{ status, code, message, fieldErrors }`: \
-            `code` dice cosa è successo, `message` è già in italiano.
-
-            La spiegazione pagina per pagina, con gli esempi in JavaScript, è in `docs/api/guida-frontend.md`.""";
+            `code` dice cosa è successo, `message` è già in italiano.""";
 
     private static final String ERROR_SCHEMA = "ErrorResponse";
     private static final String ADMIN_PATH = "/api/v1/admin/";

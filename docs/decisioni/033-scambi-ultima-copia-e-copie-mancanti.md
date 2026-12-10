@@ -28,6 +28,6 @@ Scrivendo gli scambi (#93) sono rimasti tre casi senza regola, o con una regola 
 Controllare subito le carte richieste evita proposte che non si potranno mai accettare, senza permettere a un amico di bloccare le carte di un altro. Uno scambio che resta in attesa lascia la scelta al destinatario: annullarlo da solo gli farebbe perdere una proposta che magari vuole accettare dopo aver liberato le copie. L'avviso sull'ultima copia protegge da scambi fatti di fretta, senza vietarli.
 
 ## Conseguenze
-- [schema.md](../database/schema.md#scambi) (sezione Scambi) e la [guida per il frontend](../api/guida-frontend.md#scambi) hanno le nuove regole, `REQUESTED_CARDS_NOT_AVAILABLE`, `TRADE_CANCELLED` e `lastCopyWarnings` accanto a `deckWarnings`.
+- [schema.md](../database/schema.md#scambi) (sezione Scambi) e la guida per il frontend hanno le nuove regole, `REQUESTED_CARDS_NOT_AVAILABLE`, `TRADE_CANCELLED` e `lastCopyWarnings` accanto a `deckWarnings`.
 - Nessuna migration.
 - Da dire a Daniele (#96, pagine Amici e Scambi): mostrare `availableForTrade`, gli avvisi su mazzi e ultima copia, e che uno scambio può restare in attesa dopo un `409`.

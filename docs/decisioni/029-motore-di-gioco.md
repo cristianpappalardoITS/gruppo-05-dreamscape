@@ -6,7 +6,7 @@
 - **Task:** #44, #70, #79, #86, #87, #97, #100
 
 ## Contesto
-Prima di scrivere il motore (#70, #79, #86) serviva fissare cosa riceve, cosa restituisce e com'è fatto il log che Web usa per il replay (#97). Il formato di `round_log` in [schema.md](../database/schema.md#formato-dei-campi-json-di-matches) aveva un solo oggetto per round: non diceva quando una carta entra in campo, in che ordine scattano gli effetti, né i danni ai giocatori causati dagli effetti. La [proposta di regolamento](../proposte/proposta-regolamento-dreamscape.pdf) lasciava aperti alcuni casi (sezione 11) che il catalogo della [028](028-catalogo-degli-effetti.md) rende più importanti.
+Prima di scrivere il motore (#70, #79, #86) serviva fissare cosa riceve, cosa restituisce e com'è fatto il log che Web usa per il replay (#97). Il formato di `round_log` in [schema.md](../database/schema.md#formato-dei-campi-json-di-matches) aveva un solo oggetto per round: non diceva quando una carta entra in campo, in che ordine scattano gli effetti, né i danni ai giocatori causati dagli effetti. La proposta di regolamento lasciava aperti alcuni casi (sezione 11) che il catalogo della [028](028-catalogo-degli-effetti.md) rende più importanti.
 
 ## Opzioni valutate
 1. Come il backend usa il motore: libreria dentro il backend, oppure **microservizio** a parte chiamato via HTTP.
@@ -65,11 +65,11 @@ Prima di scrivere il motore (#70, #79, #86) serviva fissare cosa riceve, cosa re
 - Restano come nel regolamento: i due colpi sono contemporanei; con una sola creatura morta c'è il danno al giocatore, con due no; i punti vita non scendono sotto 0 e possono superare quelli iniziali; il mazzo esaurito si controlla a fine round, per chi ha la creatura morta e nessuna carta da giocare.
 
 ## Motivazione
-Il motore è separato dal backend: si avvia, si aggiorna e si prova da solo, e su AWS può diventare una Lambda senza cambiare il nucleo ([rilascio-aws.md](../proposte/rilascio-aws.md)). Tenere le regole in un nucleo Java puro le rende testabili senza server e riusabili dalle simulazioni; il servizio resta un involucro sottile. La chiave condivisa e la rete interna impediscono che qualcuno giochi partite saltando il backend. Con un solo `Random` usato in un ordine fisso, seed e log bastano per rigiocare e verificare una partita. Gli eventi in ordine permettono al replay di mostrare ogni passaggio, anche quelli che un oggetto per round nasconde (Castigo prima del colpo, Barriera, Culla). Senza testi il motore non dipende dalla lingua e il log pesa meno. Le regole a–f servono per scrivere il motore subito: i valori e i casi si correggono con le simulazioni.
+Il motore è separato dal backend: si avvia, si aggiorna e si prova da solo, e su AWS può diventare una Lambda senza cambiare il nucleo (rilascio-aws.md). Tenere le regole in un nucleo Java puro le rende testabili senza server e riusabili dalle simulazioni; il servizio resta un involucro sottile. La chiave condivisa e la rete interna impediscono che qualcuno giochi partite saltando il backend. Con un solo `Random` usato in un ordine fisso, seed e log bastano per rigiocare e verificare una partita. Gli eventi in ordine permettono al replay di mostrare ogni passaggio, anche quelli che un oggetto per round nasconde (Castigo prima del colpo, Barriera, Culla). Senza testi il motore non dipende dalla lingua e il log pesa meno. Le regole a–f servono per scrivere il motore subito: i valori e i casi si correggono con le simulazioni.
 
 ## Conseguenze
-- Un container in più in `docker compose` (`engine`), che il backend aspetta all'avvio. Guida SWD, regole del codice, README e [rilascio-aws.md](../proposte/rilascio-aws.md) parlano del microservizio.
-- [schema.md](../database/schema.md#formato-dei-campi-json-di-matches) e la [guida per il frontend](../api/guida-frontend.md) hanno il nuovo formato di `round_log` e del risultato della partita. **Nessuna migration:** `round_log` resta JSONB, cambia solo il contenuto.
+- Un container in più in `docker compose` (`engine`), che il backend aspetta all'avvio. Guida SWD, regole del codice, README e rilascio-aws.md parlano del microservizio.
+- [schema.md](../database/schema.md#formato-dei-campi-json-di-matches) e la guida per il frontend hanno il nuovo formato di `round_log` e del risultato della partita. **Nessuna migration:** `round_log` resta JSONB, cambia solo il contenuto.
 - Da dire a Gaia e a Yuri (#97): il replay legge gli eventi e compone le frasi.
 - Da dire a Cristian, referente dell'architettura: il motore è un microservizio; #44 (progettazione), #70 (progetto in `sviluppo/engine`) e #86 (che dice ancora "23 effetti": ora sono i 19 della 028).
 - Da confermare con Nicolas e Maie i punti a–f; da aggiornare la proposta di regolamento (sezione 4).

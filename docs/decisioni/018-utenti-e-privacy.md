@@ -24,4 +24,4 @@ Meno dati personali da proteggere. Lo storico di partite e scambi degli altri gi
 
 ## Conseguenze
 - Se il recupero password non si fa, `password_reset_tokens` si toglie con una migration.
-- Nuova chiamata `DELETE /me` nella [guida ai dati](../api/guida-frontend.md).
+- Nuova chiamata `DELETE /me` nella guida ai dati.

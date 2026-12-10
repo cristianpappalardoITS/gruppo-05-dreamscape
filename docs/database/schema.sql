@@ -1,12 +1,11 @@
 -- ============================================================================
--- Schema del database di Dreamscape · PROPOSTA DA VERIFICARE (non ancora approvata)
+-- Schema del database di Dreamscape
 -- PostgreSQL 18 o successivo (serve uuidv7())
 --
 -- Il file è diviso nelle migration Flyway: ogni blocco "V#__nome" è un file in
 -- sviluppo/backend/src/main/resources/db/migration/. Se cambia lo schema, si cambiano
 -- insieme questo file e una migration nuova (quelle già applicate non si toccano).
 -- Spiegazione delle scelte: docs/database/schema.md
--- Regolamento di riferimento: docs/proposte/proposta-regolamento-dreamscape.pdf
 --
 -- Regole comuni:
 -- - Chiavi primarie e chiavi esterne: UUID v7 (ordinati nel tempo). Gli UUID non si

@@ -2,6 +2,12 @@
 
 Linee guida e documentazione dettagliata. Per la panoramica del progetto vedi il [README principale](../README.md).
 
+## Relazione finale
+
+| Documento | Contenuto |
+|-----------|-----------|
+| [Relazione finale](relazione-finale/relazione-finale.md) ([PDF](relazione-finale/relazione-finale.pdf)) | Tutto il progetto: il gioco, il sito, la parte tecnica, il mercato e i costi |
+
 ## Linee guida
 
 | Documento | Contenuto |

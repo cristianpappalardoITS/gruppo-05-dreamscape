@@ -113,6 +113,8 @@ gruppo-05-dreamscape/
 
 ## Documentazione
 
+La [relazione finale](docs/relazione-finale/relazione-finale.md) ([PDF](docs/relazione-finale/relazione-finale.pdf)) spiega tutto il progetto.
+
 Le linee guida del progetto sono in [`docs/`](docs/README.md):
 
 - [Flusso di lavoro su GitHub](docs/workflow-github.md): board, issue, branch, commit, pull request

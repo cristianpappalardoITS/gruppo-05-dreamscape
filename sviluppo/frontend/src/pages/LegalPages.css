@@ -92,7 +92,9 @@
   color: var(--gold-primary);
 }
 
-.legal-page a {
+/* Solo i link nei testi: i pulsanti, come quello della pagina 404, hanno già il loro stile */
+.legal-page p a,
+.legal-page li a {
   color: var(--gold-hover);
   text-decoration: underline;
   text-underline-offset: 3px;

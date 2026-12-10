@@ -550,7 +550,7 @@ I contenuti girano intorno a cinque **format** che si ripetono, così chi ci seg
 | **Dreamscape Community** | Su Discord, mazzi e strategie dei giocatori |
 | **Enter the Dreamscape** | Teaser e trailer prima dell'uscita |
 
-Per partire abbiamo un **piano editoriale di 60 contenuti su quattro settimane**.
+Per partire abbiamo un **piano editoriale di 48 contenuti su quattro settimane**.
 
 ## Il lancio in tre mesi
 

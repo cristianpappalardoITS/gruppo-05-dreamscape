@@ -1,3 +1,6 @@
+/**
+ * @file Pagina Glossario: ricerca dei termini e filtri per gruppo.
+ */
 const form = document.querySelector(".glossary-search");
 const input = document.querySelector(".glossary-search-input");
 const content = document.querySelector(".glossary-content");
@@ -9,13 +12,27 @@ const emptyMessage = document.querySelector(".glossary-empty");
 if (form && input && content && filters.length && groups.length && emptyMessage) {
   let activeGroupId = groups[0].id;
 
-  // Lowercase and without accents, so "difesa" matches "Difesa" and "e" matches "è"
+  /**
+   * Mette il testo in minuscolo, così la ricerca non distingue le maiuscole.
+   * @param {string} text - il testo da convertire
+   * @returns {string} il testo in minuscolo
+   */
   const normalize = (text) =>
     text.toLowerCase();
 
+  /**
+   * Legge il testo di una parte della scheda, in minuscolo.
+   * @param {Element} card - la scheda del glossario
+   * @param {string} selector - il selettore della parte da leggere
+   * @returns {string} il testo trovato
+   */
   const getText = (card, selector) =>
     normalize(card.querySelector(selector).textContent);
 
+  /**
+   * Mostra solo le schede che corrispondono alla ricerca o al gruppo scelto.
+   * @returns {void}
+   */
   const render = () => {
     const query = normalize(input.value.trim());
 

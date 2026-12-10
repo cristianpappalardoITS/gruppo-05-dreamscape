@@ -1,4 +1,9 @@
-// Icona dell'altoparlante, con o senza onde: per i pulsanti del suono.
+/**
+ * Icona dell'altoparlante, con o senza onde: per i pulsanti del suono.
+ * @param {object} props - le proprietà del componente
+ * @param {boolean} props.muted - true se l'audio è spento
+ * @returns {JSX.Element}
+ */
 export default function SoundIcon({ muted }) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">

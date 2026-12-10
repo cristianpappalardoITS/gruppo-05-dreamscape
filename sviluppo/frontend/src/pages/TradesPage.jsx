@@ -17,8 +17,11 @@ const boxes = [
 
 const statusLabels = { PENDING: 'In attesa', ACCEPTED: 'Accettato', REJECTED: 'Rifiutato', CANCELLED: 'Annullato' };
 
-// Scambi (GET /trades?box=received|sent|history): accetta, rifiuta, annulla.
-// Prima di accettare si leggono gli avvisi (GET /trades/{tradeId}/deck-warnings) e si chiede conferma.
+/**
+ * Scambi (GET /trades?box=received|sent|history): accetta, rifiuta, annulla.
+ * Prima di accettare si leggono gli avvisi (GET /trades/{tradeId}/deck-warnings) e si chiede conferma.
+ * @returns {JSX.Element}
+ */
 export default function TradesPage() {
   const initialBox = new URLSearchParams(window.location.search).get('box');
   const [box, setBox] = useState(boxes.some((item) => item.code === initialBox) ? initialBox : 'received');

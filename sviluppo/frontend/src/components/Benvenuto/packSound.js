@@ -9,7 +9,10 @@ export { isMuted, setMuted, unlock } from '../Comuni/soundEngine.js';
 
 const { C5, D5, E5, G5, A5, C6, D6, E6, G6, C7 } = NOTES;
 
-// Apertura del pacchetto: un soffio che sale e una scala di campanelli
+/**
+ * Apertura del pacchetto: un soffio che sale e una scala di campanelli.
+ * @returns {void}
+ */
 export function playOpen() {
   withAudio((ctx) => {
     whoosh(ctx, 0, 0.9, 300, 4000, 0.1);
@@ -19,11 +22,23 @@ export function playOpen() {
   });
 }
 
-// Suono di una carta appena uscita: rarity è il codice (COMMON, RARE, EPIC, LEGENDARY)
+/**
+ * Suono di una carta appena uscita: rarity è il codice (COMMON, RARE, EPIC, LEGENDARY)
+ * @param {string} rarity - il codice della rarità
+ * @param {boolean} [fullArt=false] - true per una full art
+ * @returns {void}
+ */
 export function playReveal(rarity, fullArt = false) {
   withAudio((ctx) => revealSound(ctx, rarity, fullArt));
 }
 
+/**
+ * Compone il suono di una carta, più ricco con la rarità.
+ * @param {AudioContext} ctx - il contesto audio
+ * @param {string} rarity - il codice della rarità
+ * @param {boolean} fullArt - true per una full art
+ * @returns {void}
+ */
 function revealSound(ctx, rarity, fullArt) {
   // Fruscio della carta che si gira
   whoosh(ctx, 0, 0.18, 2500, 900, 0.07);

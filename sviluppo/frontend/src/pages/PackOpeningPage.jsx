@@ -13,12 +13,21 @@ import '../styles/home.css';
 import '../components/Collezione/Collezione.css';
 import '../components/Benvenuto/Benvenuto.css';
 
-// Migliaia sempre con il punto
+/**
+ * Scrive un numero di Dream Credits, con il punto delle migliaia.
+ * @param {number} value - i crediti
+ * @returns {string} il testo
+ */
 const credits = (value) => `${String(value).replace(/\B(?=(\d{3})+(?!\d))/g, '.')} DC`;
 
-// Apertura di un pacchetto comprato.
-// Con più pacchetti comprati insieme, alla fine si passa al successivo
-// e, dopo l'ultimo, al riepilogo.
+/**
+ * Apertura di un pacchetto comprato.
+ * Con più pacchetti comprati insieme, alla fine si passa al successivo
+ * e, dopo l'ultimo, al riepilogo.
+ * @param {object} props - le proprietà del componente
+ * @param {string} props.openingId - l'id dell'apertura
+ * @returns {JSX.Element}
+ */
 export default function PackOpeningPage({ openingId }) {
   const [opening, setOpening] = useState(null);
   const [error, setError] = useState(null);
@@ -163,7 +172,16 @@ export default function PackOpeningPage({ openingId }) {
   );
 }
 
-// Pacchetto ancora chiuso: si apre con un clic o un tocco.
+/**
+ * Pacchetto ancora chiuso: si apre con un clic o un tocco.
+ * @param {object} props - le proprietà del componente
+ * @param {string} props.name - il nome del pacchetto
+ * @param {string} props.image - l'indirizzo dell'immagine
+ * @param {string|null} props.counter - a che pacchetto si è, se sono più di uno
+ * @param {string} [props.summaryUrl] - l'indirizzo del riepilogo
+ * @param {Function} props.onOpen - apre il pacchetto
+ * @returns {JSX.Element}
+ */
 function SealedPack({ name, image, counter, summaryUrl, onOpen }) {
   return (
     <section className="sealed-pack" aria-labelledby="sealed-pack-title">
@@ -199,7 +217,13 @@ function SealedPack({ name, image, counter, summaryUrl, onOpen }) {
   );
 }
 
-// Ricompra lo stesso pacchetto, uno o dieci, con conferma.
+/**
+ * Ricompra lo stesso pacchetto, uno o dieci, con conferma.
+ * @param {object} props - le proprietà del componente
+ * @param {object} props.pack - il pacchetto
+ * @param {number|null} props.balance - il saldo, null se non si conosce ancora
+ * @returns {JSX.Element}
+ */
 function BuyAgain({ pack, balance }) {
   const [confirmCount, setConfirmCount] = useState(0);
   const [progress, setProgress] = useState(null);

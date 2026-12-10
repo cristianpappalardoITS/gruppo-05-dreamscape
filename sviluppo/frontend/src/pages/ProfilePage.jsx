@@ -13,10 +13,21 @@ import '../components/Profilo/Profilo.css';
 // Messaggio per gli account creati con Google, che non hanno una password (PASSWORD_NOT_SET)
 const PASSWORD_NOT_SET_TEXT = 'Il tuo account è collegato a Google e non ha ancora una password: sceglila prima con "Password dimenticata" nella pagina di accesso.';
 
-// Messaggio di un errore: per PASSWORD_NOT_SET quello della pagina, per gli altri quello del backend
+/**
+ * Messaggio di un errore: per PASSWORD_NOT_SET quello della pagina, per gli altri quello del backend.
+ * @param {ApiError} error - l'errore delle API
+ * @returns {string} il messaggio
+ */
 const errorText = (error) => (error.code === 'PASSWORD_NOT_SET' ? PASSWORD_NOT_SET_TEXT : error.message);
 
-// Campo di un form del profilo con l'errore sotto
+/**
+ * Campo di un form del profilo con l'errore sotto.
+ * @param {object} props - le proprietà del componente
+ * @param {string} props.label - l'etichetta
+ * @param {string} [props.error] - l'errore del campo
+ * @param {string} props.name - il nome del campo
+ * @returns {JSX.Element}
+ */
 function ProfileField({ label, error, ...props }) {
   const fieldId = `profile-${props.name}`;
   return (
@@ -31,7 +42,10 @@ function ProfileField({ label, error, ...props }) {
 // Fazioni: nome e simbolo per la testata (la fazione è quella scelta nel Benvenuto)
 const factionNames = { DREAMS: 'Dreams', NIGHTMARES: 'Nightmares', MEMORIES: 'Memories' };
 
-// Profilo del Dreamweaver: dati dell'account, cambio email e password, uscita e cancellazione.
+/**
+ * Profilo del Dreamweaver: dati dell'account, cambio email e password, uscita e cancellazione.
+ * @returns {JSX.Element}
+ */
 export default function ProfilePage() {
   const [profile, setProfile] = useState(null);
   const [loadError, setLoadError] = useState(null);
@@ -68,7 +82,13 @@ export default function ProfilePage() {
   );
 }
 
-// Testata dell'account: simbolo della fazione, username, data di registrazione e pulsante Esci
+/**
+ * Testata dell'account: simbolo della fazione, username, data di registrazione e pulsante Esci.
+ * @param {object} props - le proprietà del componente
+ * @param {object} props.profile - i dati di GET /me
+ * @param {string|null} props.faction - la fazione
+ * @returns {JSX.Element}
+ */
 function ProfileHero({ profile, faction }) {
   const [leaving, setLeaving] = useState(false);
   const factionCode = faction ? faction.toLowerCase() : null;
@@ -107,7 +127,13 @@ function ProfileHero({ profile, faction }) {
   );
 }
 
-// Cambio email: PUT /me con { email }
+/**
+ * Cambio email: PUT /me con { email }.
+ * @param {object} props - le proprietà del componente
+ * @param {object} props.profile - i dati di GET /me
+ * @param {function(object): void} props.onSaved - riceve il profilo aggiornato
+ * @returns {JSX.Element}
+ */
 function EmailForm({ profile, onSaved }) {
   const [errors, setErrors] = useState({});
   const [error, setError] = useState(null);
@@ -159,8 +185,11 @@ function EmailForm({ profile, onSaved }) {
   );
 }
 
-// Cambio password: PUT /me/password con { currentPassword, newPassword }.
-// Gli altri dispositivi vengono scollegati, questo resta collegato.
+/**
+ * Cambio password: PUT /me/password con { currentPassword, newPassword }.
+ * Gli altri dispositivi vengono scollegati, questo resta collegato.
+ * @returns {JSX.Element}
+ */
 function PasswordForm() {
   const [errors, setErrors] = useState({});
   const [error, setError] = useState(null);
@@ -211,8 +240,11 @@ function PasswordForm() {
   );
 }
 
-// Cancellazione dell'account: DELETE /me con { password }, dopo una conferma.
-// L'account diventa anonimo e non si recupera; il backend cancella il cookie.
+/**
+ * Cancellazione dell'account: DELETE /me con { password }, dopo una conferma.
+ * L'account diventa anonimo e non si recupera; il backend cancella il cookie.
+ * @returns {JSX.Element}
+ */
 function DeleteAccountForm() {
   const [errors, setErrors] = useState({});
   const [error, setError] = useState(null);

@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react';
 
-// Schermo intero del browser (Fullscreen API) su tutta la pagina. Il browser lo chiude da solo con Esc
-// e a ogni cambio di pagina. Su iPhone non c'è: lì supported è false e il pulsante non si mostra.
+/**
+ * Schermo intero del browser (Fullscreen API) su tutta la pagina. Il browser lo chiude da solo con Esc
+ * e a ogni cambio di pagina. Su iPhone non c'è: lì supported è false e il pulsante non si mostra.
+ * @returns {{supported: boolean, isFullscreen: boolean, toggle: Function}} lo stato e la funzione per cambiarlo
+ */
 export default function useFullscreen() {
   const supported = Boolean(document.fullscreenEnabled);
   const [isFullscreen, setIsFullscreen] = useState(() => Boolean(document.fullscreenElement));

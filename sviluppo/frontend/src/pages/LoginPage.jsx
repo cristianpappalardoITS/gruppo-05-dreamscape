@@ -8,6 +8,10 @@ import LoginButton from '../components/Login/LoginButton';
 import AuthFooter from '../components/Login/AuthFooter';
 import '../components/Login/Login.css';
 
+/**
+ * Pagina di accesso.
+ * @returns {JSX.Element}
+ */
 const LoginPage = () => {
   const [error, setError] = useState(null);
   const [sending, setSending] = useState(false);

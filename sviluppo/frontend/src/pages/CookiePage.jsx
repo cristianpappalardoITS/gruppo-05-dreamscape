@@ -1,6 +1,10 @@
 import PageLayout from '../components/Layout/PageLayout.jsx';
 import './LegalPages.css';
 
+/**
+ * Pagina con le informazioni sui cookie.
+ * @returns {JSX.Element}
+ */
 export default function CookiePage() {
   return (
     <PageLayout mainClassName="legal-layout-main">

@@ -28,13 +28,22 @@ const ROUND_STEPS = { draw: 700, combat: 1200, discard: 650 };
 // Pausa a round finito, prima del round dopo nella riproduzione automatica
 const PLAY_PAUSE_MS = 600;
 
-// Con "riduci movimento" nelle impostazioni del sistema i round si mostrano già finiti
+/**
+ * Con "riduci movimento" nelle impostazioni del sistema i round si mostrano già finiti.
+ * @returns {boolean} true se è attivo
+ */
 const prefersReducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
 const phaseNames = { START: 'Inizio', COMBAT: 'Combattimento', END: 'Fine' };
 
-// Carta sul campo o negli scarti: la carta montata se i dati completi sono arrivati
-// (GET /cards/{cardId}), altrimenti un segnaposto con il nome dalla copia del mazzo
+/**
+ * Carta sul campo o negli scarti: la carta montata se i dati completi sono arrivati
+ * (GET /cards/{cardId}), altrimenti un segnaposto con il nome dalla copia del mazzo.
+ * @param {object} props - le proprietà del componente
+ * @param {object} [props.card] - la carta completa
+ * @param {object} [props.snapshot] - la copia della carta nel mazzo
+ * @returns {JSX.Element}
+ */
 function FieldCard({ card, snapshot }) {
   if (card) return <Card card={card} />;
   return (
@@ -44,8 +53,14 @@ function FieldCard({ card, snapshot }) {
   );
 }
 
-// Mazzo coperto: il retro delle carte con le carte che restano. Sotto la carta in cima, uno o due
-// retro sfalsati fanno lo spessore del mazzo (finché ci sono abbastanza carte)
+/**
+ * Mazzo coperto: il retro delle carte con le carte che restano. Sotto la carta in cima, uno o due
+ * retro sfalsati fanno lo spessore del mazzo (finché ci sono abbastanza carte)
+ * @param {object} props - le proprietà del componente
+ * @param {number} props.count - le carte che restano
+ * @param {React.Ref<HTMLDivElement>} props.ref - il riferimento al mazzo
+ * @returns {JSX.Element}
+ */
 function DeckPile({ count, ref }) {
   return (
     <div className={`arena-pile${count === 0 ? ' is-empty' : ''}`} ref={ref}>
@@ -57,16 +72,24 @@ function DeckPile({ count, ref }) {
   );
 }
 
-// Inclinazione fissa di una carta negli scarti, ricavata dal suo id: tra -9 e +9 gradi, sempre
-// la stessa per quella carta, così il mucchio sembra appoggiato a mano e non cambia tra un round e l'altro
+/**
+ * Inclinazione fissa di una carta negli scarti, ricavata dal suo id: tra -9 e +9 gradi, sempre
+ * la stessa per quella carta, così il mucchio sembra appoggiato a mano e non cambia tra un round e l'altro.
+ * @param {string} cardId - l'id della carta
+ * @returns {number} l'inclinazione in gradi
+ */
 function discardTilt(cardId) {
   let hash = 0;
   for (const char of cardId) hash = (hash * 31 + char.charCodeAt(0)) % 997;
   return (hash % 19) - 9;
 }
 
-// Numero che passa dal valore di prima a quello nuovo contando, in poco più di mezzo secondo
-// (subito con "riduci movimento")
+/**
+ * Numero che passa dal valore di prima a quello nuovo contando, in poco più di mezzo secondo
+ * (subito con "riduci movimento")
+ * @param {number} value - il valore da raggiungere
+ * @returns {number} il valore da mostrare adesso
+ */
 function useCountTo(value) {
   const [shown, setShown] = useState(value);
   const fromRef = useRef(value);
@@ -87,8 +110,18 @@ function useCountTo(value) {
   return shown;
 }
 
-// Nome e punti vita del giocatore, con la variazione del round. isHit: in questo momento il
-// giocatore perde punti vita (la targhetta trema e si colora di rosso)
+/**
+ * Nome e punti vita del giocatore, con la variazione del round. isHit: in questo momento il
+ * giocatore perde punti vita (la targhetta trema e si colora di rosso)
+ * @param {object} props - le proprietà del componente
+ * @param {string} props.name - lo username
+ * @param {number} props.life - i punti vita
+ * @param {number} props.startingLifePoints - i punti vita iniziali
+ * @param {number} props.lifeDelta - la variazione del round
+ * @param {boolean} props.isWinner - true se ha vinto
+ * @param {boolean} props.isHit - true se sta perdendo punti vita
+ * @returns {JSX.Element}
+ */
 function PlayerPlate({ name, life, startingLifePoints, lifeDelta, isWinner, isHit }) {
   const shownLife = useCountTo(life);
   return (
@@ -112,10 +145,31 @@ function PlayerPlate({ name, life, startingLifePoints, lifeDelta, isWinner, isHi
   );
 }
 
-// Una metà del campo, come nel mockup dell'Arena: mazzo coperto, carta in gioco al centro e scarti
-// con l'ultima carta girata di lato. L'avversario sta in alto, chi guarda in basso, a specchio.
-// step è il momento del round (vedi ROUND_STEPS): la carta pescata vola dal mazzo al campo e si gira,
-// la carta eliminata vola sul mucchio degli scarti. A round finito la carta eliminata è negli scarti.
+/**
+ * Una metà del campo, come nel mockup dell'Arena: mazzo coperto, carta in gioco al centro e scarti
+ * con l'ultima carta girata di lato. L'avversario sta in alto, chi guarda in basso, a specchio.
+ * step è il momento del round (vedi ROUND_STEPS): la carta pescata vola dal mazzo al campo e si gira,
+ * la carta eliminata vola sul mucchio degli scarti. A round finito la carta eliminata è negli scarti.
+ * @param {object} props - le proprietà del componente
+ * @param {'top'|'bottom'} props.position - la posizione sul tavolo
+ * @param {string} props.name - lo username
+ * @param {object} props.state - lo stato del lato a fine round
+ * @param {number} props.startingLifePoints - i punti vita iniziali
+ * @param {number} props.lifeBefore - i punti vita a inizio round
+ * @param {string|null} props.cardId - l'id della carta in campo
+ * @param {object} [props.card] - la carta completa
+ * @param {object} [props.snapshot] - la copia della carta nel mazzo
+ * @param {object|null} props.numbers - i numeri di sideNumbers
+ * @param {boolean} props.isWinner - true se ha vinto
+ * @param {Array} props.discard - gli scarti a fine round
+ * @param {Array} props.discardBefore - gli scarti a inizio round
+ * @param {boolean} props.drew - true se ha pescato nel round
+ * @param {boolean} props.attacked - true se ha attaccato nel round
+ * @param {boolean} props.usedEffect - true se ha usato un effetto nel round
+ * @param {'draw'|'combat'|'discard'|'done'} props.step - il momento del round
+ * @param {function(object): void} props.onZoom - ingrandisce una carta
+ * @returns {JSX.Element}
+ */
 function Side({ position, name, state, startingLifePoints, lifeBefore, cardId, card, snapshot, numbers, isWinner, discard, discardBefore, drew, attacked, usedEffect, step, onZoom }) {
   const eliminated = cardId && !state.cardId;
   const revealed = step !== 'draw';
@@ -254,7 +308,12 @@ function Side({ position, name, state, startingLifePoints, lifeBefore, cardId, c
   );
 }
 
-// Riga sotto la carta ingrandita: ATT e DIF del round, se gli effetti li hanno cambiati
+/**
+ * Riga sotto la carta ingrandita: ATT e DIF del round, se gli effetti li hanno cambiati.
+ * @param {object} zoom - la carta ingrandita
+ * @param {object} [card] - la carta completa
+ * @returns {string|null} il testo, oppure null se i numeri non sono cambiati
+ */
 function zoomNote(zoom, card) {
   const { numbers } = zoom;
   if (!numbers || !card || (numbers.attack === card.attack && numbers.defense === card.defense)) return null;
@@ -272,6 +331,12 @@ const controlIcons = {
   log: 'M5 6h14M5 12h14M5 18h9',
 };
 
+/**
+ * Icona di un comando della riproduzione.
+ * @param {object} props - le proprietà del componente
+ * @param {string} props.name - il nome dell'icona
+ * @returns {JSX.Element}
+ */
 function ControlIcon({ name }) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -280,9 +345,14 @@ function ControlIcon({ name }) {
   );
 }
 
-// Risultato e cronaca di una partita: /partite/{matchId} legge GET /matches/{matchId}.
-// Ricaricare la pagina non fa giocare un'altra partita. Tutto sta in uno schermo: campo, comandi e
-// risultato al centro del tavolo, cronaca in un pannello laterale; c'è anche lo schermo intero.
+/**
+ * Risultato e cronaca di una partita: /partite/{matchId} legge GET /matches/{matchId}.
+ * Ricaricare la pagina non fa giocare un'altra partita. Tutto sta in uno schermo: campo, comandi e
+ * risultato al centro del tavolo, cronaca in un pannello laterale; c'è anche lo schermo intero.
+ * @param {object} props - le proprietà del componente
+ * @param {string} props.matchId - l'id della partita
+ * @returns {JSX.Element}
+ */
 export default function MatchPage({ matchId }) {
   const [match, setMatch] = useState(null);
   const [me, setMe] = useState(null);

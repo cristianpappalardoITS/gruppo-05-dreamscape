@@ -14,6 +14,12 @@ const RESULT_STYLES = {
   PENDING: 'pending',
 };
 
+/**
+ * Esito di una partita, con parola e colore.
+ * @param {object} props - le proprietà del componente
+ * @param {string} props.result - il codice dell'esito
+ * @returns {JSX.Element}
+ */
 export default function MatchResult({ result }) {
   const isKnownResult = Object.hasOwn(RESULT_LABELS, result);
   const style = isKnownResult ? RESULT_STYLES[result] : 'unknown';

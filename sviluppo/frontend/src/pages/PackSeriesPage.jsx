@@ -18,8 +18,11 @@ const rarityNames = {
   COMMON: 'Comuni',
 };
 
-// Riepilogo di più pacchetti comprati insieme.
-// Legge ogni apertura e mostra tutte le carte ottenute.
+/**
+ * Riepilogo di più pacchetti comprati insieme.
+ * Legge ogni apertura e mostra tutte le carte ottenute.
+ * @returns {JSX.Element}
+ */
 export default function PackSeriesPage() {
   const [openings, setOpenings] = useState(null);
   // Senza serie nell'indirizzo non c'è niente da riepilogare: l'errore c'è già dal primo render

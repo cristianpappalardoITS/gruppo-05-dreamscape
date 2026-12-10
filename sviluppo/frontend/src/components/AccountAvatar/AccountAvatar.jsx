@@ -4,6 +4,19 @@ import "./AccountAvatar.css";
 
 const VALID_FACTIONS = new Set(["dreams", "nightmares", "memories", "neutral"]);
 
+/**
+ * Immagine dell'account con il simbolo della fazione. Senza faction usa quella dell'utente
+ * collegato; con href diventa un link.
+ * @param {object} props - le proprietà del componente
+ * @param {string} [props.name=''] - il nome da usare se manca username
+ * @param {string} [props.username] - lo username
+ * @param {string} [props.faction] - la fazione
+ * @param {'sm'|'md'|'lg'} [props.size='md'] - la grandezza
+ * @param {string} [props.href] - l'indirizzo del link
+ * @param {string} [props.label] - il testo per i lettori di schermo
+ * @param {string} [props.className=''] - altre classi CSS
+ * @returns {JSX.Element}
+ */
 export default function AccountAvatar({
   name = "",
   username,

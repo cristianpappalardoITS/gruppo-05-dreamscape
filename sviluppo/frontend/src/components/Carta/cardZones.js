@@ -42,9 +42,18 @@ const FRAME_ZONES = {
   },
 };
 
+/**
+ * Trasforma i quattro numeri di una zona in un oggetto.
+ * @param {number[]} zone - left, top, width e height in percentuale
+ * @returns {{left: number, top: number, width: number, height: number}} la zona
+ */
 const toZone = ([left, top, width, height]) => ({ left, top, width, height });
 
-// Riquadri di attacco e difesa centrati in altezza su statY
+/**
+ * Riquadri di attacco e difesa centrati in altezza su statY.
+ * @param {number} statY - il centro in altezza dei riquadri, in percentuale
+ * @returns {{attack: object, defense: object}} le due zone
+ */
 function statZones(statY) {
   const top = statY - STAT_HEIGHT / 2;
   return {
@@ -53,7 +62,11 @@ function statZones(statY) {
   };
 }
 
-// Tutte le zone di una carta
+/**
+ * Tutte le zone di una carta.
+ * @param {object} card - la carta
+ * @returns {{art: object, name: object, text: object, attack: object, defense: object}} le zone in percentuale
+ */
 export function cardZones(card) {
   const frame = FRAME_ZONES[card.faction.code.toLowerCase()]?.[card.rarity.code] ?? FRAME_ZONES.dreams.COMMON;
   const stats = card.variantType === 'FULL_ART' ? FULL_ART_STATS : statZones(frame.statY);
@@ -63,11 +76,20 @@ export function cardZones(card) {
 // Cornice per fazione e rarità: la versione nel nome serve per la cache del browser
 const RARITY_FILES = { COMMON: 'comune', RARE: 'rara', EPIC: 'epica', LEGENDARY: 'leggendaria' };
 
+/**
+ * Restituisce l'indirizzo della cornice della carta.
+ * @param {object} card - la carta
+ * @returns {string} l'indirizzo dell'immagine
+ */
 export function frameUrl(card) {
   return `/cards/frames/cornice-${card.faction.code.toLowerCase()}-${RARITY_FILES[card.rarity.code]}-v1.webp`;
 }
 
-// Stile in linea di una zona
+/**
+ * Stile in linea di una zona.
+ * @param {{left: number, top: number, width: number, height: number}} zone - la zona in percentuale
+ * @returns {object} lo stile per React
+ */
 export function zoneStyle({ left, top, width, height }) {
   return { left: `${left}%`, top: `${top}%`, width: `${width}%`, height: `${height}%` };
 }

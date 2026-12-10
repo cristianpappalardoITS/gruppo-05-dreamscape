@@ -1,3 +1,7 @@
+/**
+ * Link che riporta alla home.
+ * @returns {JSX.Element}
+ */
 export default function BackToHomeLink() {
   return (
     <a className="auth-back-home" href="/" aria-label="Torna alla home" title="Torna alla home">

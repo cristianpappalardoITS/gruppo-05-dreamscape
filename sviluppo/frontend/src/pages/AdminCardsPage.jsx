@@ -7,7 +7,12 @@ import { factionNames } from '../components/Admin/adminFormat';
 const PAGE_SIZE = 20;
 const emptyFilters = { search: '', faction: '', rarity: '', active: '', fullArt: '' };
 
-// L'indirizzo di GET /admin/cards con i filtri scelti (quelli vuoti non si mandano)
+/**
+ * L'indirizzo di GET /admin/cards con i filtri scelti (quelli vuoti non si mandano)
+ * @param {object} filters - i filtri scelti
+ * @param {number} page - il numero di pagina
+ * @returns {string} l'indirizzo
+ */
 function cardsPath(filters, page) {
   const params = new URLSearchParams({ page, size: PAGE_SIZE });
   Object.entries(filters).forEach(([name, value]) => {
@@ -16,8 +21,11 @@ function cardsPath(filters, page) {
   return `/admin/cards?${params}`;
 }
 
-// Carte del backoffice (GET /admin/cards): tutte, anche full art e disattivate, con filtri e pagine.
-// A destra la scheda per creare una carta o una full art e per modificarle (CardEditor).
+/**
+ * Carte del backoffice (GET /admin/cards): tutte, anche full art e disattivate, con filtri e pagine.
+ * A destra la scheda per creare una carta o una full art e per modificarle (CardEditor).
+ * @returns {JSX.Element}
+ */
 export default function AdminCardsPage() {
   const [filters, setFilters] = useState(emptyFilters);
   const [applied, setApplied] = useState(emptyFilters);
@@ -176,6 +184,15 @@ export default function AdminCardsPage() {
   );
 }
 
+/**
+ * Tabella delle carte del backoffice.
+ * @param {object} props - le proprietà del componente
+ * @param {object[]} props.cards - le carte
+ * @param {Object<string, string>} props.rarityNames - il nome di ogni rarità
+ * @param {string} [props.selectedId] - l'id della carta aperta
+ * @param {function(object): void} props.onEdit - apre una carta
+ * @returns {JSX.Element}
+ */
 function CardsTable({ cards, rarityNames, selectedId, onEdit }) {
   return (
     <div className="admin-table-wrapper">

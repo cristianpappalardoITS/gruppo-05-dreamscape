@@ -1,3 +1,7 @@
+/**
+ * Apre la domanda indicata dall'ancora nell'indirizzo e scorre la pagina fino a lei.
+ * @returns {void}
+ */
 function openFromHash() {
   // Get the id from the URL
   const id = decodeURIComponent(window.location.hash.slice(1));

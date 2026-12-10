@@ -6,6 +6,10 @@ import './ContactPage.css';
 
 const emptyForm = { name: '', email: '', message: '' };
 
+/**
+ * Pagina Contatti, con il form per scrivere al team.
+ * @returns {JSX.Element}
+ */
 export default function ContactPage() {
   const [form, setForm] = useState(emptyForm);
   const [errors, setErrors] = useState({});

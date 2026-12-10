@@ -1,7 +1,20 @@
 import { useId, useState } from 'react'
 import './PasswordInput.css'
 
-// Campo password con il pulsante per mostrarla: un clic accende e spegne. L'errore compare sotto il campo
+/**
+ * Campo password con il pulsante per mostrarla: un clic accende e spegne. L'errore compare sotto il campo.
+ * @param {object} props - le proprietà del componente
+ * @param {string} props.label - l'etichetta
+ * @param {string} props.name - il nome del campo
+ * @param {string} [props.autoComplete] - il suggerimento per il browser
+ * @param {string} [props.placeholder] - il testo di esempio
+ * @param {number} [props.minLength] - la lunghezza minima
+ * @param {number} [props.maxLength] - la lunghezza massima
+ * @param {boolean} [props.required=false] - true se è obbligatorio
+ * @param {string} [props.error] - l'errore del campo
+ * @param {React.Ref<HTMLInputElement>} [props.inputRef] - il riferimento al campo
+ * @returns {JSX.Element}
+ */
 export default function PasswordInput({
   label,
   name,

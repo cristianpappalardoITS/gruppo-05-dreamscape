@@ -19,9 +19,12 @@ const factionOptions = [
 
 const EMPTY_FILTERS = { faction: '', rarity: '', search: '' };
 
-// Editor del mazzo come nel mockup: /mazzi/editor per un mazzo nuovo, /mazzi/editor?id=... per
-// modificarne uno. A sinistra il mazzo (tocca una carta per toglierla), a destra la collezione
-// (tocca una carta per aggiungerla). I limiti usano GET /rules; si salvano solo mazzi validi.
+/**
+ * Editor del mazzo come nel mockup: /mazzi/editor per un mazzo nuovo, /mazzi/editor?id=... per
+ * modificarne uno. A sinistra il mazzo (tocca una carta per toglierla), a destra la collezione
+ * (tocca una carta per aggiungerla). I limiti usano GET /rules; si salvano solo mazzi validi.
+ * @returns {JSX.Element}
+ */
 export default function DeckEditorPage() {
   const deckId = new URLSearchParams(window.location.search).get('id');
   const [rules, setRules] = useState(null);

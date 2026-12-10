@@ -4,9 +4,17 @@ import HomeHeader from '../components/home/HomeHeader';
 import '../styles/home.css';
 import './Leaderboard.css';
 
-// Punto delle migliaia anche con 4 cifre (1.532), come nella Dashboard
+/**
+ * Punto delle migliaia anche con 4 cifre (1.532), come nella Dashboard.
+ * @param {number} value - il numero
+ * @returns {string} il numero con i punti
+ */
 const formatNumber = (value) => String(value).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 
+/**
+ * Classifica dei giocatori e leghe.
+ * @returns {JSX.Element}
+ */
 export default function LeaderboardPage() {
   const [leaderboard, setLeaderboard] = useState(null);
   const [leaderboardError, setLeaderboardError] = useState(null);

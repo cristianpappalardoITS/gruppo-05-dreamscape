@@ -9,7 +9,11 @@ import '../styles/home.css';
 import '../components/Collezione/Collezione.css';
 import '../components/Benvenuto/Benvenuto.css';
 
-// Carte uscite { card } raggruppate per carta: { card, quantity }, nell'ordine in cui compaiono
+/**
+ * Carte uscite { card } raggruppate per carta: { card, quantity }, nell'ordine in cui compaiono.
+ * @param {Array<{card: object}>} openedCards - le carte uscite
+ * @returns {Array<{card: object, quantity: number}>} le carte raggruppate
+ */
 function groupCards(openedCards) {
   const entries = new Map();
   openedCards.forEach(({ card }) => {
@@ -20,10 +24,13 @@ function groupCards(openedCards) {
   return [...entries.values()];
 }
 
-// Pagina Benvenuto (GET/POST /me/welcome): il Dreamweaver sceglie la fazione del set iniziale,
-// riceve 20 carte e apre i due pacchetti di benvenuto. La scelta si fa una volta sola.
-// Dopo la scelta: il set iniziale si scopre tutto insieme, poi ogni pacchetto di benvenuto
-// si apre una carta alla volta, e alla fine c'è il riepilogo. Chi torna sulla pagina vede il riepilogo.
+/**
+ * Pagina Benvenuto (GET/POST /me/welcome): il Dreamweaver sceglie la fazione del set iniziale,
+ * riceve 20 carte e apre i due pacchetti di benvenuto. La scelta si fa una volta sola.
+ * Dopo la scelta: il set iniziale si scopre tutto insieme, poi ogni pacchetto di benvenuto
+ * si apre una carta alla volta, e alla fine c'è il riepilogo. Chi torna sulla pagina vede il riepilogo.
+ * @returns {JSX.Element}
+ */
 export default function WelcomePage() {
   const [welcome, setWelcome] = useState(null);
   const [factions, setFactions] = useState([]);
@@ -123,6 +130,17 @@ export default function WelcomePage() {
   );
 }
 
+/**
+ * Scelta della fazione iniziale.
+ * @param {object} props - le proprietà del componente
+ * @param {object[]} props.factions - le fazioni
+ * @param {Object<string, object>} props.lords - i Lord delle fazioni
+ * @param {string|null} props.chosenFaction - il codice della fazione scelta
+ * @param {function(string): void} props.onChoose - sceglie una fazione
+ * @param {Function} props.onConfirm - conferma la scelta
+ * @param {boolean} props.sending - true durante la richiesta
+ * @returns {JSX.Element}
+ */
 function FactionChoice({ factions, lords, chosenFaction, onChoose, onConfirm, sending }) {
   const factionName = (code) => factions.find((faction) => faction.code === code)?.name ?? code;
   const chosen = factions.find((faction) => faction.code === chosenFaction);
@@ -191,7 +209,14 @@ function FactionChoice({ factions, lords, chosenFaction, onChoose, onConfirm, se
   );
 }
 
-// Il set iniziale si scopre tutto insieme: le carte si girano una dopo l'altra
+/**
+ * Il set iniziale si scopre tutto insieme: le carte si girano una dopo l'altra.
+ * @param {object} props - le proprietà del componente
+ * @param {object} props.welcome - i dati del Benvenuto
+ * @param {object[]} props.factions - le fazioni
+ * @param {Function} props.onDone - chiamata quando si va avanti
+ * @returns {JSX.Element}
+ */
 function StarterReveal({ welcome, factions, onDone }) {
   const cards = groupCards(welcome.starterCards);
   const factionName = factions.find((faction) => faction.code === welcome.starterFaction)?.name ?? welcome.starterFaction;
@@ -219,6 +244,13 @@ function StarterReveal({ welcome, factions, onDone }) {
   );
 }
 
+/**
+ * Riepilogo delle carte ricevute nel Benvenuto.
+ * @param {object} props - le proprietà del componente
+ * @param {object} props.welcome - i dati del Benvenuto
+ * @param {object[]} props.factions - le fazioni
+ * @returns {JSX.Element}
+ */
 function WelcomeGifts({ welcome, factions }) {
   const sections = [
     { title: 'Il tuo set iniziale', cards: groupCards(welcome.starterCards) },

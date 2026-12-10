@@ -11,9 +11,17 @@ export { isMuted, setMuted, unlock, unlockOnFirstGesture } from '../Comuni/sound
 const { C4, G4, A4, C5, D5, E5, G5, A5, C6, E6, G6 } = NOTES;
 const E4 = 329.63;
 
+/**
+ * Suona solo se l'audio è già pronto.
+ * @param {function(AudioContext): void} sound - la funzione che suona
+ * @returns {void}
+ */
 const play = (sound) => withAudio(sound, { waitForUnlock: false });
 
-// Inizio della partita: un colpo lontano, un accordo che si apre e tre campanelli che salgono
+/**
+ * Inizio della partita: un colpo lontano, un accordo che si apre e tre campanelli che salgono.
+ * @returns {void}
+ */
 export function playMatchStart() {
   play((ctx) => {
     thump(ctx, 0, 70, 0.35, 0.8);
@@ -22,7 +30,10 @@ export function playMatchStart() {
   });
 }
 
-// Pescata: la carta scivola dal mazzo (soffio) e si gira (fruscio con un campanello leggero)
+/**
+ * Pescata: la carta scivola dal mazzo (soffio) e si gira (fruscio con un campanello leggero)
+ * @returns {void}
+ */
 export function playCardDraw() {
   play((ctx) => {
     whoosh(ctx, 0, 0.35, 600, 2500, 0.08);
@@ -31,7 +42,10 @@ export function playCardDraw() {
   });
 }
 
-// Attacco: un fendente d'aria veloce e il colpo sulla carta
+/**
+ * Attacco: un fendente d'aria veloce e il colpo sulla carta.
+ * @returns {void}
+ */
 export function playAttack() {
   play((ctx) => {
     whoosh(ctx, 0, 0.18, 4000, 700, 0.14);
@@ -40,7 +54,10 @@ export function playAttack() {
   });
 }
 
-// Effetto di una carta: scintillio che sale, come la magia che si accende
+/**
+ * Effetto di una carta: scintillio che sale, come la magia che si accende.
+ * @returns {void}
+ */
 export function playEffect() {
   play((ctx) => {
     whoosh(ctx, 0, 0.6, 800, 6000, 0.05);
@@ -49,8 +66,13 @@ export function playEffect() {
   });
 }
 
-// Il giocatore perde punti vita: un colpo grave e dei rintocchi che scendono mentre i punti
-// calano (al massimo 8, anche se il danno è più grande). delay: secondi di attesa prima del colpo
+/**
+ * Il giocatore perde punti vita: un colpo grave e dei rintocchi che scendono mentre i punti
+ * calano (al massimo 8, anche se il danno è più grande). delay: secondi di attesa prima del colpo.
+ * @param {number} amount - i punti vita persi
+ * @param {number} [delay=0] - i secondi di attesa
+ * @returns {void}
+ */
 export function playPlayerDamage(amount, delay = 0) {
   play((ctx) => {
     thump(ctx, delay, 65, 0.45, 0.6);
@@ -62,7 +84,10 @@ export function playPlayerDamage(amount, delay = 0) {
   });
 }
 
-// Carta eliminata: vola via verso gli scarti e si posa sul mucchio
+/**
+ * Carta eliminata: vola via verso gli scarti e si posa sul mucchio.
+ * @returns {void}
+ */
 export function playDiscard() {
   play((ctx) => {
     whoosh(ctx, 0, 0.45, 1600, 300, 0.09);
@@ -70,7 +95,10 @@ export function playDiscard() {
   });
 }
 
-// Vittoria: scala che sale, accordo pieno e scintillio
+/**
+ * Vittoria: scala che sale, accordo pieno e scintillio.
+ * @returns {void}
+ */
 export function playVictory() {
   play((ctx) => {
     [C5, E5, G5, C6].forEach((note, position) => bell(ctx, note, position * 0.13, 1.4, 0.12));
@@ -80,7 +108,10 @@ export function playVictory() {
   });
 }
 
-// Sconfitta: tre note che scendono piano su un accordo malinconico
+/**
+ * Sconfitta: tre note che scendono piano su un accordo malinconico.
+ * @returns {void}
+ */
 export function playDefeat() {
   play((ctx) => {
     [A4, E4, C4].forEach((note, position) => bell(ctx, note, position * 0.32, 1.6, 0.11));
@@ -88,7 +119,10 @@ export function playDefeat() {
   });
 }
 
-// Pareggio: due note sospese, né allegre né tristi
+/**
+ * Pareggio: due note sospese, né allegre né tristi.
+ * @returns {void}
+ */
 export function playTie() {
   play((ctx) => {
     bell(ctx, G4, 0, 1.6, 0.11);

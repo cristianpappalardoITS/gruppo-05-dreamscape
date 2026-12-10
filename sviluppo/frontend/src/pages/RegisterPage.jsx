@@ -7,6 +7,10 @@ import PasswordInput from '../components/Comuni/PasswordInput';
 import LoginButton from '../components/Login/LoginButton';
 import '../components/Login/Login.css';
 
+/**
+ * Pagina di registrazione.
+ * @returns {JSX.Element}
+ */
 export default function RegisterPage() {
   const [errors, setErrors] = useState({});
   const [message, setMessage] = useState('');

@@ -9,8 +9,19 @@ let accessToken = null;
 // Rinnovo del token in corso: tutte le chiamate che lo aspettano usano lo stesso
 let refreshing = null;
 
-// Errore delle API: stessi campi della risposta del backend
+/**
+ * Errore delle API: stessi campi della risposta del backend.
+ */
 export class ApiError extends Error {
+  /**
+   * Crea l'errore dai dati della risposta.
+   * @param {object} data - i campi della risposta del backend
+   * @param {number} data.status - il codice HTTP, 0 se il server non risponde
+   * @param {string} data.code - il codice dell'errore
+   * @param {string} data.message - il messaggio per l'utente
+   * @param {Array<{field: string, message: string}>} [data.fieldErrors] - gli errori dei singoli campi
+   * @param {Array} [data.problems] - l'elenco dei problemi, per esempio di un mazzo non valido
+   */
   constructor({ status, code, message, fieldErrors, problems }) {
     super(message);
     this.status = status;
@@ -28,8 +39,15 @@ const NETWORK_ERROR = {
   message: 'Il server non risponde. Riprova tra poco.',
 };
 
-// Il corpo è JSON, oppure un FormData per i file (caricamento delle immagini del backoffice):
-// con FormData il Content-Type lo mette il browser, con il separatore delle parti
+/**
+ * Manda una richiesta al backend con il token di accesso, se c'è. Il corpo è JSON, oppure un
+ * FormData per i file: in quel caso il Content-Type lo mette il browser, con il separatore delle
+ * parti.
+ * @param {string} path - il percorso dopo /api/v1
+ * @param {string} method - il metodo HTTP
+ * @param {object|FormData} [body] - il corpo della richiesta
+ * @returns {Promise<Response>} la risposta del backend
+ */
 function send(path, method, body) {
   const headers = {};
   const isForm = body instanceof FormData;
@@ -43,9 +61,12 @@ function send(path, method, body) {
   });
 }
 
-// Chiede un token di accesso nuovo con il cookie. Restituisce true se l'utente è collegato.
-// Mai due rinnovi insieme: il backend cambia il cookie a ogni rinnovo, e se riceve due volte
-// lo stesso cookie scollega l'utente da tutti i dispositivi.
+/**
+ * Chiede un token di accesso nuovo con il cookie. Restituisce true se l'utente è collegato.
+ * Mai due rinnovi insieme: il backend cambia il cookie a ogni rinnovo, e se riceve due volte
+ * lo stesso cookie scollega l'utente da tutti i dispositivi.
+ * @returns {Promise<boolean>} true se l'utente è collegato
+ */
 export function refresh() {
   if (!refreshing) {
     refreshing = fetch(API_BASE + '/auth/refresh', { method: 'POST', credentials: 'same-origin' })
@@ -61,13 +82,22 @@ export function refresh() {
   return refreshing;
 }
 
-// Chiamata alle API. Esempi:
-//   await api('/packs')
-//   await api(`/packs/${packId}/open`, { method: 'POST' })
-//   await api('/me', { method: 'PUT', body: { email } })
-//   await api('/admin/images', { method: 'POST', body: formData })   (FormData con il file)
-// Restituisce i dati della risposta, oppure null se la risposta è vuota (202, 204).
-// Se qualcosa va storto lancia un ApiError.
+/**
+ * Chiamata alle API. Esempi:
+ *   await api('/packs')
+ *   await api(`/packs/${packId}/open`, { method: 'POST' })
+ *   await api('/me', { method: 'PUT', body: { email } })
+ *   await api('/admin/images', { method: 'POST', body: formData })   (FormData con il file)
+ * Restituisce i dati della risposta, oppure null se la risposta è vuota (202, 204).
+ * Se qualcosa va storto lancia un ApiError.
+ * @param {string} path - il percorso dopo /api/v1
+ * @param {object} [options] - le opzioni della chiamata
+ * @param {string} [options.method='GET'] - il metodo HTTP
+ * @param {object|FormData} [options.body] - il corpo della richiesta
+ * @param {number} [options.expectedStatus] - il codice HTTP atteso: con un altro si lancia un errore
+ * @returns {Promise<object|Array|null>} i dati della risposta, oppure null se è vuota
+ * @throws {ApiError} se il backend risponde con un errore o non risponde
+ */
 export async function api(path, { method = 'GET', body, expectedStatus } = {}) {
   const isAuthCall = path.startsWith('/auth/');
   let response;
@@ -107,19 +137,31 @@ export async function api(path, { method = 'GET', body, expectedStatus } = {}) {
   return data;
 }
 
-// true se c'è un token di accesso: all'avvio main.jsx lo chiede con refresh()
+/**
+ * Dice se c'è un token di accesso: all'avvio main.jsx lo chiede con refresh().
+ * @returns {boolean} true se l'utente è collegato
+ */
 export function isLoggedIn() {
   return accessToken !== null;
 }
 
-// Accesso con username o email. Restituisce l'utente: { id, username, role, credits }
+/**
+ * Esegue l'accesso con username o email.
+ * @param {string} loginName - lo username o l'email
+ * @param {string} password - la password
+ * @returns {Promise<object>} l'utente: id, username, role e credits
+ * @throws {ApiError} se le credenziali non sono giuste
+ */
 export async function login(loginName, password) {
   const data = await api('/auth/login', { method: 'POST', body: { login: loginName, password } });
   accessToken = data.accessToken;
   return data.user;
 }
 
-// Uscita: il backend cancella il cookie, qui si dimentica il token
+/**
+ * Uscita: il backend cancella il cookie, qui si dimentica il token.
+ * @returns {Promise<void>}
+ */
 export async function logout() {
   try {
     await api('/auth/logout', { method: 'POST' });
@@ -128,7 +170,11 @@ export async function logout() {
   }
 }
 
-// Trasforma fieldErrors in un oggetto { nomeCampo: messaggio }, comodo nei form
+/**
+ * Trasforma fieldErrors in un oggetto { nomeCampo: messaggio }, comodo nei form.
+ * @param {ApiError|null} error - l'errore delle API
+ * @returns {Object<string, string>} un messaggio per ogni campo sbagliato
+ */
 export function errorsByField(error) {
   return Object.fromEntries((error?.fieldErrors ?? []).map((item) => [item.field, item.message]));
 }

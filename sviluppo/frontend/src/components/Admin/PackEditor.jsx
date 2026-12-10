@@ -7,20 +7,42 @@ import { factionNames, packTypeNames } from './adminFormat';
 // I pesi di uno slot sono percentuali: la loro somma deve fare 100
 const SLOT_TOTAL = 100;
 
-// Data UTC del backend → valore di <input type="datetime-local"> nell'ora del browser, e ritorno
+/**
+ * Trasforma la data UTC del backend nel valore di un campo datetime-local, nell'ora del browser.
+ * @param {string|null} iso - la data del backend
+ * @returns {string} il valore del campo, vuoto se manca la data
+ */
 const toLocalInput = (iso) => {
   if (!iso) return '';
   const date = new Date(iso);
   return new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
 };
+/**
+ * Trasforma il valore di un campo datetime-local nella data UTC per il backend.
+ * @param {string} local - il valore del campo
+ * @returns {string|null} la data, oppure null se il campo è vuoto
+ */
 const toIso = (local) => (local ? new Date(local).toISOString() : null);
 
-// Il nome del pacchetto come codice delle immagini: "Dream Pack" → "dream-pack"
+/**
+ * Il nome del pacchetto come codice delle immagini: "Dream Pack" → "dream-pack".
+ * @param {string} text - il nome del pacchetto
+ * @returns {string} il codice
+ */
 const slug = (text) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
   .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
 
+/**
+ * Crea uno slot nuovo, con una carta Comune.
+ * @returns {object} lo slot
+ */
 const newSlot = () => ({ cardCount: 1, rarities: [{ rarityCode: 'COMMON', weight: 100 }] });
 
+/**
+ * Prepara i valori del form da un pacchetto; per uno nuovo mette quelli di base.
+ * @param {object|null} pack - il pacchetto da modificare
+ * @returns {object} i valori del form
+ */
 function initialValues(pack) {
   return {
     name: pack?.name ?? '',
@@ -39,8 +61,12 @@ function initialValues(pack) {
   };
 }
 
-// Il corpo di POST e PUT /admin/packs: gli slot sostituiscono quelli di prima; le copertine con id si
-// modificano, quelle senza id si aggiungono, quelle tolte dalla lista si spengono
+/**
+ * Il corpo di POST e PUT /admin/packs: gli slot sostituiscono quelli di prima; le copertine con id si
+ * modificano, quelle senza id si aggiungono, quelle tolte dalla lista si spengono.
+ * @param {object} values - i valori del form
+ * @returns {object} il corpo della richiesta
+ */
 function requestBody(values) {
   return {
     name: values.name.trim(),
@@ -68,8 +94,16 @@ function requestBody(values) {
   };
 }
 
-// Scheda di un pacchetto del backoffice: nuovo pacchetto o modifica (POST/PUT /admin/packs).
-// pack: il pacchetto da modificare, oppure null; options: { rarities, cardSets }
+/**
+ * Scheda di un pacchetto del backoffice: nuovo pacchetto o modifica (POST/PUT /admin/packs).
+ * pack: il pacchetto da modificare, oppure null; options: { rarities, cardSets }.
+ * @param {object} props - le proprietà del componente
+ * @param {object|null} props.pack - il pacchetto da modificare
+ * @param {object} props.options - le scelte del form
+ * @param {function(object, string): void} props.onSaved - riceve il pacchetto salvato e il messaggio
+ * @param {Function} props.onClose - chiude la scheda
+ * @returns {JSX.Element}
+ */
 export default function PackEditor({ pack, options, onSaved, onClose }) {
   const isNew = !pack;
   const [values, setValues] = useState(() => initialValues(pack));
@@ -258,7 +292,17 @@ export default function PackEditor({ pack, options, onSaved, onClose }) {
   );
 }
 
-// Uno slot: quante carte dà e con quali rarità, con il totale delle probabilità in diretta
+/**
+ * Uno slot: quante carte dà e con quali rarità, con il totale delle probabilità in diretta.
+ * @param {object} props - le proprietà del componente
+ * @param {object} props.slot - lo slot
+ * @param {number} props.index - la posizione dello slot
+ * @param {object[]} props.rarities - le rarità
+ * @param {boolean} props.canRemove - true se si può togliere
+ * @param {Function} props.onChange - riceve la funzione che aggiorna lo slot
+ * @param {Function} props.onRemove - toglie lo slot
+ * @returns {JSX.Element}
+ */
 function SlotEditor({ slot, index, rarities, canRemove, onChange, onRemove }) {
   const total = slot.rarities.reduce((sum, rarity) => sum + (Number(rarity.weight) || 0), 0);
   const unused = rarities.find((rarity) => !slot.rarities.some((item) => item.rarityCode === rarity.code));

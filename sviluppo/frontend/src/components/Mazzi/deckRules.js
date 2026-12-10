@@ -4,13 +4,23 @@
 // Nome al plurale di ogni rarità, per i contatori e i problemi
 export const rarityPlural = { COMMON: 'Comuni', RARE: 'Rare', EPIC: 'Epiche', LEGENDARY: 'Leggendarie' };
 
-// Normale e full art della stessa carta contano insieme per le copie massime
+/**
+ * Normale e full art della stessa carta contano insieme per le copie massime.
+ * @param {object} card - la carta
+ * @returns {string} l'id della carta normale
+ */
 export function copyGroupId(card) {
   return card.baseCardId ?? card.id;
 }
 
-// Problemi del mazzo, con le stesse frasi del backend. deckEntries: [{ card, quantity }],
-// owned: { cardId: copie possedute }
+/**
+ * Problemi del mazzo, con le stesse frasi del backend. deckEntries: [{ card, quantity }],
+ * owned: { cardId: copie possedute }.
+ * @param {Array<{card: object, quantity: number}>} deckEntries - le carte del mazzo
+ * @param {object} rules - le regole di GET /rules
+ * @param {Object<string, number>} owned - le copie possedute per id della carta
+ * @returns {string[]} i problemi trovati, vuoto se il mazzo è valido
+ */
 export function deckProblems(deckEntries, rules, owned) {
   const problems = [];
   const total = deckEntries.reduce((sum, entry) => sum + entry.quantity, 0);
@@ -58,7 +68,14 @@ export function deckProblems(deckEntries, rules, owned) {
   return problems;
 }
 
-// Si può aggiungere un'altra copia di questa carta senza superare un limite?
+/**
+ * Si può aggiungere un'altra copia di questa carta senza superare un limite?
+ * @param {object} card - la carta da aggiungere
+ * @param {Array<{card: object, quantity: number}>} deckEntries - le carte del mazzo
+ * @param {object} rules - le regole di GET /rules
+ * @param {Object<string, number>} owned - le copie possedute per id della carta
+ * @returns {boolean} true se si può aggiungere
+ */
 export function canAddCopy(card, deckEntries, rules, owned) {
   const total = deckEntries.reduce((sum, entry) => sum + entry.quantity, 0);
   if (total >= rules.deckSize) return false;

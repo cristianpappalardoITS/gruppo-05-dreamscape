@@ -19,6 +19,11 @@ const FADE_SECONDS = 1.2;
 let current = null;
 let listening = false;
 
+/**
+ * Legge il punto in cui si era fermato un brano.
+ * @param {string} name - il nome del brano
+ * @returns {number} i secondi dall'inizio, 0 se non c'è niente di salvato
+ */
 function savedPosition(name) {
   try {
     return Number(window.sessionStorage.getItem(POSITION_KEY + name)) || 0;
@@ -27,6 +32,10 @@ function savedPosition(name) {
   }
 }
 
+/**
+ * Salva il punto del brano in corso.
+ * @returns {void}
+ */
 function savePosition() {
   if (!current) return;
   try {
@@ -36,7 +45,12 @@ function savePosition() {
   }
 }
 
-// Volume del brano: con la Web Audio API (su iPhone il volume dell'elemento audio non si cambia)
+/**
+ * Volume del brano: con la Web Audio API (su iPhone il volume dell'elemento audio non si cambia)
+ * @param {number} value - il volume da raggiungere
+ * @param {number} seconds - in quanti secondi
+ * @returns {void}
+ */
 function setVolume(value, seconds) {
   if (!current) return;
   if (!current.gain) {
@@ -50,6 +64,11 @@ function setVolume(value, seconds) {
   gain.gain.linearRampToValueAtTime(value, now + seconds);
 }
 
+/**
+ * Prepara un brano, muto e dal punto salvato.
+ * @param {string} name - il nome del brano
+ * @returns {object} il brano: name, element, gain, volume e pausing
+ */
 function load(name) {
   const track = TRACKS[name];
   const element = new Audio(track.src);
@@ -75,7 +94,10 @@ function load(name) {
   return { name, element, gain, volume: track.volume, pausing: false };
 }
 
-// Prova a far suonare la musica: se il browser aspetta un clic, riprova al primo gesto
+/**
+ * Prova a far suonare la musica: se il browser aspetta un clic, riprova al primo gesto.
+ * @returns {void}
+ */
 function tryPlay() {
   if (!current || isMuted() || document.hidden) return;
   const ctx = getAudioContext();
@@ -96,6 +118,10 @@ function tryPlay() {
     .catch(() => {});
 }
 
+/**
+ * Sfuma la musica e la mette in pausa, salvando il punto.
+ * @returns {void}
+ */
 function pause() {
   if (!current || current.element.paused) return;
   savePosition();
@@ -110,6 +136,10 @@ function pause() {
   }, 350);
 }
 
+/**
+ * Collega, una volta sola, gli eventi che accendono e spengono la musica.
+ * @returns {void}
+ */
 function listen() {
   if (listening) return;
   listening = true;
@@ -120,7 +150,11 @@ function listen() {
   window.addEventListener('pagehide', savePosition);
 }
 
-// Fa partire (o continua) il brano "menu" o "battaglia"
+/**
+ * Fa partire (o continua) il brano "menu" o "battaglia".
+ * @param {'menu'|'battaglia'} name - il nome del brano
+ * @returns {void}
+ */
 export function startMusic(name) {
   if (!TRACKS[name] || current?.name === name) return;
   listen();
@@ -132,7 +166,11 @@ export function startMusic(name) {
   tryPlay();
 }
 
-// Abbassa la musica per qualche secondo (sotto i temi di fine partita), poi la riporta su
+/**
+ * Abbassa la musica per qualche secondo (sotto i temi di fine partita), poi la riporta su.
+ * @param {number} seconds - per quanti secondi resta bassa
+ * @returns {void}
+ */
 export function duckMusic(seconds) {
   if (!current || current.element.paused || current.pausing) return;
   const ducked = current;

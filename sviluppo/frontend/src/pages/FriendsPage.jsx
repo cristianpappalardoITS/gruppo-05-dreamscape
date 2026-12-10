@@ -8,7 +8,10 @@ import '../components/Mazzi/Mazzi.css';
 import '../components/Dashboard/Dashboard.css';
 import '../components/Scambi/Scambi.css';
 
-// Amici (pagina nuova della guida): cerca un Dreamweaver, richieste ricevute e inviate, lista amici
+/**
+ * Amici (pagina nuova della guida): cerca un Dreamweaver, richieste ricevute e inviate, lista amici.
+ * @returns {JSX.Element}
+ */
 export default function FriendsPage() {
   const [friends, setFriends] = useState(null);
   const [received, setReceived] = useState([]);

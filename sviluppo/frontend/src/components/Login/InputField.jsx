@@ -1,4 +1,12 @@
 
+/**
+ * Campo di testo con etichetta, icona ed errore.
+ * @param {object} props - le proprietà del componente
+ * @param {string} props.label - l'etichetta
+ * @param {string} [props.icon='mail'] - il nome dell'icona
+ * @param {string} [props.error] - l'errore del campo
+ * @returns {JSX.Element}
+ */
 const InputField = ({ label, icon = 'mail', error, ...props }) => {
   const fieldId = props.id || props.name;
   return (

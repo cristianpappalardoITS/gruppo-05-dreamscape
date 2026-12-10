@@ -1,4 +1,9 @@
-/** The Dreamscape portal mark, shared by the authentication pages and home. */
+/**
+ * Simbolo di Dreamscape.
+ * @param {object} props - le proprietà del componente
+ * @param {string} [props.className=''] - altre classi CSS
+ * @returns {JSX.Element}
+ */
 export default function PortalMark({ className = '' }) {
   return (
     <svg className={className} viewBox="0 0 180 210" role="img" aria-label="Simbolo di Dreamscape">

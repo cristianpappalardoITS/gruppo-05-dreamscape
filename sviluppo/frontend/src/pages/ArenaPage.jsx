@@ -20,9 +20,18 @@ const searchMessages = {
 
 const typeNames = { RANKED: 'Classificata', CASUAL: 'Rapida', CHALLENGE: 'Sfida' };
 
+/**
+ * Scrive giorno e mese nel formato italiano.
+ * @param {string} iso - la data del backend
+ * @returns {string} il testo
+ */
 const formatDate = (iso) => new Date(iso).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' });
 
-// Fazione più presente nel mazzo: dà il colore alla scheda del mazzo
+/**
+ * Fazione più presente nel mazzo: dà il colore alla scheda del mazzo.
+ * @param {object} deck - il mazzo
+ * @returns {string} il codice della fazione in minuscolo
+ */
 function deckFaction(deck) {
   const counts = {};
   deck.cards.forEach(({ card, quantity }) => {
@@ -31,7 +40,14 @@ function deckFaction(deck) {
   return Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0]?.toLowerCase() ?? 'dreams';
 }
 
-// Anello del punteggio: si riempie verso la lega successiva
+/**
+ * Anello del punteggio: si riempie verso la lega successiva.
+ * @param {object} props - le proprietà del componente
+ * @param {number} props.rating - il punteggio
+ * @param {number} props.progress - quanto è pieno l'anello
+ * @param {string} props.leagueName - il nome della lega
+ * @returns {JSX.Element}
+ */
 function RankRing({ rating, progress, leagueName }) {
   const radius = 54;
   const length = 2 * Math.PI * radius;
@@ -63,7 +79,14 @@ function RankRing({ rating, progress, leagueName }) {
   );
 }
 
-// Scala delle leghe (GET /leagues): quelle superate piene, la propria illuminata
+/**
+ * Scala delle leghe (GET /leagues): quelle superate piene, la propria illuminata.
+ * @param {object} props - le proprietà del componente
+ * @param {object[]} props.leagues - le leghe
+ * @param {number} props.rating - il punteggio
+ * @param {string} props.currentCode - il codice della lega del giocatore
+ * @returns {JSX.Element}
+ */
 function LeagueLadder({ leagues, rating, currentCode }) {
   const currentIndex = leagues.findIndex((league) => league.code === currentCode);
   return (
@@ -87,7 +110,12 @@ function LeagueLadder({ leagues, rating, currentCode }) {
   );
 }
 
-// Portale della ricerca: anelli che girano intorno al simbolo di Dreamscape
+/**
+ * Portale della ricerca: anelli che girano intorno al simbolo di Dreamscape.
+ * @param {object} props - le proprietà del componente
+ * @param {{mode: string, opponent: string|null}} props.search - la ricerca in corso
+ * @returns {JSX.Element}
+ */
 function SearchPortal({ search }) {
   const [step, setStep] = useState(0);
 
@@ -114,9 +142,12 @@ function SearchPortal({ search }) {
   );
 }
 
-// Arena: da qui si gioca. Classificata e rapida (POST /matches/ranked e /casual, il server gioca subito
-// e la partita si apre su /partite/{id}), sfide tra amici (/sfide), il mazzo per giocare e il mazzo
-// classificato (PUT /me/ranked-deck), punteggio e leghe (GET /me/summary, GET /leagues), ultime partite.
+/**
+ * Arena: da qui si gioca. Classificata e rapida (POST /matches/ranked e /casual, il server gioca subito
+ * e la partita si apre su /partite/{id}), sfide tra amici (/sfide), il mazzo per giocare e il mazzo
+ * classificato (PUT /me/ranked-deck), punteggio e leghe (GET /me/summary, GET /leagues), ultime partite.
+ * @returns {JSX.Element}
+ */
 export default function ArenaPage() {
   const [summary, setSummary] = useState(null);
   const [leagues, setLeagues] = useState([]);

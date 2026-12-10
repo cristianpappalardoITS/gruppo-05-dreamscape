@@ -4,17 +4,30 @@ import AdminLayout from '../components/Admin/AdminLayout';
 import PackEditor from '../components/Admin/PackEditor';
 import { factionNames, formatNumber, packTypeNames } from '../components/Admin/adminFormat';
 
-// Un pacchetto è in vendita adesso se è attivo e dentro il suo periodo (stesse regole del negozio)
+/**
+ * Un pacchetto è in vendita adesso se è attivo e dentro il suo periodo (stesse regole del negozio)
+ * @param {object} pack - il pacchetto
+ * @param {number} [now] - il momento da controllare, in millisecondi
+ * @returns {boolean} true se è in vendita
+ */
 function isOnSale(pack, now = Date.now()) {
   if (!pack.isActive) return false;
   if (pack.availableFrom && new Date(pack.availableFrom).getTime() > now) return false;
   return !(pack.availableUntil && new Date(pack.availableUntil).getTime() <= now);
 }
 
+/**
+ * Conta le carte di un pacchetto.
+ * @param {object} pack - il pacchetto
+ * @returns {number} quante carte contiene
+ */
 const cardCount = (pack) => pack.slots.reduce((sum, slot) => sum + slot.cardCount, 0);
 
-// Pacchetti del backoffice (GET /admin/packs): tutti, anche spenti, set iniziali e benvenuto.
-// I pacchetti non si cancellano: si spengono. A destra la scheda per crearli e modificarli (PackEditor).
+/**
+ * Pacchetti del backoffice (GET /admin/packs): tutti, anche spenti, set iniziali e benvenuto.
+ * I pacchetti non si cancellano: si spengono. A destra la scheda per crearli e modificarli (PackEditor).
+ * @returns {JSX.Element}
+ */
 export default function AdminPacksPage() {
   const [packs, setPacks] = useState(null);
   const [options, setOptions] = useState(null);

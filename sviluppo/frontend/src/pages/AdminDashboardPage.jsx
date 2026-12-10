@@ -3,8 +3,11 @@ import { api } from '../api.js';
 import AdminLayout from '../components/Admin/AdminLayout';
 import { creditTypeNames, formatNumber } from '../components/Admin/adminFormat';
 
-// Dashboard admin (GET /admin/stats): giocatori, carte, pacchetti, partite e Dream Credits.
-// Contano solo i giocatori; oggi e ultimi 7 giorni sono in ora italiana (li calcola il backend).
+/**
+ * Dashboard admin (GET /admin/stats): giocatori, carte, pacchetti, partite e Dream Credits.
+ * Contano solo i giocatori; oggi e ultimi 7 giorni sono in ora italiana (li calcola il backend).
+ * @returns {JSX.Element}
+ */
 export default function AdminDashboardPage() {
   const [stats, setStats] = useState(null);
   const [error, setError] = useState(null);
@@ -29,6 +32,12 @@ export default function AdminDashboardPage() {
   );
 }
 
+/**
+ * Riquadri con i numeri del gioco.
+ * @param {object} props - le proprietà del componente
+ * @param {object} props.stats - i dati di GET /admin/stats
+ * @returns {JSX.Element}
+ */
 function Stats({ stats }) {
   const { players, cards, packs, matches, credits } = stats;
   const updatedAt = new Date(stats.generatedAt).toLocaleString('it-IT', { dateStyle: 'short', timeStyle: 'short' });

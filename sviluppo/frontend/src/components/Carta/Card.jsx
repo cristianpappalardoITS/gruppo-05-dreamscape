@@ -2,9 +2,17 @@ import { useLayoutEffect, useRef } from 'react';
 import { cardZones, frameUrl, zoneStyle } from './cardZones';
 import './Card.css';
 
-// Rimpicciolisce il testo di un elemento finché non sta nella sua zona: scrive il fattore
-// nella variabile CSS --fit, che moltiplica la dimensione del testo (in cqw, quindi vale per
-// qualsiasi grandezza della carta). Il nome si controlla in larghezza, il testo in altezza.
+/**
+ * Rimpicciolisce il testo di un elemento finché non sta nella sua zona: scrive il fattore
+ * nella variabile CSS --fit, che moltiplica la dimensione del testo (in cqw, quindi vale per
+ * qualsiasi grandezza della carta). Il nome si controlla in larghezza, il testo in altezza.
+ * @param {React.RefObject<HTMLElement>} ref - l'elemento con il testo
+ * @param {string} text - il testo: quando cambia si ricalcola
+ * @param {object} options - le opzioni
+ * @param {number} options.minFit - il fattore minimo
+ * @param {string} options.direction - il lato da controllare
+ * @returns {void}
+ */
 function useFitText(ref, text, { minFit, direction }) {
   useLayoutEffect(() => {
     const element = ref.current;
@@ -38,10 +46,16 @@ function useFitText(ref, text, { minFit, direction }) {
   }, [ref, text, minFit, direction]);
 }
 
-// La carta montata dal frontend con i dati del backend (guida per il frontend, capitolo 12):
-// illustrazione ritagliata, cornice della fazione e della rarità sopra, testi nelle loro zone.
-// size "thumb" usa la miniatura dell'illustrazione, "large" l'immagine grande.
-// Effetto e descrizione (flavour text) ci sono sempre: se non entrano, il testo si rimpicciolisce.
+/**
+ * La carta montata dal frontend con i dati del backend (guida per il frontend, capitolo 12):
+ * illustrazione ritagliata, cornice della fazione e della rarità sopra, testi nelle loro zone.
+ * size "thumb" usa la miniatura dell'illustrazione, "large" l'immagine grande.
+ * Effetto e descrizione (flavour text) ci sono sempre: se non entrano, il testo si rimpicciolisce.
+ * @param {object} props - le proprietà del componente
+ * @param {object} props.card - la carta
+ * @param {'thumb'|'large'} [props.size='thumb'] - la grandezza dell'illustrazione
+ * @returns {JSX.Element}
+ */
 export default function Card({ card, size = 'thumb' }) {
   const nameRef = useRef(null);
   const textRef = useRef(null);

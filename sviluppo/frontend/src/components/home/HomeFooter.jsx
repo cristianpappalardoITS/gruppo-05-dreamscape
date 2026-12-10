@@ -1,6 +1,9 @@
 import "../../styles/home.css";
 
-// Piè di pagina comune: ora c'è nella home in React; le altre pagine lo prendono con PageLayout
+/**
+ * Piè di pagina comune: ora c'è nella home in React; le altre pagine lo prendono con PageLayout.
+ * @returns {JSX.Element}
+ */
 export default function SiteFooter() {
   return (
     <footer className="home-footer">

@@ -25,6 +25,12 @@
 
 html {
   scroll-behavior: smooth;
+  /* Barra di scorrimento nascosta: la pagina scorre lo stesso */
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
 }
 
 body {

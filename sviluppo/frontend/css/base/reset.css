@@ -10,6 +10,12 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  /* Barra di scorrimento nascosta: la pagina scorre lo stesso */
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
 }
 
 body {

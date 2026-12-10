@@ -224,7 +224,7 @@ La moneta del gioco sono i **Dream Credits (DC)**. In questa prima fase si guada
 
 L'idea è premiare la **costanza**: chi gioca un po' ogni giorno guadagna più di chi gioca dieci ore la domenica. I limiti servono a evitare i trucchi. Le vittorie contro un amico, per esempio, non danno crediti, altrimenti due amici potrebbero sfidarsi all'infinito facendosi vincere a turno.
 
-Per calcolare la redditività abbiamo fissato una conversione di riferimento: **1.000 DC = 1 €**. Serve solo alle proiezioni e non compare mai nel gioco.
+Dal mese 13 i crediti si potranno anche comprare, con un cambio di **100 DC = 1 €**. Per ora serve solo al piano economico (capitolo 8) e nel gioco non compare.
 
 ## I primi minuti
 
@@ -567,33 +567,43 @@ Gli obiettivi sono quelli del brief: **5.000 utenti registrati nei primi 3 mesi*
 Dreamscape è **gratuito e non pay-to-win**: tutte le carte si ottengono giocando.
 
 - **Mesi 1-12:** tutto gratuito. È il tempo per far crescere la community e capire come si gioca davvero.
-- **Dal mese 13 (fase 2):** i pacchetti si potranno comprare anche con denaro vero. Chi non vuole spendere continua a ottenere le stesse carte con i Dream Credits.
+- **Dal mese 13 (fase 2):** i Dream Credits si potranno comprare anche con denaro vero, per spenderli nei pacchetti. Chi non vuole spendere continua a ottenere le stesse carte giocando.
+
+Ogni carta costa **1 €**: 3 € il Nap Pack, 5 € il Dream Pack, 6 € i tre pacchetti di fazione, 10 € il REM Pack.
 
 I limiti del mazzo valgono per tutti, anche per chi spende: si può avere ogni Leggendaria del gioco, ma in partita se ne portano due.
 
 ## Quanto costa
 
-| Voce | Importo stimato |
+| Voce, dall'inizio al mese 48 | Importo stimato |
 |---|---|
 | Sviluppo del portale, prima del lancio | 110.000 € |
-| Costi complessivi dei primi 4 anni | 585.000 € |
-| Fabbisogno massimo: i soldi da avere nel momento peggiore | 271.000 € |
+| Sviluppo degli acquisti con denaro vero, al mese 13 | 20.000 € |
+| Marketing | 201.000 € |
+| Gestione del portale | 180.000 € |
+| Commissioni sui pagamenti | 31.000 € |
+| **Totale dei primi 4 anni** | **542.000 €** |
+
+Il momento peggiore è il mese 19, quando il progetto è sotto di **242.000 €**: sono i soldi da avere per arrivare al pareggio, e non si aggiungono al totale.
 
 ## Quando si va in pari
 
-Abbiamo preparato tre scenari. Il grafico mostra il **saldo cumulato**: tutti i ricavi meno tutti i costi, dall'inizio fino a quel mese.
+L'investitore chiede il pareggio al **mese 48**, e il piano ci arriva: a quella data i ricavi superano i costi di circa **4.000 €**. Il grafico mostra il **saldo cumulato**: tutti i ricavi meno tutti i costi, dall'inizio fino a quel mese.
 
-![Saldo cumulato nei tre scenari, in migliaia di euro: valori arrotondati del piano economico](relazione-immagini/g-saldo.png)
+![Saldo cumulato del progetto, in migliaia di euro](relazione-immagini/g-saldo.png)
 
-| Scenario | Mese 12 | Mese 24 | Mese 48 | Pareggio |
+| Dall'inizio | Mese 12 | Mese 24 | Mese 36 | Mese 48 |
 |---|---|---|---|---|
-| Ottimista | circa -240.000 € | circa -200.000 € | circa +230.000 € | **mese 38** |
-| Caso base | circa -240.000 € | circa -270.000 € | circa -120.000 € | **mese 58** |
-| Prudente | circa -240.000 € | circa -330.000 € | circa -380.000 € | oltre il periodo stimato |
+| Utenti registrati | 23.000 | 50.000 | 68.000 | 86.000 |
+| Ricavi, senza IVA | 0 € | 116.000 € | 302.000 € | 546.000 € |
+| Costi | 209.000 € | 350.000 € | 444.000 € | 542.000 € |
+| **Saldo cumulato** | **-209.000 €** | **-234.000 €** | **-142.000 €** | **+4.000 €** |
 
-L'investitore chiede il pareggio al **mese 48**. Nello scenario ottimista ci arriviamo dieci mesi prima, nel caso base dieci mesi dopo. Preferiamo dirlo chiaramente: sono stime su un gioco che non è ancora uscito, e non abbiamo voluto aggiustare i numeri per farli tornare.
+Dal mese 49 il guadagno previsto è di circa 14.600 € al mese, prima delle tasse.
 
-Sappiamo però da cosa dipende. Per andare in pari entro il mese 48 bastano **99 centesimi al mese per ogni giocatore attivo**. Il primo anno, gratuito, serve anche a questo: misurare quante persone restano e quanto giocano, e arrivare al mese 13 con prezzi basati su dati veri.
+I ricavi partono da tre ipotesi: ogni mese gioca il **35%** degli iscritti; di questi, l'**8%** compra dei crediti; chi compra spende in media **11,50 €** al mese, cioè undici o dodici carte.
+
+Il margine è piccolo, e preferiamo dirlo chiaramente: sono stime su un gioco che non è ancora uscito. Per arrivare al mese 48 chi compra deve spendere almeno **11,41 €** al mese; se ne spendesse 10, a quella data mancherebbero circa 65.000 €. Il primo anno, gratuito, serve anche a questo: misurare quante persone restano e quanto giocano, e arrivare al mese 13 con prezzi basati su dati veri.
 
 # 9. Le richieste del brief
 
@@ -604,7 +614,7 @@ Sappiamo però da cosa dipende. Per andare in pari entro il mese 48 bastano **99
 | Nome, logo e identità visiva | Dreamscape, logo, colori e caratteri | 6 |
 | Registrazione e accesso | Account, accesso, recupero della password | 5, 7 |
 | Crediti virtuali | Dream Credits, guadagnati giocando | 4 |
-| Conversione crediti/denaro e redditività | 1.000 DC = 1 €; stime a 12, 24 e 48 mesi | 4, 8 |
+| Conversione crediti/denaro e redditività | 100 DC = 1 €; stime a 12, 24 e 48 mesi | 4, 8 |
 | Pacchetti casuali con TIER | 6 pacchetti, 4 rarità, carte garantite per rarità | 4 |
 | Collezione | Tutte le carte, possedute e mancanti, con filtri | 5 |
 | Più mazzi, con vincoli verificati | 20 carte, copie massime, limiti per rarità; controlla il server | 3, 5 |
@@ -626,7 +636,7 @@ Sappiamo però da cosa dipende. Per andare in pari entro il mese 48 bastano **99
 | Buyer persona e concorrenti | Giulia; confronto con tre giochi | 8 |
 | Strategia di lancio e community | Tre mesi, cinque format, Discord | 8 |
 | 5.000 utenti in 3 mesi, 50.000 in 24 | Obiettivi del piano di marketing | 8 |
-| Pareggio al mese 48 | Mese 38 nello scenario ottimista, 58 nel caso base; con 0,99 € al mese per giocatore attivo si arriva entro il 48 | 8 |
+| Pareggio al mese 48 | Previsto al mese 48, con un margine di circa 4.000 € | 8 |
 | Lighthouse e screenshot | Resoconti e schermate di tutte le pagine nella consegna | 5, 6 |
 
 # 10. Conclusioni e fase 2

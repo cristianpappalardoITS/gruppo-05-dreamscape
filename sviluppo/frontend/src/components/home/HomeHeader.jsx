@@ -5,13 +5,23 @@ import AccountAvatar from "../AccountAvatar/AccountAvatar.jsx";
 import Button from "../Button/Button.jsx";
 import { startMusic } from "../Comuni/music.js";
 import { setMuted, unlock } from "../Comuni/soundEngine.js";
+import accountIcon from "../../../assets/images/icons/account.svg";
 import SoundIcon from "../Comuni/SoundIcon.jsx";
 import useMuted from "../Comuni/useMuted.js";
 import "../../styles/home.css";
 import "./Header-Footer.css";
 
-// Navbar usata solo per utenti autenticati (PLAYER e ADMIN):
-// il visitatore viene gestito direttamente tramite HTML.
+// Le voci del visitatore sono le stesse delle pagine pubbliche in HTML (index.html, faq.html...):
+// qui servono alle pagine React aperte a tutti, cioè Contatti, Privacy, Termini, Cookie e la 404.
+
+const visitorLinks = [
+  { label: "Home", href: "/" },
+  { label: "Gioco", href: "/il-gioco" },
+  { label: "Regolamento", href: "/regolamento" },
+  { label: "Glossario", href: "/glossario" },
+  { label: "Chi siamo", href: "/chi-siamo" },
+  { label: "FAQ", href: "/faq" },
+];
 
 const playerLinks = [
   { label: "Dashboard", href: "/dashboard", paths: ["/dashboard"] },
@@ -45,8 +55,16 @@ const adminLinks = [
 ];
 
 const linksByRole = {
+  VISITOR: visitorLinks,
   PLAYER: playerLinks,
   ADMIN: adminLinks,
+};
+
+// Dove porta il logo, per ogni ruolo
+const brandByRole = {
+  VISITOR: { href: "/", label: "Dreamscape, torna alla home" },
+  PLAYER: { href: "/dashboard", label: "Dreamscape, vai alla dashboard" },
+  ADMIN: { href: "/admin", label: "Dreamscape, torna alla Dashboard admin" },
 };
 
 /**
@@ -114,8 +132,6 @@ export default function SiteHeader({ compact = false }) {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  if (role !== "PLAYER" && role !== "ADMIN") return null;
-
   const signOut = async () => {
     try {
       await logout();
@@ -124,11 +140,7 @@ export default function SiteHeader({ compact = false }) {
     }
   };
 
-  const brandHref = role === "ADMIN" ? "/admin" : "/dashboard";
-  const brandLabel =
-    role === "ADMIN"
-      ? "Dreamscape, torna alla Dashboard admin"
-      : "Dreamscape, vai alla dashboard";
+  const brand = brandByRole[role];
   const links = linksByRole[role];
   const profileActive = role === "PLAYER" && isActive(["/profilo", "/storico"]);
 
@@ -147,8 +159,8 @@ export default function SiteHeader({ compact = false }) {
     <header className={headerClass}>
       <a
         className="home-header__brand"
-        href={brandHref}
-        aria-label={brandLabel}
+        href={brand.href}
+        aria-label={brand.label}
         onClick={() => setMenuOpen(false)}
       >
         <span className="home-header__logo" aria-hidden="true" />
@@ -198,6 +210,14 @@ export default function SiteHeader({ compact = false }) {
           );
         })}
       </nav>
+
+      {role === "VISITOR" && (
+        <div className="home-header__icons">
+          <a className="site-header__login" href="/login" aria-label="Accedi">
+            <img src={accountIcon} alt="" width="40" height="40" />
+          </a>
+        </div>
+      )}
 
       {role === "PLAYER" && (
         <div className="home-header__icons">

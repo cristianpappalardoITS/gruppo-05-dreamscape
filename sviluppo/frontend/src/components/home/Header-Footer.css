@@ -35,6 +35,13 @@
   white-space: nowrap;
 }
 
+/* Accesso del visitatore: la stessa icona delle pagine pubbliche */
+.site-header__login img {
+  display: block;
+  width: 36px;
+  height: 36px;
+}
+
 /* Pulsante della musica e dei suoni, accanto ai crediti */
 .site-header__sound {
   display: inline-flex;
@@ -245,6 +252,11 @@
 
   .site-header__burger {
     display: none;
+  }
+
+  .site-header__login img {
+    width: 40px;
+    height: 40px;
   }
 
   .home-header .home-header__navigation,

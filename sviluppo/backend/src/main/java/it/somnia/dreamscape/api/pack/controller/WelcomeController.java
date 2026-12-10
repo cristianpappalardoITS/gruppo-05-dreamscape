@@ -21,7 +21,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 // Pagina Benvenuto: scelta della fazione, set iniziale e pacchetti di benvenuto. Sta in pack/ perché
-// i regali sono pacchetti aperti (guida SWD, struttura del backend).
+// i regali sono pacchetti aperti.
 @Tag(name = "Benvenuto", description = "Dopo la registrazione: scelta della fazione, set iniziale di 20 carte e "
         + "due pacchetti di benvenuto, gratis.")
 @RestController

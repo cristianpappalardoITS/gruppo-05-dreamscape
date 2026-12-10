@@ -126,7 +126,7 @@ Chi ha il vantaggio di fazione vince circa 7 partite su 10, con qualsiasi valore
 ## 5. Dopo l'approvazione
 
 - [Decisione 008](../decisioni/008-regole-della-partita.md): punti vita e limite di round **verificati con le simulazioni**.
-- Migration `V103__update_campanile_permanence.sql`: Il Campanile tra le Nuvole passa a **Permanenza 5** (`UPDATE` di `card_effects`, V102 non si modifica). Testo dell'effetto aggiornato in `carte/compositore/carte.csv`. Il sito monta la carta da solo (decisione 007): la carta finita con la cornice si rifà con `componi_carte.py` solo se serve per le presentazioni.
+- Migration `V103__update_campanile_permanence.sql`: Il Campanile tra le Nuvole passa a **Permanenza 5** (`UPDATE` di `card_effects`, V102 non si modifica). Il sito monta la carta da solo (decisione 007).
 - Nessun cambiamento nel motore né in `game_modes` (V6): 20 e 60 erano già i valori di oggi.
 
 Le stesse 5.000 partite rigiocate con `V103` (20 punti vita):

@@ -7,7 +7,7 @@ import org.springframework.http.HttpStatus;
 import it.somnia.dreamscape.api.common.exception.ApiException;
 import it.somnia.dreamscape.api.common.exception.FieldErrorResponse;
 
-// Errori previsti del backoffice, con lo stato HTTP e il codice della guida per il frontend
+// Errori previsti del backoffice, con lo stato HTTP e il codice per il frontend
 public final class AdminExceptions {
 
     private AdminExceptions() {

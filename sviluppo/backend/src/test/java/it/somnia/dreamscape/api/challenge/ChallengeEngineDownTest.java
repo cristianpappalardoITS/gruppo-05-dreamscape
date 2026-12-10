@@ -23,7 +23,7 @@ import it.somnia.dreamscape.api.TestcontainersConfiguration;
 import it.somnia.dreamscape.api.match.service.InProcessBattleSimulator;
 import tools.jackson.databind.ObjectMapper;
 
-// Il motore non risponde all'accettazione: niente partita, la sfida resta in attesa (guida per il frontend)
+// Il motore non risponde all'accettazione: niente partita, la sfida resta in attesa
 @Import(TestcontainersConfiguration.class)
 @SpringBootTest
 @AutoConfigureMockMvc

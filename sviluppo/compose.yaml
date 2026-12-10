@@ -14,9 +14,6 @@
 # (database, Mailpit e motore per il backend acceso sul Mac). Tutti e due aprono Mailpit sulla
 # 8025: per accenderli insieme si cambia porta, es. MAILPIT_PORT=8026 docker compose up --build.
 # Anche la porta del sito si cambia con FRONTEND_PORT.
-#
-# Il frontend di riserva (sviluppo/frontend-riserva) parte solo se lo si chiede, su http://localhost:8001
-# (RISERVA_PORT per cambiarla): docker compose --profile riserva up --build
 name: dreamscape
 
 services:
@@ -96,15 +93,6 @@ services:
       - 'backend'
     ports:
       - '${FRONTEND_PORT:-8000}:80'
-
-  # Frontend di riserva: la copia del 30/11, come guida. Solo con --profile riserva e solo da questo computer
-  frontend-riserva:
-    build: './frontend-riserva'
-    profiles: ['riserva']
-    depends_on:
-      - 'backend'
-    ports:
-      - '127.0.0.1:${RISERVA_PORT:-8001}:80'
 
 volumes:
   postgres-data:

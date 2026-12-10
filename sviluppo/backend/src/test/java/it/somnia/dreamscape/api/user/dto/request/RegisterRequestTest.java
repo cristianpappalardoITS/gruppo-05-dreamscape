@@ -14,7 +14,7 @@ import jakarta.validation.Validation;
 import jakarta.validation.Validator;
 import jakarta.validation.ValidatorFactory;
 
-// Regole dei campi della registrazione (guida per il frontend), senza avviare Spring
+// Regole dei campi della registrazione, senza avviare Spring
 class RegisterRequestTest {
 
     private static ValidatorFactory factory;

@@ -22,5 +22,5 @@ Si segue il flusso già scritto, e `main` resta sempre pronto per SAL e consegna
 
 ## Conseguenze
 - Ogni branch parte da `develop` aggiornato; le pull request vanno verso `develop`.
-- Le issue di Sara e Maie sono assegnate come in [divisione-task.md](../proposte/divisione-task.md).
+- Le issue di Sara e Maie sono assegnate come in divisione-task.md.
 - Le consegne di Digital restano sul Drive ([019](019-consegne-di-digital.md)).

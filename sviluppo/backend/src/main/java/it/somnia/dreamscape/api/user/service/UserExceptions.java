@@ -8,7 +8,7 @@ import it.somnia.dreamscape.api.common.exception.ApiException;
 import it.somnia.dreamscape.api.common.exception.FieldErrorResponse;
 
 /**
- * Errori di registrazione, accesso, profilo e crediti, con i codici della guida per il frontend.
+ * Errori di registrazione, accesso, profilo e crediti, con i codici per il frontend.
  */
 public final class UserExceptions {
 

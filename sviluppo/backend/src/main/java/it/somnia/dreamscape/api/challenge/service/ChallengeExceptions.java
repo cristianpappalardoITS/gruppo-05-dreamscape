@@ -7,7 +7,7 @@ import org.springframework.http.HttpStatus;
 import it.somnia.dreamscape.api.common.exception.ApiException;
 
 /**
- * Errori delle sfide tra amici, con i codici della guida per il frontend.
+ * Errori delle sfide tra amici, con i codici per il frontend.
  */
 public final class ChallengeExceptions {
 

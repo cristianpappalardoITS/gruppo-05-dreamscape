@@ -6,7 +6,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 
-// Formato unico di ogni errore delle API (guida per il frontend, capitolo 2).
+// Formato unico di ogni errore delle API.
 // problems c'è solo negli errori che hanno un elenco di problemi (mazzo non valido, INVALID_DECK)
 public record ErrorResponse(
         @Schema(description = "Lo stato HTTP", example = "409")

@@ -2,7 +2,7 @@ package it.somnia.dreamscape.api.common.storage;
 
 /**
  * Salva i file del backend. È l'unico modo di scrivere file: su disco oggi, su un servizio esterno
- * (es. S3) domani, senza cambiare chi lo usa (guida SWD, "Pensato per un possibile rilascio su AWS").
+ * (es. S3) domani, senza cambiare chi lo usa.
  *
  * <p>I percorsi sono relativi e con le barre normali, es. {@code cards/base-004-v1.webp}.
  */

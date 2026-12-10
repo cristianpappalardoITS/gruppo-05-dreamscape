@@ -9,7 +9,7 @@ import it.somnia.dreamscape.engine.EndReason;
 import tools.jackson.databind.JsonNode;
 
 /**
- * Il risultato di una partita ({@code GET /matches/{matchId}}), come nella guida per il frontend (Partite).
+ * Il risultato di una partita ({@code GET /matches/{matchId}}).
  *
  * @param id                 l'id della partita
  * @param matchType          CASUAL (rapida o sfida tra amici) o RANKED

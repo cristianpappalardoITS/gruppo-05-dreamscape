@@ -24,7 +24,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import it.somnia.dreamscape.api.TestcontainersConfiguration;
 import it.somnia.dreamscape.api.common.config.StorageProperties;
 
-// Immagini su /images/**, senza accesso e con la cache per sempre (guida per il frontend, capitolo 7):
+// Immagini su /images/**, senza accesso e con la cache per sempre:
 // quelle di IMAGES_DIR e quelle del catalogo dentro il backend
 @Import(TestcontainersConfiguration.class)
 @SpringBootTest

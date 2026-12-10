@@ -13,13 +13,13 @@ import lombok.RequiredArgsConstructor;
  * Serve le immagini ({@code /images/**}) con la cache per sempre, da due posti, in quest'ordine:
  * <ol>
  *   <li>la cartella di {@link StorageProperties} ({@code IMAGES_DIR}): le immagini caricate dal backoffice;</li>
- *   <li>{@code src/main/resources/images/}, dentro il jar: le copie WebP del catalogo ufficiale, create da
- *       {@code carte/compositore/crea_webp.py} (#165).</li>
+ *   <li>{@code src/main/resources/images/}, dentro il jar: le copie WebP del catalogo ufficiale
+ *       (#165).</li>
  * </ol>
  *
  * <p>Ogni file ha la versione nel nome (es. {@code base-004-v1.webp}): se un'immagine cambia, cambia
- * anche il nome, quindi il browser la può tenere per un anno senza mai chiederla di nuovo
- * (guida per il frontend, capitolo 7). Un file che non c'è risponde {@code 404 NOT_FOUND}.
+ * anche il nome, quindi il browser la può tenere per un anno senza mai chiederla di nuovo.
+ * Un file che non c'è risponde {@code 404 NOT_FOUND}.
  */
 @Configuration
 @RequiredArgsConstructor

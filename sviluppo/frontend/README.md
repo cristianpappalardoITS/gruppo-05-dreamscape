@@ -1,10 +1,10 @@
 # Frontend Dreamscape
 
-Frontend del progetto Dreamscape con Vite: pagine pubbliche in HTML, gioco e backoffice in React (decisione [005](../../docs/decisioni/005-frontend-componenti-react.md)). Come parlare con il backend è spiegato nella [guida per il frontend](../../docs/api/guida-frontend.md).
+Frontend del progetto Dreamscape con Vite: pagine pubbliche in HTML, gioco e backoffice in React (decisione [005](../../docs/decisioni/005-frontend-componenti-react.md)). Le API del backend sono descritte in Swagger (`/swagger-ui.html`).
 
 ## Avvio
 
-Serve il backend acceso su `http://localhost:8080` (vedi la guida, capitolo 3). Con i container è su `http://localhost:8000`: metti `BACKEND_URL=http://localhost:8000` in un file `.env.local` in questa cartella. Poi, da questa cartella:
+Serve il backend acceso su `http://localhost:8080` (vedi il [README del backend](../backend/README.md)). Con i container è su `http://localhost:8000`: metti `BACKEND_URL=http://localhost:8000` in un file `.env.local` in questa cartella. Poi, da questa cartella:
 
 ```bash
 npm install
@@ -70,7 +70,7 @@ Le pagine usano `AdminLayout` (`components/Admin/`): menu del backoffice e contr
 
 I percorsi che non esistono mostrano la pagina 404 (`NotFoundPage`). Dopo l'accesso il giocatore va alla Dashboard, l'admin a `/admin`.
 
-In sviluppo usate Chrome o Firefox: Safari non salva il cookie del refresh token su `http://localhost` e a ogni cambio pagina si perde l'accesso (guida per il frontend, 4.2).
+In sviluppo usate Chrome o Firefox: Safari non salva il cookie del refresh token su `http://localhost` e a ogni cambio pagina si perde l'accesso.
 
 ## Organizzazione
 
@@ -84,7 +84,6 @@ public/
   cards/                    Retro e cornici delle carte
 src/
   components/
-    branding/               Simboli riutilizzati del marchio
     AccountAvatar/          Iniziale del giocatore con il colore della fazione, nell'intestazione
     Admin/                  Cornice, campi, schede di carte e pacchetti e stili del backoffice
     Arena/                  Stili dell'Arena
@@ -106,7 +105,7 @@ src/
     Storico/                Stili dello storico
   pages/                    Una pagina per percorso (vedi le tabelle sopra), più le cinque del backoffice
   styles/                   Design tokens, palette e stili della home
-  api.js                    L'unico file che parla con il backend (dalla guida)
+  api.js                    L'unico file che parla con il backend
   main.jsx                  Pagina in base al percorso e rinnovo del token all'avvio
 ```
 

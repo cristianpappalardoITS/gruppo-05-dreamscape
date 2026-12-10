@@ -27,4 +27,4 @@ Una sola modalità riduce il lavoro su motore, pagine e regolamento. Il giro dei
 ## Conseguenze
 - Dalle simulazioni (#87): Il Campanile tra le Nuvole (BASE-036) passa da Permanenza 6 a Permanenza 5 (migration `V103`), perché due copie in campo bloccavano la partita fino al limite di round. Per le carte future: una carta con Permanenza X deve avere più di X di attacco.
 - Valori in `game_modes` (punti vita, round) e `faction_advantages`, copiati in `matches`.
-- Dettagli nella [proposta di regolamento](../proposte/proposta-regolamento-dreamscape.pdf).
+- Dettagli nella proposta di regolamento.

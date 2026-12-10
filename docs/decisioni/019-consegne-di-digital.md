@@ -13,7 +13,7 @@ Catalogo, illustrazioni e testi di Digital diventano dati del database e pagine 
 2. Consegna sul Drive del gruppo; poi qualcuno porta i file nel repository (Nicolas e Marco, solo Marco, oppure Marco o Cristian).
 
 ## Decisione
-- Digital consegna **sul Drive del gruppo**, con i nomi dei file della [guida di Digital](../guide/digital-strategy.md#1-account-github-e-consegne) (es. `carte.csv`, `base-013.png`).
+- Digital consegna **sul Drive del gruppo**, con i nomi dei file della guida di Digital (es. `carte.csv`, `base-013.png`).
 - **Marco o Cristian** portano i file nel repository con una pull request e avvisano se qualcosa non torna.
 
 ## Motivazione

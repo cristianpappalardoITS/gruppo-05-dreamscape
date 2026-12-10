@@ -5,7 +5,7 @@ import org.springframework.http.HttpStatus;
 import it.somnia.dreamscape.api.common.exception.ApiException;
 
 /**
- * Errori degli scambi, con i codici della guida per il frontend. Il messaggio dice quale carta e quante copie.
+ * Errori degli scambi, con i codici per il frontend. Il messaggio dice quale carta e quante copie.
  */
 public final class TradeExceptions {
 

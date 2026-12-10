@@ -6,7 +6,7 @@
 - **Task:** #74, #86, #87, #103
 
 ## Contesto
-La [lista di Nicolas](../../carte/effetti/Effetti%20Keyword%20Descrizioni.txt) aveva 23 effetti. Confrontata con le regole del round (proposta di regolamento, sezione 4) ha mostrato tre problemi:
+La lista di Nicolas aveva 23 effetti. Confrontata con le regole del round (proposta di regolamento, sezione 4) ha mostrato tre problemi:
 - alcuni effetti erano troppo forti: con 20 punti vita quasi tutte le partite finiscono a mazzo esaurito, quindi gli effetti che danno carte in più (Ricorrenza, Ritorno) decidono la partita, e Speranza e Vendetta potevano dare +10 o più;
 - alcuni potevano bloccare il motore in un ciclo infinito (Esilio, Rimescolanza, Rimpianto) o bloccare lo scontro (Paralisi, Protezione);
 - altri erano scritti in modo ambiguo (a chi va il bonus, chi vince tra due effetti).

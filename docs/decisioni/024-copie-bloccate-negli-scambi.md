@@ -25,5 +25,5 @@ Nessuno può promettere la stessa copia due volte. Il giocatore sa prima cosa su
 
 ## Conseguenze
 - Nessuna colonna nuova: le copie bloccate si contano dagli scambi `PENDING` ([schema.md](../database/schema.md#scambi)), con `SELECT ... FOR UPDATE` alla proposta.
-- API: `409 CARDS_LOCKED_IN_TRADE`, `availableForTrade` nella collezione per gli scambi, avvisi sui mazzi prima di proporre e di accettare ([guida ai dati](../api/guida-frontend.md#scambi)).
+- API: `409 CARDS_LOCKED_IN_TRADE`, `availableForTrade` nella collezione per gli scambi, avvisi sui mazzi prima di proporre e di accettare (guida ai dati).
 - Da aggiornare: #93 (backend degli scambi) e #96 (pagine Amici e Scambi).

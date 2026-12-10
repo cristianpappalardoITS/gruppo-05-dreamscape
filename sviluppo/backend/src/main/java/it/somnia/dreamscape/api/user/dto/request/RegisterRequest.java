@@ -7,7 +7,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
-// Registrazione (POST /auth/register): regole dei campi della guida per il frontend.
+// Registrazione (POST /auth/register): regole dei campi.
 // Che username ed email siano liberi lo controlla il service.
 public record RegisterRequest(
         @Schema(description = "Da 3 a 30 caratteri: lettere, numeri e trattino basso. Non si cambia più",
